@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  items?: string[];
+  pageTitle?: string;
+  description?: string;
+}
+const { eyebrow, title, intro, items = [], pageTitle, description } = Astro.props;
+---
+
+<BaseLayout title={pageTitle ?? title} description={description ?? intro}>
+  <section class="relative overflow-hidden bg-paper-warm">
+    <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
+    <div class="container-rb relative py-24 md:py-32">
+    <h1 class="max-w-3xl h-hero h-hero--split">
+      {title}
+    </h1>
+    <p class="lede lede--split mt-6 max-w-2xl">{intro}</p>
+
+    {
+      items.length > 0 && (
+        <div class="mt-12 max-w-2xl">
+          <p class="eyebrow eyebrow--mute">What this page will hold</p>
+          <ul class="mt-5 flex flex-col gap-3">
+            {items.map((it) => (
+              <li class="flex gap-3 border-t border-rule pt-3 text-[15px] text-ink-soft">
+                <span class="mt-[2px] font-display font-extrabold text-green">+</span>
+                <span>{it}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <div class="mt-14 flex flex-wrap gap-3">
+      <a href="/contact" class="btn btn--primary">Book a demo</a>
+      <a href="/" class="btn btn--ghost">Back to home</a>
+    </div>
+
+    <p class="caption mt-10">Mockup in progress · not live</p>
+    </div>
+  </section>
+</BaseLayout>

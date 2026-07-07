@@ -1,0 +1,200 @@
+---
+import Scene from './Scene.astro';
+
+// Act 2 of How it works: where the marked evidence travels. Marking itself is Act 1.
+// Each step carries a qualitative (Sarah, English) and, where the subject changes
+// what you see, a quantitative (Oliver, Methods) variant. The page-level mode
+// toggle swaps them; the leader step is shared because one student does not
+// move school-wide figures in either subject.
+const steps = [
+  {
+    module: 'Discovery',
+    qual: {
+      role: 'Sarah sees what she did',
+      body: `Sarah reads her own result, descriptor by descriptor. Knowledge application is strong. Textual features is where the next marks are. The gap is named, and the thinking to close it stays hers.`,
+      scene: 2,
+    },
+    quant: {
+      role: 'Oliver sees what he did',
+      body: `Oliver reads his own result, question by question. Simple familiar is secure. Complex unfamiliar is where the next marks are, and each question is named so he can take it to a teacher, a tutor or his own revision.`,
+      scene: 8,
+    },
+  },
+  {
+    module: 'Studio',
+    qual: {
+      role: 'The teacher sees the class',
+      body: `Ms Smith sees the whole class on a heat map. Hover any cell and the student, the descriptor and the grade surface, so she knows exactly where to reteach.`,
+      scene: 3,
+    },
+    quant: {
+      role: 'The teacher sees the class',
+      body: `Mr Patel sees the whole class, question by question. Hover any cell and the student, the question and the score surface, so he knows exactly which concept to reteach.`,
+      scene: 9,
+    },
+  },
+  {
+    module: 'Publisher',
+    qual: {
+      role: 'The Head of Faculty sees the subject',
+      body: `The Head of English sees every class at once, 12 A through 12 I, descriptor by descriptor. Where a whole class needs focus shows straight away.`,
+      scene: 4,
+    },
+    quant: {
+      role: 'The Head of Faculty sees the subject',
+      body: `The Head of Maths sees every class at once, 12 A through 12 F, question by question. A concept the whole cohort missed shows straight away.`,
+      scene: 10,
+    },
+  },
+  {
+    module: 'Intelligence',
+    qual: {
+      role: 'The leader sees the school',
+      body: `The deputy sees across subjects and year levels, and resources the school from evidence that came from within the school, evidence she can trust and point at.`,
+      scene: 5,
+    },
+  },
+  {
+    module: 'Perspective',
+    qual: {
+      role: `Sarah's parents see it too`,
+      body: `Her parents see what the teacher saw, in plain terms. The conversation at home is specific.`,
+      scene: 6,
+    },
+    quant: {
+      role: `Oliver's parents see it too`,
+      body: `His parents see what the teacher saw, familiarity by familiarity. The conversation at home is specific.`,
+      scene: 11,
+    },
+  },
+  {
+    module: 'Growth',
+    qual: {
+      role: 'Next year, a new teacher already knows',
+      body: `A new teacher opens Sarah's profile and sees knowledge application strong since Term 2, textual features still lifting. She starts from what is known.`,
+      scene: 7,
+    },
+    quant: {
+      role: 'Next year, a new teacher already knows',
+      body: `A new teacher opens Oliver's profile and sees optimisation strong since Term 2, continuous random variables still lifting. He starts from what is known.`,
+      scene: 12,
+    },
+  },
+];
+---
+
+<div id="scrolly" class="relative">
+  <div class="grid gap-x-16 lg:grid-cols-2">
+    <!-- Panels -->
+    <div>
+      {
+        steps.map((s, i) => (
+          <section class="scrolly-step flex min-h-[56vh] flex-col justify-center py-10 lg:min-h-[82vh]" data-step={i}>
+            <p class="eyebrow">{s.module}</p>
+            <div data-mode-qual={s.quant ? '' : undefined}>
+              <h3 class="mt-3 text-[clamp(22px,2.6vw,32px)] font-extrabold leading-[1.12] tracking-[-0.02em]">{s.qual.role}</h3>
+              <p class="mt-4 max-w-md body-std">{s.qual.body}</p>
+            </div>
+            {s.quant && (
+              <div data-mode-quant hidden>
+                <h3 class="mt-3 text-[clamp(22px,2.6vw,32px)] font-extrabold leading-[1.12] tracking-[-0.02em]">{s.quant.role}</h3>
+                <p class="mt-4 max-w-md body-std">{s.quant.body}</p>
+              </div>
+            )}
+            <div class="mt-8 lg:hidden" data-mode-qual={s.quant ? '' : undefined}>
+              <div class="scrolly-frame">
+                <div class="scrolly-chrome">
+                  <span class="scrolly-dot" />
+                  <span class="scrolly-dot" />
+                  <span class="scrolly-dot" />
+                  <span class="scrolly-chrome__title">{s.module}</span>
+                </div>
+                <div class="scrolly-stage">
+                  <div class="scene is-active">
+                    <Scene index={s.qual.scene} />
+                  </div>
+                </div>
+              </div>
+            </div>
+            {s.quant && (
+              <div class="mt-8 lg:hidden" data-mode-quant hidden>
+                <div class="scrolly-frame">
+                  <div class="scrolly-chrome">
+                    <span class="scrolly-dot" />
+                    <span class="scrolly-dot" />
+                    <span class="scrolly-dot" />
+                    <span class="scrolly-chrome__title">{s.module}</span>
+                  </div>
+                  <div class="scrolly-stage">
+                    <div class="scene is-active">
+                      <Scene index={s.quant.scene} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
+        ))
+      }
+    </div>
+
+    <!-- Pinned figure (desktop) -->
+    <div class="hidden lg:block">
+      <div class="sticky top-24 flex h-[82vh] items-center">
+        <div class="scrolly-frame w-full">
+          <div class="scrolly-chrome">
+            <span class="scrolly-dot" />
+            <span class="scrolly-dot" />
+            <span class="scrolly-dot" />
+            <span class="scrolly-chrome__title" data-chrome>{steps[0].module}</span>
+          </div>
+          <div class="scrolly-stage">
+            {
+              steps.map((s, i) => (
+                <div class={`scene${i === 0 ? ' is-active' : ''}`} data-scene={i} data-mode-qual={s.quant ? '' : undefined}>
+                  <Scene index={s.qual.scene} />
+                </div>
+              ))
+            }
+            {
+              steps.map(
+                (s, i) =>
+                  s.quant && (
+                    <div class={`scene${i === 0 ? ' is-active' : ''}`} data-scene={i} data-mode-quant hidden>
+                      <Scene index={s.quant.scene} />
+                    </div>
+                  )
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.getElementById('scrolly');
+  if (root) {
+    const steps = Array.from(root.querySelectorAll('.scrolly-step'));
+    const scenes = Array.from(root.querySelectorAll('[data-scene]'));
+    const chrome = root.querySelector('[data-chrome]');
+    const modules = steps.map((s) => s.querySelector('p')?.textContent?.trim() || '');
+    let active = -1;
+    const setActive = (i: number) => {
+      if (i === active || i < 0) return;
+      active = i;
+      scenes.forEach((el) => el.classList.toggle('is-active', Number((el as HTMLElement).dataset.scene) === i));
+      if (chrome) chrome.textContent = modules[i];
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step));
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+    );
+    steps.forEach((s) => io.observe(s));
+  }
+</script>

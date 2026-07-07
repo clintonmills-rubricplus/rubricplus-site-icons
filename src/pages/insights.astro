@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const essayUrl = 'https://www.rubricplus.com/post/on-teacher-judgement-and-its-worth-1';
+const introUrl = 'https://www.rubricplus.com/post/introducing-rubric';
+---
+
+<BaseLayout
+  title="Insights"
+  description="Writing from rubric+ on marking, reporting and evidence, led by the essay on teacher judgement and its worth."
+>
+  <section class="relative overflow-hidden bg-paper-warm">
+    <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
+    <div class="container-rb relative py-20 md:py-28">
+      <h1 class="max-w-3xl h-hero">
+        How evidence shapes learning, teaching and decisions.
+      </h1>
+      <p class="mt-7 max-w-2xl lede">
+        Writing from rubric+, led by the piece that says why we exist.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-rb py-16">
+    <a
+      href={essayUrl}
+      class="rb-reveal group relative isolate block overflow-hidden rounded-[12px] border border-ink bg-ink p-10 text-white transition-colors hover:border-green md:p-14"
+    >
+      <div
+        class="pointer-events-none absolute -z-10 left-1/2 top-1/2 h-[380px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style="background: radial-gradient(closest-side, rgba(60,203,134,0.26), transparent 70%); filter: blur(30px);"
+      >
+      </div>
+      <p class="eyebrow eyebrow--bright">Featured · the manifesto</p>
+      <h2 class="mt-5 max-w-3xl text-[clamp(26px,3.2vw,42px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-white">
+        On Teacher Judgement and Its Worth
+      </h2>
+      <p class="mt-6 max-w-2xl font-display text-[clamp(18px,2vw,24px)] font-medium leading-[1.4] text-white/85">
+        “The worth of a teacher's judgement is that the student is known. And known means this: you matter enough that
+        someone who matters noticed the specific thing you did.”
+      </p>
+      <p class="caption caption--light mt-8">Clinton Mills · 6 min read</p>
+    </a>
+  </section>
+
+  <section class="container-rb pb-20 md:pb-28">
+    <div class="grid gap-6 md:grid-cols-2">
+      <a href={introUrl} class="rb-reveal card-rb block">
+        <p class="eyebrow">Essay</p>
+        <h3 class="mt-3 h-card tracking-[-0.01em]">Introducing rubric+</h3>
+        <p class="mt-3 body-card">
+          When detailed professional observations get compressed into a single grade, valuable insight is lost. This is
+          what changes when the invisible work of teaching is made persistent, consistent and actionable.
+        </p>
+        <p class="caption mt-5">Clinton Mills · 1 min read</p>
+      </a>
+      <a href={SITE.linkedin} class="rb-reveal card-rb block">
+        <p class="eyebrow">Follow along</p>
+        <h3 class="mt-3 h-card tracking-[-0.01em]">New writing lands on LinkedIn first</h3>
+        <p class="mt-3 body-card">
+          Short pieces on marking, reporting and evidence, written between school visits. The best of them end up
+          here.
+        </p>
+        <p class="caption mt-5">rubric+ on LinkedIn ↗</p>
+      </a>
+    </div>
+    <p class="caption mt-8">
+      Posts link to the current site until the writing is migrated across
+    </p>
+  </section>
+</BaseLayout>

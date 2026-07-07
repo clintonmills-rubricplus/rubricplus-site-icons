@@ -1,0 +1,35 @@
+---
+// The one dark call-to-action band, with the green aura finish from the
+// homepage. Every page passes its own existing heading; the primary action
+// is always Book a demo.
+interface Props {
+  heading: string;
+  sub?: string;
+  secondary?: { label: string; href: string };
+}
+const { heading, sub, secondary } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-ink text-white">
+  <div
+    class="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+    style="background: radial-gradient(closest-side, rgba(60,203,134,0.30), transparent 70%); filter: blur(30px);"
+  >
+  </div>
+  <div class="container-rb relative py-20 text-center md:py-28">
+    <h2 class="mx-auto max-w-2xl text-[clamp(26px,3vw,40px)] font-extrabold leading-[1.1] tracking-[-0.02em] text-white">
+      {heading}
+    </h2>
+    {sub && <p class="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-white/70">{sub}</p>}
+    <div class={`${sub ? 'mt-9' : 'mt-8'} flex flex-wrap justify-center gap-3`}>
+      <a href="/contact" class="btn btn--primary">Book a demo</a>
+      {
+        secondary && (
+          <a href={secondary.href} class="btn border-white/30 text-white hover:bg-white hover:text-ink">
+            {secondary.label} <span class="arr" aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="The address does not match any page on rubricplus.com. The home page and the interactive walkthrough are a click away.">
+  <section class="relative overflow-hidden bg-paper-warm">
+    <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
+    <div class="container-rb relative py-24 md:py-36">
+      <div class="rise-group max-w-2xl">
+        <p data-rise class="eyebrow">404</p>
+        <h1 data-rise="2" class="mt-5 h-hero h-hero--split">
+          This page does not match any of our descriptors.
+        </h1>
+        <p data-rise="3" class="mt-6 max-w-xl body-std">
+          The address may have changed, or the page is still to be written. The pages below are real and working.
+        </p>
+        <div data-rise="4" class="mt-9 flex flex-wrap items-center gap-3">
+          <a href="/" class="btn btn--primary">Back to home</a>
+          <a href="/how-it-works" class="btn btn--ghost">Mark an essay yourself <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

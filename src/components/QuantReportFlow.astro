@@ -1,0 +1,190 @@
+---
+// The quantitative reporting flow: Oliver's Methods exam, question marks in,
+// lifecycle through Verify and Publish, QCAA sheet generated at the end.
+// Shares the rf-* visual language (global.css) and is wired by the same
+// wireReport script as the English flow via data-rf. Only the live mirror
+// differs: it listens for rubric:mark-quant and follows Oliver.
+// All students, LUIs and dates are invented.
+const rows = [
+  { name: 'Tran, Oliver', me: true, score: 60, pct: 100, mark: 15 },
+  { name: 'Whitfield, Hannah', score: 52, pct: 87, mark: 14 },
+  { name: 'Okafor, Amara', score: 55, pct: 92, mark: 14 },
+  { name: 'Lindqvist, Freya', score: 44, pct: 73, mark: 12 },
+  { name: 'Park, Jonas', score: 47, pct: 78, mark: 12 },
+  { name: 'Costa, Marco', score: 38, pct: 63, mark: 10 },
+];
+const classes = ['12 A', '12 B', '12 C', '12 D', '12 E', '12 F', '12 G', '12 H', '12 I'];
+
+const qcaa = [
+  { lui: '4810 0512 01', given: 'Oliver', family: 'Tran', dob: '22/05/2008', sex: 'M', mark: 15, me: true },
+  { lui: '4810 0512 02', given: 'Hannah', family: 'Whitfield', dob: '11/02/2008', sex: 'F', mark: 14 },
+  { lui: '4810 0512 03', given: 'Amara', family: 'Okafor', dob: '03/12/2008', sex: 'F', mark: 14 },
+  { lui: '4810 0512 04', given: 'Freya', family: 'Lindqvist', dob: '29/07/2008', sex: 'F', mark: 12 },
+  { lui: '4810 0512 05', given: 'Jonas', family: 'Park', dob: '16/10/2008', sex: 'M', mark: 12 },
+  { lui: '4810 0512 06', given: 'Marco', family: 'Costa', dob: '07/08/2008', sex: 'M', mark: 10 },
+];
+---
+
+<div class="rf" data-rf data-stage="assessed">
+  <div class="rf-cols">
+    <div class="rf-panel">
+      <div class="rf-bar">
+        <span class="rf-grid" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+        </span>
+        <div>
+          <p class="rf-title">Assessment Submissions</p>
+          <p class="rf-fileline">12 MAM IA2 2026 · Mathematical Methods (MAM) (2025)</p>
+        </div>
+        <svg class="rf-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+        </svg>
+      </div>
+      <p class="rf-note">The marks arrived with the marking, question by question.</p>
+      <div class="rf-tablewrap">
+        <table class="rf-table">
+          <thead>
+            <tr>
+              <th class="rf-l">Student</th>
+              <th>Status</th>
+              <th class="rf-n">Score (60)</th>
+              <th class="rf-n">%</th>
+              <th class="rf-n">Mark (15)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr class={r.me ? 'rf-me' : ''}>
+                  <td class="rf-l">{r.name}</td>
+                  <td>
+                    <span class="rf-status" data-status>
+                      Assessed
+                    </span>
+                  </td>
+                  <td class="rf-n" data-qmk={r.me ? '' : undefined}>{r.score}</td>
+                  <td class="rf-n" data-qpc={r.me ? '' : undefined}>{r.pct}%</td>
+                  <td class="rf-n" data-qmark={r.me ? '' : undefined}>{r.mark}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="rf-panel">
+      <div class="rf-bar rf-bar--plain">
+        <div>
+          <p class="rf-title">Assessment Life Cycle Centre</p>
+          <p class="rf-fileline">Student submission status by class</p>
+        </div>
+        <span class="rf-pub" data-pubtag>In progress</span>
+      </div>
+      <div class="rf-lc">
+        {
+          classes.map((c) => (
+            <div class="rf-lcrow">
+              <span class="rf-lcname">{c} Methods</span>
+              <span class="rf-lcbar">
+                <span class="rf-lcfill" data-fill />
+              </span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="rf-legend">
+        <span><i class="d-as" /> Assessed</span>
+        <span><i class="d-ve" /> Verified</span>
+        <span><i class="d-pu" /> Published</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rf-flow">
+    <div class="rf-pipe">
+      <span class="rf-step is-on" data-step="assessed">Marked</span>
+      <span class="rf-arrow">→</span>
+      <span class="rf-step" data-step="verified">Verified</span>
+      <span class="rf-arrow">→</span>
+      <span class="rf-step" data-step="published">Published</span>
+    </div>
+    <div class="rf-btns">
+      <button type="button" class="rf-act" data-verify>Verify submissions</button>
+      <button type="button" class="rf-act" data-publish disabled>Publish submissions</button>
+      <button type="button" class="rf-reset" data-reset hidden>Reset</button>
+    </div>
+  </div>
+  <p class="rf-payoff" data-payoff>
+    A teacher verifies. A head of faculty publishes. That is the reporting done.
+  </p>
+
+  <div class="rf-qcaa" data-qcaa hidden>
+    <div class="rf-bar">
+      <span class="rf-grid" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+      </span>
+      <div>
+        <p class="rf-title">QCAA Assessment Submission</p>
+        <p class="rf-fileline">Generated on publish · 12 MAM IA2 2026 · Mathematical Methods (MAM) (2025)</p>
+      </div>
+      <svg class="rf-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+      </svg>
+    </div>
+    <div class="rf-tablewrap">
+      <table class="rf-table rf-qcaa-table">
+        <thead>
+          <tr>
+            <th class="rf-l">LUI</th>
+            <th class="rf-l">Given names</th>
+            <th class="rf-l">Family name</th>
+            <th class="rf-l">Date of birth</th>
+            <th class="rf-l">Sex</th>
+            <th class="rf-l">Subject</th>
+            <th class="rf-n">Start</th>
+            <th class="rf-n">Compl.</th>
+            <th class="rf-l">Result item</th>
+            <th class="rf-n">Mark (15)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            qcaa.map((q) => (
+              <tr class={q.me ? 'rf-me' : ''}>
+                <td class="rf-l rf-mono">{q.lui}</td>
+                <td class="rf-l">{q.given}</td>
+                <td class="rf-l">{q.family}</td>
+                <td class="rf-l rf-mono">{q.dob}</td>
+                <td class="rf-l">{q.sex}</td>
+                <td class="rf-l">Mathematical Methods</td>
+                <td class="rf-n">2025</td>
+                <td class="rf-n">2026</td>
+                <td class="rf-l">IA2</td>
+                <td class="rf-n" data-qmark={q.me ? '' : undefined}>{q.mark}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mirror the live Methods marking into Oliver's rows, report and QCAA both.
+  const fmtQ = (v: number) => (v % 1 ? v.toFixed(1) : String(v));
+  window.addEventListener('rubric:mark-quant', (e) => {
+    const d = (e as CustomEvent).detail;
+    if (!d || typeof d.total !== 'number') return;
+    document.querySelectorAll('[data-qmk]').forEach((el) => (el.textContent = fmtQ(d.total)));
+    document.querySelectorAll('[data-qpc]').forEach((el) => (el.textContent = d.pct + '%'));
+    document.querySelectorAll('[data-qmark]').forEach((el) => (el.textContent = String(d.mark)));
+  });
+</script>

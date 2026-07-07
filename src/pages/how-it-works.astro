@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import EvidenceScrolly from '../components/EvidenceScrolly.astro';
+import MarkingDemo from '../components/MarkingDemo.astro';
+import QuantDemo from '../components/QuantDemo.astro';
+import ReportFlow from '../components/ReportFlow.astro';
+import QuantReportFlow from '../components/QuantReportFlow.astro';
+import arcRaw from '../svg/descriptor-arc.svg?raw';
+import methodsArcRaw from '../svg/methods-arc.svg?raw';
+
+const descriptorArc = arcRaw
+  .replace(/<\?xml[\s\S]*?\?>/, '')
+  .replace(/(href|xlink:href)="brand\//g, '$1="/brand/')
+  .replace(/SPRINGFIELD SYSTEMS/g, "YOUR SCHOOL'S SYSTEMS")
+  .replace(/Springfield/g, 'Your school')
+  .replace(/ST PETER['’]S/g, 'YOUR SCHOOL')
+  .replace(/St Peter['’]s/g, 'your school');
+
+const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
+---
+
+<BaseLayout
+  title="How it works"
+  description="Mark Sarah's Year 12 English essay yourself, watch the result land in the report and the QCAA sheet, then follow the same evidence to everyone who needs it."
+>
+  <section class="relative overflow-hidden bg-paper-warm">
+    <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
+    <div class="container-rb relative py-20 md:py-28">
+      <h1 class="max-w-3xl h-hero">
+        Follow one assessment all the way through.
+      </h1>
+      <p class="mt-7 max-w-2xl lede">
+        Mark Sarah's Year 12 English essay the way her teacher would, watch the result land in the report and the
+        QCAA sheet, then follow the same evidence to everyone who needs it. Then flip the same page to Mathematical
+        Methods and mark by question.
+      </p>
+    </div>
+  </section>
+
+  <!-- Act 1: the teacher marks (interactive, two subjects) -->
+  <section class="container-rb pb-8 pt-12 md:pb-12 md:pt-16">
+    <div class="mode-toggle" role="group" aria-label="Choose a subject to mark">
+      <button type="button" class="mode-btn" data-mode-btn="qual" aria-pressed="true">
+        Senior English · by descriptor
+      </button>
+      <button type="button" class="mode-btn" data-mode-btn="quant" aria-pressed="false">
+        Mathematical Methods · by question
+      </button>
+    </div>
+
+    <div class="mt-8 max-w-2xl" data-mode-qual>
+      <p class="eyebrow">Studio · the teacher marks</p>
+      <h2 class="mt-3 h-sub">Mark Sarah's essay yourself.</h2>
+      <p class="mt-5 body-std">
+        Tick the level that fits on each criterion, the way Ms Smith would. The mark and the grade build themselves
+        as you go. Change any level and the result below recalculates.
+      </p>
+    </div>
+    <div class="mt-8 max-w-2xl" data-mode-quant hidden>
+      <p class="eyebrow">Studio · the teacher marks</p>
+      <h2 class="mt-3 h-sub">Mark a Methods exam yourself.</h2>
+      <p class="mt-5 body-std">
+        Every question opens at full marks. Drag down the ones where Oliver lost them, the way a marker actually
+        works. The familiarity mix totals itself, and the matching descriptor on the curriculum rubric lights up as
+        the mark moves.
+      </p>
+    </div>
+
+    <div class="mt-8" data-mode-qual>
+      <MarkingDemo />
+    </div>
+    <div class="mt-8" data-mode-quant hidden>
+      <QuantDemo />
+    </div>
+  </section>
+
+  <!-- Marking is reporting: the lifecycle -->
+  <section class="container-rb border-t border-rule py-16 md:py-20">
+    <div class="rb-reveal max-w-2xl">
+      <p class="eyebrow">Publisher · marking is reporting</p>
+      <h2 class="mt-3 h-sub">When the marking is done, the reporting is done.</h2>
+      <p class="mt-5 body-std" data-mode-qual>
+        Sarah's mark arrived in the report with the marking, criterion by criterion. A teacher verifies, a head of
+        faculty watches every class cross the line and publishes, and it flows to progressive reporting and the QCAA
+        spreadsheet. Try the two buttons.
+      </p>
+      <p class="mt-5 body-std" data-mode-quant hidden>
+        Oliver's exam arrived in the report with the marking, question by question, ISMG mark and all. A teacher
+        verifies, a head of faculty watches every class cross the line and publishes, and it flows to progressive
+        reporting and the QCAA spreadsheet. Try the two buttons.
+      </p>
+    </div>
+    <div class="mt-8" data-mode-qual>
+      <ReportFlow />
+    </div>
+    <div class="mt-8" data-mode-quant hidden>
+      <QuantReportFlow />
+    </div>
+  </section>
+
+  <!-- Act 2: the evidence travels (interactive scroll story) -->
+  <section class="container-rb border-t border-rule py-16 md:py-20">
+    <div class="rb-reveal max-w-2xl">
+      <p class="eyebrow">The evidence travels</p>
+      <h2 class="mt-3 h-sub">That one mark reaches everyone.</h2>
+      <p class="mt-5 body-std">
+        Scroll, and follow Sarah's result out to each person who needs it. Hover the heat maps to see any student or
+        class, the descriptor and the grade.
+      </p>
+    </div>
+    <div class="mt-6">
+      <EvidenceScrolly />
+    </div>
+  </section>
+
+  <section class="border-t border-rule">
+    <div class="container-rb py-16 md:py-24">
+      <div class="rb-reveal max-w-2xl">
+        <h2 class="h-sub">It builds term by term.</h2>
+        <p class="mt-5 body-std" data-mode-qual>
+          Follow one descriptor across senior school and the picture is unmistakable. Sarah moves from adequate to
+          discerning, assessment by assessment, and she improves because she can name the thing she needs to work
+          on. Three years in, a school holds this for every student, every subject, every skill.
+        </p>
+        <p class="mt-5 body-std" data-mode-quant hidden>
+          Follow one thread across the course and the picture repeats. Trigonometric functions run from Unit 1 to
+          the external exam, and Oliver lifts at every step because he can name the thing he needs to work on. Two
+          years in, a school holds this for every student, every subject, every thread.
+        </p>
+      </div>
+      <figure class="rb-figure mx-auto mt-12 max-w-[980px]" data-mode-qual>
+        <Fragment set:html={descriptorArc} />
+      </figure>
+      <figure class="rb-figure mx-auto mt-12 max-w-[980px]" data-mode-quant hidden>
+        <Fragment set:html={methodsArc} />
+      </figure>
+    </div>
+  </section>
+
+  <section class="bg-paper-warm">
+    <div class="container-rb py-16 md:py-20">
+      <h2 class="rb-reveal h-sub">What stays the same</h2>
+      <p class="rb-reveal mt-4 max-w-2xl body-std">
+        Professional judgement stays central, and all of this stays yours: your tasks, your rubrics, your lifecycle.
+      </p>
+      <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div class="card-rb">
+          <h3 class="h-card">Teacher autonomy</h3>
+          <p class="mt-2 body-card">Teachers assess using the methods they already trust.</p>
+        </div>
+        <div class="card-rb">
+          <h3 class="h-card">Assessment design</h3>
+          <p class="mt-2 body-card">You design the assessment, and the rubric is ready when you are.</p>
+        </div>
+        <div class="card-rb">
+          <h3 class="h-card">Marking and reporting</h3>
+          <p class="mt-2 body-card">
+            The same essay, marked the same way. What happens next is where the time comes back.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="See this working with your school's subjects." />
+</BaseLayout>
+
+<style>
+  .mode-toggle {
+    display: inline-flex;
+    gap: 4px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-paper);
+    padding: 4px;
+  }
+  .mode-btn {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-ink-soft);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .mode-btn:hover {
+    color: var(--color-ink);
+  }
+  .mode-btn:focus-visible {
+    outline: 2px solid var(--color-green-deep);
+    outline-offset: 2px;
+  }
+  .mode-btn[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  @media (max-width: 480px) {
+    .mode-toggle {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      max-width: 100%;
+    }
+    .mode-btn {
+      text-align: left;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mode-btn {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // The page-level subject mode. Everything tagged data-mode-qual or
+  // data-mode-quant swaps together: the marking demo, the reporting flow,
+  // and the Act 2 step text and scenes.
+  function setMode(m: string) {
+    document.querySelectorAll<HTMLElement>('[data-mode-qual]').forEach((el) => (el.hidden = m !== 'qual'));
+    document.querySelectorAll<HTMLElement>('[data-mode-quant]').forEach((el) => (el.hidden = m !== 'quant'));
+    document.querySelectorAll<HTMLElement>('[data-mode-btn]').forEach((b) =>
+      b.setAttribute('aria-pressed', String(b.dataset.modeBtn === m))
+    );
+    // Newly revealed heat maps need their default tooltips placed.
+    window.dispatchEvent(new Event('resize'));
+  }
+  document.querySelectorAll<HTMLElement>('[data-mode-btn]').forEach((b) =>
+    b.addEventListener('click', () => setMode(b.dataset.modeBtn as string))
+  );
+</script>

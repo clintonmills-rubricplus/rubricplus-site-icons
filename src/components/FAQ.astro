@@ -1,0 +1,48 @@
+---
+const faqs = [
+  {
+    q: 'Does rubric+ replace our current systems?',
+    a: 'rubric+ sits alongside them. It integrates with your student information system and sits beside your LMS, so each does what it was built for.',
+  },
+  {
+    q: 'Can we keep our own rubrics?',
+    a: 'Yes. You assess against your own rubrics. The relevant QCAA rubrics are pre-loaded, so a coordinator fills one Create Assessment form instead of rebuilding the rubric downstream.',
+  },
+  {
+    q: 'Do teachers have to learn a new way to mark?',
+    a: 'No. Teachers mark the same essay the same way they always have, and the click is the entry: the calculations, the sheets and the reporting all happen because they marked.',
+  },
+  {
+    q: "What doesn't rubric+ do?",
+    a: "It doesn't mark: you mark your students' work, and AI is nowhere near the marking. It doesn't write the teacher's comments: the comment is part of the thinking, and the thinking stays the teacher's. It doesn't replace your LMS or your student information system: it sits alongside them. And it doesn't watch wellbeing: the default is to hold less rather than more.",
+  },
+  {
+    q: 'What about Australian privacy and data?',
+    a: 'Student evidence is held on Microsoft Azure in the Australia East region, encrypted, and shown only to the people whose role calls for it.',
+  },
+  {
+    q: 'How long does implementation take?',
+    a: 'It runs in phases across the year, usually with the senior school live first. We build it alongside you: we listen, and what we ship is considered because we listened.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'rubric+ is priced per student, per year, for the full platform, and a school can start with one part and add more. We will walk through it with you.',
+  },
+];
+---
+
+<div class="border-y border-rule">
+  {
+    faqs.map((f) => (
+      <details class="group border-b border-rule last:border-b-0">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5">
+          <span class="h-card">{f.q}</span>
+          <span class="font-display text-[22px] font-extrabold leading-none text-green transition-transform duration-200 motion-reduce:transition-none group-open:rotate-45">
+            +
+          </span>
+        </summary>
+        <p class="max-w-2xl pb-6 body-card">{f.a}</p>
+      </details>
+    ))
+  }
+</div>

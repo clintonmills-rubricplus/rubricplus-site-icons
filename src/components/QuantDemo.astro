@@ -1,0 +1,523 @@
+---
+// The quantitative marking screen: a Methods exam marked per question.
+// Faithful to Studio's quantitative view: the teacher arrives to full marks
+// and drags down where the student lost them; the familiarity mix totals
+// itself; the public QCAA ISMG converts the percentage into the mark.
+// The questions are dot points from the public QCAA Mathematical Methods
+// 2025 syllabus, Unit 3 (the unit IA2 assesses), deliberately not the
+// structure of any live assessment.
+
+const QS = [
+  { stem: 'Use the notation ∫&hairsp;<i>f</i>(<i>x</i>)&thinsp;d<i>x</i> for anti-derivatives, and determine anti-derivatives of polynomial functions.', fam: 'sf', max: 3 },
+  { stem: 'Determine derivatives of exponential functions with base <i>e</i>, where d/d<i>x</i>&thinsp;(<i>e</i><sup><i>x</i></sup>) = <i>e</i><sup><i>x</i></sup>.', fam: 'sf', max: 3 },
+  { stem: 'Use the chain rule: if <i>y</i> = <i>f</i>(<i>u</i>) and <i>u</i> = <i>g</i>(<i>x</i>), then d<i>y</i>/d<i>x</i> = (d<i>y</i>/d<i>u</i>)(d<i>u</i>/d<i>x</i>).', fam: 'sf', max: 4 },
+  { stem: 'Determine derivatives of trigonometric functions, where d/d<i>x</i>&thinsp;sin(<i>f</i>(<i>x</i>)) = <i>f</i>&hairsp;′(<i>x</i>)&thinsp;cos(<i>f</i>(<i>x</i>)).', fam: 'sf', max: 4 },
+  { stem: 'Understand and use the second derivative test, <i>f</i>&hairsp;″(<i>x</i>), for finding local maxima and minima.', fam: 'sf', max: 4 },
+  { stem: 'Use the product rule, d/d<i>x</i>&thinsp;[<i>uv</i>] = <i>u</i>′<i>v</i> + <i>uv</i>′, to determine the derivative of exponential, logarithmic and trigonometric functions.', fam: 'sf', max: 5 },
+  { stem: 'Determine and use the mean (expected value) of a discrete random variable, E(<i>X</i>) = <i>μ</i> = Σ&thinsp;<i>x</i>&thinsp;<i>p</i>(<i>x</i>).', fam: 'sf', max: 6 },
+  { stem: 'Calculate the mean <i>np</i> and variance <i>np</i>(1 − <i>p</i>) of a binomial distribution, and use it to model and solve problems.', fam: 'sf', max: 7 },
+  { stem: 'Use the quotient rule, d/d<i>x</i>&thinsp;[<i>u</i>/<i>v</i>] = (<i>u</i>′<i>v</i> − <i>uv</i>′)/<i>v</i><sup>2</sup>, expressing derivatives in simplest and factorised form.', fam: 'cf', max: 5 },
+  { stem: 'Solve equations involving exponential and logarithmic functions with base <i>e</i>, with and without technology.', fam: 'cf', max: 7 },
+  { stem: 'Solve problems that involve combinations of the chain rule, product rule and quotient rule to differentiate exponential, logarithmic and trigonometric functions.', fam: 'cu', max: 5 },
+  { stem: 'Model and solve problems that involve derivatives of exponential and logarithmic functions, with and without technology.', fam: 'cu', max: 7 },
+];
+
+const FAM_NAME: Record<string, string> = { sf: 'simple familiar', cf: 'complex familiar', cu: 'complex unfamiliar' };
+const FAM_MAX = { sf: 36, cf: 12, cu: 12 };
+const TOTAL = 60;
+
+// The public QCAA ISMG for the criterion, descriptor pairs as published.
+const T_A =
+  'consistently correct recall and use of mathematical knowledge; authoritative and accurate communication of mathematical knowledge; astute evaluation of the reasonableness of solutions; use of mathematical reasoning to correctly justify procedures and decisions; and fluent application of mathematical knowledge to solve problems in a comprehensive range of simple familiar, complex familiar and complex unfamiliar situations';
+const T_B =
+  'correct recall and use of mathematical knowledge; clear communication of mathematical knowledge; considered evaluation of the reasonableness of solutions; use of mathematical reasoning to justify procedures and decisions; and proficient application of mathematical knowledge to solve problems in simple familiar, complex familiar and complex unfamiliar situations';
+const T_C =
+  'thorough recall and use of mathematical knowledge; communication of mathematical knowledge; evaluation of the reasonableness of solutions; use of mathematical reasoning to justify procedures and decisions; and application of mathematical knowledge to solve problems in simple familiar and complex familiar situations';
+const T_D =
+  'recall and use of mathematical knowledge; communication of mathematical knowledge; evaluation of the reasonableness of some solutions; some use of mathematical reasoning; and some application of mathematical knowledge to make progress towards solving problems in simple familiar situations';
+const T_E = 'some recall and use of mathematical knowledge; and basic communication of mathematical knowledge';
+const T_F = 'infrequent recall and use of mathematical knowledge; and basic communication of some mathematical knowledge';
+const T_G = 'isolated recall and use of mathematical knowledge; and partial communication of rudimentary mathematical knowledge';
+const T_H =
+  'isolated and inaccurate recall and use of mathematical knowledge; and disjointed and unclear communication of mathematical knowledge.';
+
+const ISMG = [
+  { mark: 15, range: '93 – 100', text: T_A },
+  { mark: 14, range: '87 – 93', text: T_A },
+  { mark: 13, range: '80 – 87', text: T_B },
+  { mark: 12, range: '73 – 80', text: T_B },
+  { mark: 11, range: '67 – 73', text: T_C },
+  { mark: 10, range: '60 – 67', text: T_C },
+  { mark: 9, range: '53 – 60', text: T_D },
+  { mark: 8, range: '47 – 53', text: T_D },
+  { mark: 7, range: '40 – 47', text: T_E },
+  { mark: 6, range: '33 – 40', text: T_E },
+  { mark: 5, range: '27 – 33', text: T_F },
+  { mark: 4, range: '20 – 27', text: T_F },
+  { mark: 3, range: '13 – 20', text: T_G },
+  { mark: 2, range: '7 – 13', text: T_G },
+  { mark: 1, range: '0 – 7', text: T_H },
+  { mark: 0, range: '', text: 'The student response does not match any of the descriptors above.' },
+];
+---
+
+<div class="qd" data-qd>
+  <!-- Assessment results, exactly where Studio puts them -->
+  <div class="qd-card qd-result">
+    <div class="qd-result__head">
+      <span class="qd-result__title">Assessment Results</span>
+      <div class="qd-chips">
+        <span class="qd-chip qd-chip--target">Target: 80 %</span>
+        <span class="qd-chip qd-chip--mark">Mark: <b data-qd-mark>15</b> / 15</span>
+        <span class="qd-chip">Achieved: <b data-qd-pct>100</b> %</span>
+        <span class="qd-chip">Score: <b data-qd-score>60</b> / 60</span>
+      </div>
+    </div>
+    <div class="qd-fams">
+      <span class="qd-fam qd-fam--cu">Complex Unfamiliar: <b data-qd-cu>12</b> / 12</span>
+      <span class="qd-fam qd-fam--cf">Complex Familiar: <b data-qd-cf>12</b> / 12</span>
+      <span class="qd-fam qd-fam--sf">Simple Familiar: <b data-qd-sf>36</b> / 36</span>
+    </div>
+    <div class="qd-comment">
+      <p class="qd-comment__label">Teacher's comment</p>
+      <p data-qd-comment>
+        A commanding exam, Oliver. Fluent from simple familiar through to complex unfamiliar, with reasoning that
+        justifies every decision.
+      </p>
+    </div>
+  </div>
+
+  <!-- Section: Paper 1, one slider per question -->
+  <div class="qd-card">
+    <div class="qd-section__head">
+      <span class="qd-section__name">Section: Paper 1</span>
+      <span class="qd-secscore">Section Score: <b data-qd-sectotal>60</b> / 60</span>
+    </div>
+    <div class="qd-subhead">
+      <span>No · Question</span>
+      <span>Mark · Range</span>
+    </div>
+    <div class="qd-rows">
+      {
+        QS.map((q, i) => (
+          <div class="qd-row">
+            <span class="qd-no">{i + 1}</span>
+            <p class="qd-stem" set:html={q.stem} />
+            <div class="qd-ctrl">
+              <input
+                type="range"
+                min="0"
+                max={q.max}
+                step="0.5"
+                value={q.max}
+                data-qd-q={i}
+                data-fam={q.fam}
+                aria-label={`Question ${i + 1}, ${FAM_NAME[q.fam]}, out of ${q.max}`}
+              />
+              <span class="qd-val" data-qd-val={i}>{q.max}</span>
+              <span class={`qd-tag qd-tag--${q.fam}`}>{q.fam.toUpperCase()}</span>
+              <span class="qd-range">0.0 – {q.max}.0</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- The ISMG: the curriculum rubric does the converting -->
+  <div class="qd-card">
+    <p class="qd-ismg__title">Foundational knowledge and problem-solving</p>
+    <div class="qd-ismg__subhead">
+      <span>The student work has the following characteristics:</span>
+      <span class="qd-ismg__col">Range %</span>
+      <span class="qd-ismg__col">Mark</span>
+    </div>
+    <div class="qd-ismg__rows">
+      {
+        ISMG.map((r) => (
+          <div class={`qd-ismg__row${r.mark === 15 ? ' is-on' : ''}`} data-mk-row={r.mark}>
+            <p>{r.text}</p>
+            <span class="qd-ismg__col">{r.range}</span>
+            <span class="qd-ismg__col qd-ismg__mark">{r.mark}</span>
+          </div>
+        ))
+      }
+    </div>
+    <p class="qd-foot">Every question opens at full marks · drag where the marks went</p>
+  </div>
+</div>
+
+<style>
+  .qd {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .qd-card {
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    background: var(--color-paper);
+    padding: 16px 18px;
+  }
+
+  /* results */
+  .qd-result__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .qd-result__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .qd-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .qd-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-ink-soft);
+    background: var(--color-rule-soft);
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    padding: 5px 12px;
+    white-space: nowrap;
+  }
+  .qd-chip b {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .qd-chip--target {
+    background: var(--color-paper);
+    border-color: var(--color-ink);
+    color: var(--color-ink);
+  }
+  .qd-chip--mark {
+    background: var(--color-green-soft);
+    border-color: transparent;
+    color: var(--color-green-deep);
+  }
+  .qd-chip--mark b {
+    color: var(--color-green-deep);
+  }
+  .qd-fams {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+  .qd-fam {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    border-radius: 999px;
+    padding: 4px 11px;
+    white-space: nowrap;
+  }
+  .qd-fam b {
+    font-weight: 700;
+  }
+  .qd-fam--cu {
+    background: #fdf3e1;
+    color: #9a6a14;
+  }
+  .qd-fam--cf {
+    background: var(--color-green-soft);
+    color: var(--color-green-deep);
+  }
+  .qd-fam--sf {
+    background: #e8f4ee;
+    color: #2f6b43;
+  }
+  .qd-comment {
+    margin-top: 14px;
+    border: 1px solid var(--color-rule);
+    border-radius: 8px;
+    background: var(--color-paper-warm);
+    padding: 12px 14px;
+  }
+  .qd-comment__label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-ink-mute);
+  }
+  .qd-comment p[data-qd-comment] {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+
+  /* section */
+  .qd-section__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .qd-section__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .qd-secscore {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--color-green-deep);
+    background: var(--color-green-soft);
+    border-radius: 999px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .qd-secscore b {
+    font-weight: 700;
+  }
+  .qd-subhead {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-ink-mute);
+    padding: 12px 0 6px;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .qd-row {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 290px;
+    gap: 8px 14px;
+    align-items: center;
+    padding: 11px 2px;
+    border-bottom: 1px solid var(--color-rule-soft);
+  }
+  .qd-row:last-child {
+    border-bottom: 0;
+  }
+  .qd-no {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-ink-mute);
+    text-align: right;
+    padding-right: 2px;
+  }
+  .qd-stem {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  /* Variables set in serif italic, the way the product's LaTeX renders them.
+     System serifs only, so the no-third-party-fonts posture holds. */
+  .qd-stem :global(i) {
+    font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+    font-style: italic;
+    font-size: 1.1em;
+    line-height: 1;
+  }
+  .qd-stem :global(sup),
+  .qd-stem :global(sub) {
+    font-family: 'STIX Two Text', 'Times New Roman', Georgia, serif;
+    font-size: 0.72em;
+  }
+  .qd-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .qd-ctrl input[type='range'] {
+    flex: 1;
+    min-width: 100px;
+    accent-color: var(--color-green-deep);
+    cursor: pointer;
+  }
+  .qd-val {
+    flex: none;
+    min-width: 34px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--color-green-deep);
+    border-radius: 999px;
+    padding: 3px 7px;
+  }
+  .qd-tag {
+    flex: none;
+    width: 26px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 0;
+  }
+  .qd-tag--sf {
+    background: #e8f4ee;
+    color: #2f6b43;
+  }
+  .qd-tag--cf {
+    background: var(--color-green-soft);
+    color: var(--color-green-deep);
+  }
+  .qd-tag--cu {
+    background: #fdf3e1;
+    color: #9a6a14;
+  }
+  .qd-range {
+    flex: none;
+    width: 58px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-ink-mute);
+    white-space: nowrap;
+  }
+  @media (max-width: 760px) {
+    .qd-row {
+      grid-template-columns: 22px minmax(0, 1fr);
+    }
+    .qd-ctrl {
+      grid-column: 2;
+    }
+  }
+
+  /* ISMG */
+  .qd-ismg__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .qd-ismg__subhead,
+  .qd-ismg__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 74px 44px;
+    gap: 14px;
+    align-items: center;
+  }
+  .qd-ismg__subhead {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-ink-mute);
+    padding: 12px 8px 6px;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .qd-ismg__row {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--color-rule-soft);
+    border-radius: 6px;
+    transition: background 0.2s var(--ease-out);
+  }
+  .qd-ismg__row:last-child {
+    border-bottom: 0;
+  }
+  .qd-ismg__row p {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+  }
+  .qd-ismg__row.is-on {
+    background: var(--color-green-soft);
+  }
+  .qd-ismg__row.is-on p {
+    color: var(--color-green-deep);
+    font-weight: 500;
+  }
+  .qd-ismg__col {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--color-ink-soft);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .qd-ismg__mark {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .qd-foot {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-ink-mute);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .qd-ismg__row {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const QD_TOTAL = 60;
+  function qdMarkFor(pct: number) {
+    const TH = [93, 87, 80, 73, 67, 60, 53, 47, 40, 33, 27, 20, 13, 7, 0];
+    for (let i = 0; i < TH.length; i++) if (pct >= TH[i]) return 15 - i;
+    return 1;
+  }
+  function qdCommentFor(pct: number) {
+    if (pct >= 93)
+      return 'A commanding exam, Oliver. Fluent from simple familiar through to complex unfamiliar, with reasoning that justifies every decision.';
+    if (pct >= 80)
+      return 'Strong, proficient work, Oliver. The complex unfamiliar questions are where the last marks live.';
+    if (pct >= 60)
+      return 'A thorough foundation, Oliver. Simple and complex familiar are secure; we build toward the unfamiliar from here.';
+    if (pct >= 40)
+      return 'Solid recall to build on, Oliver. Next we work on communicating method and making progress in familiar problems.';
+    return 'We start with recall and clear communication of method, Oliver, and build from there.';
+  }
+  const qdFmt = (v: number) => (v % 1 ? v.toFixed(1) : String(v));
+
+  function wireQuant() {
+    document.querySelectorAll<HTMLElement>('[data-qd]').forEach((root) => {
+      if (root.dataset.wired) return;
+      root.dataset.wired = '1';
+      const sliders = [...root.querySelectorAll<HTMLInputElement>('input[type="range"]')];
+      const set = (sel: string, txt: string) => {
+        const el = root.querySelector(sel);
+        if (el) el.textContent = txt;
+      };
+      const recalc = () => {
+        let total = 0;
+        const fam: Record<string, number> = { sf: 0, cf: 0, cu: 0 };
+        const qs: number[] = [];
+        sliders.forEach((s) => {
+          const v = parseFloat(s.value);
+          total += v;
+          fam[s.dataset.fam as string] += v;
+          qs.push(v);
+          set(`[data-qd-val="${s.dataset.qdQ}"]`, qdFmt(v));
+        });
+        const pct = Math.round((total / QD_TOTAL) * 100);
+        const mark = qdMarkFor(pct);
+        set('[data-qd-score]', qdFmt(total));
+        set('[data-qd-sectotal]', qdFmt(total));
+        set('[data-qd-pct]', String(pct));
+        set('[data-qd-mark]', String(mark));
+        set('[data-qd-sf]', qdFmt(fam.sf));
+        set('[data-qd-cf]', qdFmt(fam.cf));
+        set('[data-qd-cu]', qdFmt(fam.cu));
+        set('[data-qd-comment]', qdCommentFor(pct));
+        root.querySelectorAll<HTMLElement>('[data-mk-row]').forEach((r) =>
+          r.classList.toggle('is-on', Number(r.dataset.mkRow) === mark)
+        );
+        window.dispatchEvent(new CustomEvent('rubric:mark-quant', { detail: { total, pct, mark, qs } }));
+      };
+      sliders.forEach((s) => s.addEventListener('input', recalc));
+    });
+  }
+  wireQuant();
+  document.addEventListener('astro:after-swap', wireQuant);
+</script>

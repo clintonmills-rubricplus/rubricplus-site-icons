@@ -1,0 +1,77 @@
+---
+import { NAV } from '../consts';
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="sticky top-0 z-50 border-b border-rule-soft bg-paper/90 backdrop-blur-md">
+  <div class="container-rb flex items-center gap-6 py-4">
+    <a href="/" class="flex items-center" aria-label="rubric+ home">
+      <img src="/brand/rubric-plus-logo.png" alt="rubric+" class="block h-6 w-auto" width="120" height="26" />
+    </a>
+
+    <nav class="ml-auto hidden items-center gap-7 lg:flex" aria-label="Primary">
+      {
+        NAV.map((item) => (
+          <a
+            href={item.href}
+            class={`font-display text-[14px] font-medium transition-colors duration-200 hover:text-ink ${isActive(item.href) ? 'text-ink' : 'text-ink-soft'}`}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a href="/contact" class="btn btn--primary hidden lg:inline-flex">Book a demo</a>
+
+    <button
+      id="nav-toggle"
+      class="ml-auto inline-flex items-center justify-center rounded-md border border-rule p-2 text-ink lg:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-rule-soft bg-paper lg:hidden">
+    <nav class="container-rb flex flex-col gap-1 py-4" aria-label="Mobile">
+      {
+        NAV.map((item) => (
+          <a href={item.href} class="font-display py-2 text-[15px] font-medium text-ink-soft hover:text-ink">
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/contact" class="btn btn--primary mt-3 justify-center">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  toggle?.addEventListener('click', () => {
+    setOpen(menu?.classList.contains('hidden') === true);
+  });
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.classList.contains('hidden') === false) {
+      setOpen(false);
+      (toggle as HTMLElement | null)?.focus();
+    }
+  });
+</script>

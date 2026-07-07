@@ -1,0 +1,878 @@
+---
+interface Props {
+  index: number;
+}
+const { index } = Astro.props;
+
+const lvc = (v: number) => ['', 'lv1', 'lv2', 'lv3', 'lv4'][v];
+
+// Scene 0 — the marking screen (Knowledge application), Sarah, discerning ticked
+const kaRows = [
+  { t: 'subtle and complex creation of perspectives in an imaginative text', on: true, r: '8.0–9.0' },
+  { t: 'discerning manipulation of the ways cultural assumptions and values underpin texts', on: true, r: '' },
+  { t: 'discerning use of aesthetic features and stylistic devices', on: true, r: '' },
+  { t: 'effective creation of perspectives and representations', on: false, r: '6.0–7.0' },
+  { t: 'effective manipulation of cultural assumptions and values', on: false, r: '' },
+  { t: 'appropriate use of aesthetic features and stylistic devices', on: false, r: '5.0' },
+];
+
+// Scene 3/4 — heat maps. Ten descriptor characteristics, real QCAA-style codes.
+const cols = ['KA1', 'KA2', 'KA3', 'OD1', 'OD2', 'OD3', 'OD4', 'TF1', 'TF2', 'TF3'];
+const students = [
+  { name: 'Sarah Chen', me: true, g: 'AABBCBCBBA' },
+  { name: 'Aisha Khan', g: 'BBABBABBCB' },
+  { name: 'Tom Reilly', g: 'CBBCDCBBCD' },
+  { name: 'Mia Donnelly', g: 'ABBABBABAA' },
+  { name: 'Jack Sullivan', g: 'BCCBBCDCBB' },
+  { name: 'Priya Nair', g: 'AABABBBABA' },
+  { name: 'Ben Harper', g: 'CDCBCBCDFC' },
+  { name: 'Grace Wu', g: 'BABBABBBAB' },
+  { name: 'Liam Foster', g: 'CCBDCBCBCC' },
+];
+const classes = [
+  { name: '12 A English', me: true, g: 'AABBCBCBBA' },
+  { name: '12 B English', g: 'BBBCBBCBBB' },
+  { name: '12 C English', g: 'AABBABBABA' },
+  { name: '12 D English', g: 'BBCBBCBBCB' },
+  { name: '12 E English', g: 'BCBBCBCBBB' },
+  { name: '12 F English', g: 'BBCBCBDCBB' },
+  { name: '12 G English', g: 'BBBBCBBCBB' },
+  { name: '12 H English', g: 'CBBCBBCBBC' },
+  { name: '12 I English', g: 'CCBDCBCBCC' },
+];
+const hmCols = `52px repeat(${cols.length}, 1fr)`;
+const codeMap: Record<string, string> = {
+  KA1: 'QCENG25O3.2.KA1', KA2: 'QCENG25O4.2.KA2', KA3: 'QCENG25O5.2.KA3',
+  OD1: 'QCENG25O1.2.OD1', OD2: 'QCENG25O2.2.OD2', OD3: 'QCENG25O6.2.OD3', OD4: 'QCENG25O7.2.OD4',
+  TF1: 'QCENG25O8.2.TF1', TF2: 'QCENG25O10.2.TF2', TF3: 'QCENG25O11.2.TF3',
+};
+const descMap: Record<string, string> = {
+  KA1: 'Creation of perspectives', KA2: 'Cultural assumptions', KA3: 'Aesthetic features',
+  OD1: 'Use of genre conventions', OD2: 'Establishment of roles and relationships',
+  OD3: 'Selection and synthesis', OD4: 'Cohesion and sequencing',
+  TF1: 'Language choices', TF2: 'Grammar and structures', TF3: 'Spelling and punctuation',
+};
+const studentVal: Record<string, string> = { A: '9', B: '7', C: '5', D: '3', F: '0' };
+const classVal: Record<string, string> = { A: '8.6', B: '7.1', C: '5.4', D: '3.2', F: '0.9' };
+
+// Scene 2 — Discovery, Sarah reading her own evidence. The thin marker on each
+// bar is the class average, the cohort-relative reading a student actually uses.
+const dsRows = [
+  { key: 'ka', label: 'Knowledge application', tag: 'Discerning', pct: 89, cohort: 71, desc: 'Discerning manipulation of cultural assumptions and values' },
+  { key: 'od', label: 'Organisation and development', tag: 'Discerning', pct: 88, cohort: 68, desc: 'Discerning organisation and development of ideas' },
+  { key: 'tf', label: 'Textual features', tag: 'Effective', pct: 75, cohort: 70, desc: 'Effective use of language features' },
+];
+
+// Scene 5 — Intelligence, band distribution per subject (A to E, left to right).
+const subjects = [
+  { name: 'English', val: '+6%', dist: [32, 38, 21, 7, 2] },
+  { name: 'Mathematics', val: '+3%', dist: [24, 35, 27, 11, 3] },
+  { name: 'Science', val: '+1%', dist: [20, 34, 30, 12, 4] },
+];
+const distBands = ['A', 'B', 'C', 'D', 'E'];
+const arcPts = '12,150 64,150 116,112 168,112 220,74 292,30';
+const arcDots = [
+  [12, 150],
+  [64, 150],
+  [116, 112],
+  [168, 112],
+  [220, 74],
+  [292, 30],
+];
+
+// Scenes 8–12: the quantitative side. Oliver's Methods exam, question by
+// question. Mirrors the qualitative scenes; the rubric:mark-quant listener
+// keeps Oliver's surfaces in step with the marking demo.
+const qCols = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12'];
+const qMax = [3, 3, 4, 4, 4, 5, 6, 7, 5, 7, 5, 7];
+const qFamTag = ['SF', 'SF', 'SF', 'SF', 'SF', 'SF', 'SF', 'SF', 'CF', 'CF', 'CU', 'CU'];
+const qDesc = [
+  'Anti-derivatives', 'Exponential derivatives', 'Chain rule', 'Trigonometric derivatives',
+  'Second derivative test', 'Product rule', 'Expected value', 'Binomial distribution',
+  'Quotient rule', 'Equations with base e', 'Combinations of rules', 'Exponential modelling',
+];
+const qGrade = (s: number, m: number) => {
+  const r = s / m;
+  return r >= 0.85 ? 'A' : r >= 0.7 ? 'B' : r >= 0.55 ? 'C' : r >= 0.4 ? 'D' : 'E';
+};
+const qFmtS = (v: number) => (v % 1 ? v.toFixed(1) : String(v));
+const qStudents = [
+  { name: 'Oliver Tran', me: true, s: [3, 3, 4, 4, 4, 5, 6, 7, 5, 7, 5, 7] },
+  { name: 'Hannah Whitfield', s: [3, 2.5, 3.5, 3, 4, 4, 5, 6, 4, 6, 4.5, 6] },
+  { name: 'Amara Okafor', s: [3, 3, 4, 3.5, 3, 4.5, 5.5, 6, 5, 6, 4, 7] },
+  { name: 'Jonas Park', s: [2.5, 2, 3, 3, 3.5, 4, 4, 5.5, 4, 5, 3.5, 5] },
+  { name: 'Freya Lindqvist', s: [3, 2.5, 3, 3, 3, 3.5, 4.5, 5, 3.5, 5, 3, 4] },
+  { name: 'Marco Costa', s: [2, 2, 2.5, 2.5, 3, 3, 3.5, 4.5, 3, 4, 2.5, 3.5] },
+  { name: 'Isla McKinnon', s: [3, 3, 3.5, 4, 3.5, 4.5, 5, 6, 4.5, 6, 4, 5.5] },
+  { name: 'Sam Whitehouse', s: [2.5, 2, 3, 2.5, 2, 3.5, 4, 4.5, 3, 4.5, 2, 3] },
+  { name: 'Ada Nwosu', s: [3, 2.5, 4, 3.5, 4, 4, 5, 6.5, 4, 6.5, 4.5, 6] },
+];
+const qClasses = [
+  { name: '12 A Methods', me: true, g: 'AABBABBAABBA' },
+  { name: '12 B Methods', g: 'BABBBABBABCB' },
+  { name: '12 C Methods', g: 'ABBCBBABBBBC' },
+  { name: '12 D Methods', g: 'BBCBBCBBCBCC' },
+  { name: '12 E Methods', g: 'BCBBCBBCBCCB' },
+  { name: '12 F Methods', g: 'CBCCBCBBCCDC' },
+  { name: '12 G Methods', g: 'BBABBBCBBBCB' },
+  { name: '12 H Methods', g: 'CBBCCBBCBCCC' },
+  { name: '12 I Methods', g: 'BCCBCBCBCCDB' },
+];
+const qClassVal: Record<string, string> = { A: '92%', B: '80%', C: '65%', D: '48%', E: '30%' };
+const qHmCols = `52px repeat(${qCols.length}, 1fr)`;
+const qFams = [
+  { key: 'sf', label: 'Simple familiar', span: 'Questions 1–8', max: 36 },
+  { key: 'cf', label: 'Complex familiar', span: 'Questions 9–10', max: 12 },
+  { key: 'cu', label: 'Complex unfamiliar', span: 'Questions 11–12', max: 12 },
+];
+---
+
+{
+  index === 0 && (
+    <div class="flex h-full flex-col text-ink">
+      <div class="flex items-center justify-between">
+        <p class="font-display text-[12.5px] font-bold">Knowledge application</p>
+        <span class="rounded-full bg-green-soft px-2.5 py-1 font-mono text-[9.5px] font-semibold text-green-deep">
+          Section 8 / 9
+        </span>
+      </div>
+      <div class="mt-2 flex items-center justify-between border-b border-rule pb-1.5">
+        <p class="font-mono text-[8px] uppercase tracking-wider text-ink-mute">The student work has the characteristics</p>
+        <p class="font-mono text-[8px] uppercase tracking-wider text-ink-mute">Range</p>
+      </div>
+      <div class="mt-0.5 flex flex-col">
+        {kaRows.map((row, i) => (
+          <div class={`mk-row${i === kaRows.length - 1 ? ' md:max-lg:hidden' : ''}`}>
+            <span class={`mk-box${row.on ? ' mk-box--on' : ''}`}>
+              {row.on && (
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              )}
+            </span>
+            <span class="mk-text" style={row.on ? 'color:var(--color-ink)' : 'color:var(--color-ink-mute)'}>
+              {row.t}
+            </span>
+            {row.r && <span class="mk-range">{row.r}</span>}
+          </div>
+        ))}
+      </div>
+      <div class="mt-auto flex items-center justify-between pt-2.5">
+        <span class="font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">Sarah · 1 comment</span>
+        <span class="rounded-full bg-green px-3.5 py-1.5 text-[11px] font-bold text-ink">Verify</span>
+      </div>
+    </div>
+  )
+}
+
+{
+  index === 1 && (
+    <div class="flex h-full flex-col text-ink">
+      <div class="flex items-center justify-between border-b border-rule pb-2.5">
+        <p class="font-display text-[12.5px] font-bold">Assessment result · Sarah</p>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-green-soft px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-wider text-green-deep">
+          <span class="h-1.5 w-1.5 rounded-full bg-green-deep" />
+          Calculated
+        </span>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-2.5">
+        {[
+          ['Mark', '21 / 25'],
+          ['Achieved', '84%'],
+          ['Grade', 'A'],
+        ].map(([k, v]) => (
+          <div class="rounded-lg border border-rule bg-paper-warm px-3 py-2.5">
+            <p class="font-mono text-[8px] uppercase tracking-wider text-ink-mute">{k}</p>
+            <p class="mt-1 font-display text-[19px] font-extrabold tracking-[-0.02em] text-ink">{v}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-4 rounded-md border border-rule bg-paper-warm p-3.5 text-[11.5px] leading-relaxed text-ink-soft">
+        “An excellent effort, Sarah. You handle cultural assumptions and values with real{' '}
+        <span class="font-semibold text-ink">discernment</span>, positioning your reader with care. Argument structure
+        is the next lift.”
+      </div>
+      <p class="mt-auto pt-3 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+        Every tick, totalled automatically
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 2 && (
+    <div class="flex h-full flex-col">
+      <div class="flex items-baseline justify-between gap-2">
+        <p class="font-display text-[13px] font-bold text-ink">Sarah · English</p>
+        <span class="font-mono text-[8px] uppercase tracking-wider text-ink-mute">IA2 · Imaginative response</span>
+      </div>
+      <div class="mt-4 flex flex-col gap-3.5">
+        {dsRows.map((b) => (
+          <div data-ds-row={b.key}>
+            <div class="flex items-center justify-between gap-2 text-[11.5px]">
+              <span class="text-ink">{b.label}</span>
+              <span class="font-semibold text-green-deep" data-ds-tag>{b.tag}</span>
+            </div>
+            <div class="relative mt-1.5 h-2 rounded-full bg-rule">
+              <div class="h-2 rounded-full bg-green-deep" data-ds-bar style={`width:${b.pct}%`} />
+              <span class="absolute top-[-2px] h-3 w-[2px] rounded bg-ink/40" style={`left:${b.cohort}%`} />
+            </div>
+            <p class="mt-1 font-mono text-[8px] uppercase tracking-wider text-ink-mute md:max-lg:hidden" data-ds-desc>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-4 rounded-md border border-rule bg-paper-warm p-3 text-[11px] leading-relaxed text-ink-soft md:max-lg:hidden" data-ds-comment>
+        “You handle cultural assumptions and values with real discernment. Language is the next lift.”
+      </div>
+      <div class="mt-auto flex items-center justify-between gap-2 pt-3 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+        <span data-ds-focus>Next focus · textual features</span>
+        <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2.5 w-[2px] rounded bg-ink/40" /> class average</span>
+      </div>
+    </div>
+  )
+}
+
+{
+  index === 3 && (
+    <div class="flex h-full flex-col text-ink">
+      <div>
+        <p class="font-display text-[12.5px] font-bold">Subject Performance Heat Map By Student</p>
+        <p class="mt-1 font-mono text-[8px] leading-tight text-ink-mute">
+          Ranked by grade acquired: A = 10/10 · B = 8/10 · C = 6/10 · D = 4/10 · E = 2/10 · F = 0/10
+        </p>
+      </div>
+      <div class="relative mt-3" data-hm>
+        <div class="hm-grid" style={`grid-template-columns:${hmCols}`}>
+          <span />
+          {cols.map((c) => (
+            <span class="hm-col">{c}</span>
+          ))}
+        </div>
+        <div class="mt-1.5 flex flex-col gap-[3px]">
+          {students.map((st) => (
+            <div class={`hm-grid${st.me ? ' hm-row--me' : ''}`} style={`grid-template-columns:${hmCols}`}>
+              <span class="hm-name">{st.name}</span>
+              {st.g.split('').map((g, ci) => (
+                <span
+                  class={`hm-cell g${g}${st.me && ci === 1 ? ' hm-sel' : ''}`}
+                  data-name={st.name}
+                  data-code={codeMap[cols[ci]]}
+                  data-tag={cols[ci]}
+                  data-desc={descMap[cols[ci]]}
+                  data-grade={g}
+                  data-val={studentVal[g]}
+                  data-default={st.me && ci === 1 ? 'true' : undefined}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="hm-tip" data-tip aria-hidden="true">
+          <div class="hm-tip__code" data-tip-code />
+          <div class="hm-tip__row">
+            <span class="hm-tip__sw" data-tip-sw />
+            <span data-tip-name />
+          </div>
+          <div class="hm-tip__desc" data-tip-desc />
+        </div>
+      </div>
+      <p class="mt-auto pt-3 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+        Hover a cell for the student and descriptor
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 4 && (
+    <div class="flex h-full flex-col text-ink">
+      <div>
+        <p class="font-display text-[12.5px] font-bold">Subject Performance Heat Map By Class</p>
+        <p class="mt-1 font-mono text-[8px] leading-tight text-ink-mute">
+          Ranked by grade acquired: A = 10/10 · B = 8/10 · C = 6/10 · D = 4/10 · E = 2/10 · F = 0/10
+        </p>
+      </div>
+      <div class="relative mt-3" data-hm>
+        <div class="hm-grid" style={`grid-template-columns:${hmCols}`}>
+          <span />
+          {cols.map((c) => (
+            <span class="hm-col">{c}</span>
+          ))}
+        </div>
+        <div class="mt-1.5 flex flex-col gap-[3px]">
+          {classes.map((cl) => (
+            <div class={`hm-grid${cl.me ? ' hm-row--me' : ''}`} style={`grid-template-columns:${hmCols}`}>
+              <span class="hm-name">{cl.name}</span>
+              {cl.g.split('').map((g, ci) => (
+                <span
+                  class={`hm-cell g${g}${cl.me && ci === 4 ? ' hm-sel' : ''}`}
+                  data-name={cl.name}
+                  data-code={codeMap[cols[ci]]}
+                  data-tag={cols[ci]}
+                  data-desc={descMap[cols[ci]]}
+                  data-grade={g}
+                  data-val={classVal[g]}
+                  data-default={cl.me && ci === 4 ? 'true' : undefined}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="hm-tip" data-tip aria-hidden="true">
+          <div class="hm-tip__code" data-tip-code />
+          <div class="hm-tip__row">
+            <span class="hm-tip__sw" data-tip-sw />
+            <span data-tip-name />
+          </div>
+          <div class="hm-tip__desc" data-tip-desc />
+        </div>
+      </div>
+      <p class="mt-auto pt-3 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+        Sarah's class, set against every class in the subject
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 5 && (
+    <div class="flex h-full flex-col">
+      <div class="flex items-baseline justify-between gap-2">
+        <p class="font-display text-[13px] font-bold text-ink">Across the school</p>
+        <span class="font-mono text-[8px] uppercase tracking-wider text-ink-mute">Senior · this year</span>
+      </div>
+      <p class="mt-1 font-mono text-[8px] uppercase tracking-wider text-ink-mute">Band distribution by subject · growth on last year</p>
+      <div class="mt-4 flex flex-col gap-4">
+        {subjects.map((s) => (
+          <div>
+            <div class="flex items-center justify-between text-[12px]">
+              <span class="font-semibold text-ink">{s.name}</span>
+              <span class="font-mono text-[11px] text-green-deep">{s.val}</span>
+            </div>
+            <div class="mt-1.5 flex h-2.5 overflow-hidden rounded-full">
+              {s.dist.map((w, i) => (
+                <span class={`g${distBands[i]} block h-full`} style={`width:${w}%`} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="mt-4 flex items-center gap-3 font-mono text-[8px] uppercase tracking-wider text-ink-mute">
+        {distBands.map((b) => (
+          <span class="inline-flex items-center gap-1"><span class={`g${b} inline-block h-2 w-2 rounded-[2px]`} /> {b}</span>
+        ))}
+      </div>
+      <p class="mt-auto pt-4 font-mono text-[9px] uppercase tracking-wider text-ink-mute">Resourcing grounded in evidence</p>
+    </div>
+  )
+}
+
+{
+  index === 6 && (
+    <div class="flex h-full flex-col">
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-green-soft font-display text-[13px] font-bold text-green-deep">S</span>
+        <div>
+          <p class="font-display text-[13px] font-bold text-ink">Sarah · English</p>
+          <p class="font-mono text-[9px] uppercase tracking-wider text-ink-mute">What the teacher saw</p>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="scene-chip lv3" data-pv-chip="ka">Knowledge application · <b data-pv-tag>Discerning</b></span>
+        <span class="scene-chip lv3" data-pv-chip="od">Organisation · <b data-pv-tag>Discerning</b></span>
+        <span class="scene-chip lv2" data-pv-chip="tf">Textual features · <b data-pv-tag>Effective</b></span>
+      </div>
+      <div class="mt-4 rounded-md border border-rule bg-paper-warm p-4 text-[12.5px] leading-relaxed text-ink-soft" data-pv-comment>
+        <span class="font-semibold text-ink">Strong</span> in knowledge application and organisation.
+        <span class="font-semibold text-ink">Next lift</span> is textual features.
+      </div>
+      <p class="mt-3 text-[11.5px] leading-relaxed text-ink-soft" data-pv-ask>
+        Something to ask tonight: which word choice is she proudest of?
+      </p>
+      <p class="mt-auto pt-4 font-mono text-[9px] uppercase tracking-wider text-ink-mute">A conversation you can both act on</p>
+    </div>
+  )
+}
+
+{
+  index === 8 && (
+    <div class="flex h-full flex-col">
+      <div class="flex items-baseline justify-between gap-2">
+        <p class="font-display text-[13px] font-bold text-ink">Oliver · Mathematical Methods</p>
+        <span class="font-mono text-[8px] uppercase tracking-wider text-ink-mute">IA2 · Examination</span>
+      </div>
+      <div class="mt-4 flex flex-col gap-3.5">
+        {qFams.map((f) => (
+          <div data-dsq-row={f.key}>
+            <div class="flex items-center justify-between gap-2 text-[11.5px]">
+              <span class="text-ink">{f.label}</span>
+              <span class="font-mono font-semibold text-green-deep" data-dsq-tag>{f.max} / {f.max}</span>
+            </div>
+            <div class="relative mt-1.5 h-2 rounded-full bg-rule">
+              <div class="h-2 rounded-full bg-green-deep" data-dsq-bar style="width:100%" />
+            </div>
+            <p class="mt-1 font-mono text-[8px] uppercase tracking-wider text-ink-mute md:max-lg:hidden">{f.span}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-4 rounded-md border border-rule bg-paper-warm p-3 text-[11px] leading-relaxed text-ink-soft md:max-lg:hidden" data-dsq-comment>
+        “Fluent across every situation type. The reasoning justifies each decision.”
+      </div>
+      <p class="mt-auto pt-3 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute" data-dsq-focus>
+        Full marks across the paper
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 9 && (
+    <div class="flex h-full flex-col text-ink">
+      <div>
+        <p class="font-display text-[12.5px] font-bold">Class Performance Heat Map By Question</p>
+        <p class="mt-1 font-mono text-[8px] leading-tight text-ink-mute">
+          Cell colour · the score against the question maximum
+        </p>
+      </div>
+      <div class="relative mt-3" data-hm>
+        <div class="hm-grid" style={`grid-template-columns:${qHmCols}`}>
+          <span />
+          {qCols.map((c) => (
+            <span class="hm-col">{c}</span>
+          ))}
+        </div>
+        <div class="mt-1.5 flex flex-col gap-[3px]">
+          {qStudents.map((st) => (
+            <div class={`hm-grid${st.me ? ' hm-row--me' : ''}`} style={`grid-template-columns:${qHmCols}`}>
+              <span class="hm-name">{st.name}</span>
+              {st.s.map((v, ci) => (
+                <span
+                  class={`hm-cell g${qGrade(v, qMax[ci])}${st.me && ci === 9 ? ' hm-sel' : ''}`}
+                  data-name={st.name}
+                  data-code={`MAM.IA2.${qCols[ci]}`}
+                  data-tag={`${qCols[ci]} · ${qFamTag[ci]}`}
+                  data-desc={qDesc[ci]}
+                  data-grade={qGrade(v, qMax[ci])}
+                  data-val={`${qFmtS(v)} / ${qMax[ci]}`}
+                  data-default={st.me && ci === 9 ? 'true' : undefined}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="hm-tip" data-tip aria-hidden="true">
+          <div class="hm-tip__code" data-tip-code />
+          <div class="hm-tip__row">
+            <span class="hm-tip__sw" data-tip-sw />
+            <span data-tip-name />
+          </div>
+          <div class="hm-tip__desc" data-tip-desc />
+        </div>
+      </div>
+      <p class="mt-auto pt-3 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+        Hover a cell for the student and question
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 10 && (
+    <div class="flex h-full flex-col text-ink">
+      <div>
+        <p class="font-display text-[12.5px] font-bold">Subject Heat Map By Class · By Question</p>
+        <p class="mt-1 font-mono text-[8px] leading-tight text-ink-mute">
+          Cell colour · class average against the question maximum
+        </p>
+      </div>
+      <div class="relative mt-3" data-hm>
+        <div class="hm-grid" style={`grid-template-columns:${qHmCols}`}>
+          <span />
+          {qCols.map((c) => (
+            <span class="hm-col">{c}</span>
+          ))}
+        </div>
+        <div class="mt-1.5 flex flex-col gap-[3px]">
+          {qClasses.map((cl) => (
+            <div class={`hm-grid${cl.me ? ' hm-row--me' : ''}`} style={`grid-template-columns:${qHmCols}`}>
+              <span class="hm-name">{cl.name}</span>
+              {cl.g.split('').map((g, ci) => (
+                <span
+                  class={`hm-cell g${g}${cl.me && ci === 9 ? ' hm-sel' : ''}`}
+                  data-name={cl.name}
+                  data-code={`MAM.IA2.${qCols[ci]}`}
+                  data-tag={`${qCols[ci]} · ${qFamTag[ci]}`}
+                  data-desc={qDesc[ci]}
+                  data-grade={g}
+                  data-val={qClassVal[g]}
+                  data-default={cl.me && ci === 9 ? 'true' : undefined}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="hm-tip" data-tip aria-hidden="true">
+          <div class="hm-tip__code" data-tip-code />
+          <div class="hm-tip__row">
+            <span class="hm-tip__sw" data-tip-sw />
+            <span data-tip-name />
+          </div>
+          <div class="hm-tip__desc" data-tip-desc />
+        </div>
+      </div>
+      <p class="mt-auto pt-3 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+        Oliver's class, set against every Methods class
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 11 && (
+    <div class="flex h-full flex-col">
+      <div class="flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-green-soft font-display text-[13px] font-bold text-green-deep">O</span>
+        <div>
+          <p class="font-display text-[13px] font-bold text-ink">Oliver · Mathematical Methods</p>
+          <p class="font-mono text-[9px] uppercase tracking-wider text-ink-mute">What the teacher saw</p>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <span class="scene-chip lv3" data-pvq-chip="sf">Simple familiar · <b data-pvq-tag>36/36</b></span>
+        <span class="scene-chip lv3" data-pvq-chip="cf">Complex familiar · <b data-pvq-tag>12/12</b></span>
+        <span class="scene-chip lv3" data-pvq-chip="cu">Complex unfamiliar · <b data-pvq-tag>12/12</b></span>
+      </div>
+      <div class="mt-4 rounded-md border border-rule bg-paper-warm p-4 text-[12.5px] leading-relaxed text-ink-soft" data-pvq-comment>
+        <span class="font-semibold text-ink">Fluent</span> across the whole paper. The reasoning justified every
+        decision.
+      </div>
+      <p class="mt-3 text-[11.5px] leading-relaxed text-ink-soft" data-pvq-ask>
+        Something to ask tonight: which question was he proudest of cracking?
+      </p>
+      <p class="mt-auto pt-4 font-mono text-[9px] uppercase tracking-wider text-ink-mute">A conversation you can both act on</p>
+    </div>
+  )
+}
+
+{
+  index === 12 && (
+    <div class="flex h-full flex-col">
+      <p class="font-display text-[13px] font-bold text-ink">Optimisation · three years</p>
+      <div class="mt-3 flex flex-1 gap-3">
+        <div class="flex flex-col justify-between py-1 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+          <span>Fluent</span>
+          <span>Proficient</span>
+          <span>Developing</span>
+          <span>Emerging</span>
+        </div>
+        <svg viewBox="0 0 300 170" class="w-full" preserveAspectRatio="none">
+          {[24, 65, 106, 150].map((y) => (
+            <line x1="0" y1={y} x2="300" y2={y} stroke="var(--color-rule)" stroke-width="1" />
+          ))}
+          <polyline points={arcPts} fill="none" stroke="var(--color-green)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+          {arcDots.map(([x, y]) => (
+            <circle cx={x} cy={y} r="4.5" fill="#fff" stroke="var(--color-green-deep)" stroke-width="2" />
+          ))}
+        </svg>
+      </div>
+      <div class="mt-2 flex justify-between font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+        <span>Year 10</span>
+        <span>Year 11</span>
+        <span>Year 12</span>
+      </div>
+    </div>
+  )
+}
+
+{
+  index === 7 && (
+    <div class="flex h-full flex-col">
+      <p class="font-display text-[13px] font-bold text-ink">Cultural Assumptions · three years</p>
+      <div class="mt-3 flex flex-1 gap-3">
+        <div class="flex flex-col justify-between py-1 font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+          <span>Discerning</span>
+          <span>Effective</span>
+          <span>Suitable</span>
+          <span>Adequate</span>
+        </div>
+        <svg viewBox="0 0 300 170" class="w-full" preserveAspectRatio="none">
+          {[24, 65, 106, 150].map((y) => (
+            <line x1="0" y1={y} x2="300" y2={y} stroke="var(--color-rule)" stroke-width="1" />
+          ))}
+          <polyline points={arcPts} fill="none" stroke="var(--color-green)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+          {arcDots.map(([x, y]) => (
+            <circle cx={x} cy={y} r="4.5" fill="#fff" stroke="var(--color-green-deep)" stroke-width="2" />
+          ))}
+        </svg>
+      </div>
+      <div class="mt-2 flex justify-between font-mono text-[8.5px] uppercase tracking-wider text-ink-mute">
+        <span>Year 10</span>
+        <span>Year 11</span>
+        <span>Year 12</span>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  function ariaFor(c) {
+    return (c.dataset.name || '') + ', ' + (c.dataset.desc || '') + ', grade ' + (c.dataset.grade || '');
+  }
+  function fillTip(tip, c) {
+    tip.querySelector('[data-tip-code]').textContent = c.dataset.code || '';
+    tip.querySelector('[data-tip-sw]').className = 'hm-tip__sw g' + (c.dataset.grade || 'B');
+    tip.querySelector('[data-tip-name]').innerHTML = (c.dataset.name || '') + ': <b>' + (c.dataset.val || '') + '</b>';
+    tip.querySelector('[data-tip-desc]').textContent = (c.dataset.tag || '') + ' · ' + (c.dataset.desc || '');
+  }
+  function placeTip(tip, wrap, c) {
+    const wr = wrap.getBoundingClientRect();
+    const cr = c.getBoundingClientRect();
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+    let left = cr.left - wr.left + cr.width / 2 - tw / 2;
+    left = Math.max(0, Math.min(left, wr.width - tw));
+    let top = cr.top - wr.top + cr.height + 6;
+    if (top + th > wr.height) top = cr.top - wr.top - th - 6;
+    if (top < 0) top = 0;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function wireHeatmaps() {
+    document.querySelectorAll('[data-hm]').forEach((wrap) => {
+      const tip = wrap.querySelector('[data-tip]');
+      if (!tip) return;
+      const cells = [...wrap.querySelectorAll('.hm-cell')];
+      const def = wrap.querySelector('.hm-cell[data-default]') || cells[0];
+      if (!wrap.dataset.wired) {
+        wrap.dataset.wired = '1';
+        // One tab stop per heat map; arrows move between cells; focus drives the tooltip.
+        const rowCount = wrap.querySelectorAll('.hm-name').length || 1;
+        const perRow = Math.round(cells.length / rowCount);
+        cells.forEach((c) => {
+          c.setAttribute('role', 'img');
+          c.setAttribute('aria-label', ariaFor(c));
+          c.tabIndex = c === def ? 0 : -1;
+          c.addEventListener('mouseenter', () => {
+            fillTip(tip, c);
+            placeTip(tip, wrap, c);
+          });
+          c.addEventListener('focus', () => {
+            fillTip(tip, c);
+            placeTip(tip, wrap, c);
+          });
+        });
+        wrap.addEventListener('keydown', (e) => {
+          const idx = cells.indexOf(document.activeElement);
+          if (idx < 0) return;
+          let next = -1;
+          if (e.key === 'ArrowRight') next = idx + 1;
+          else if (e.key === 'ArrowLeft') next = idx - 1;
+          else if (e.key === 'ArrowDown') next = idx + perRow;
+          else if (e.key === 'ArrowUp') next = idx - perRow;
+          else if (e.key === 'Home') next = idx - (idx % perRow);
+          else if (e.key === 'End') next = idx - (idx % perRow) + perRow - 1;
+          if (next < 0 || next >= cells.length) return;
+          e.preventDefault();
+          cells.forEach((c) => (c.tabIndex = -1));
+          cells[next].tabIndex = 0;
+          cells[next].focus();
+        });
+        wrap.addEventListener('mouseleave', () => {
+          if (def) {
+            fillTip(tip, def);
+            placeTip(tip, wrap, def);
+          }
+        });
+      }
+      if (def) {
+        fillTip(tip, def);
+        placeTip(tip, wrap, def);
+      }
+    });
+  }
+  wireHeatmaps();
+  window.addEventListener('resize', wireHeatmaps);
+  document.addEventListener('astro:after-swap', wireHeatmaps);
+
+  // The live link: when the visitor re-marks Sarah in MarkingDemo, the same
+  // event ReportFlow consumes also updates her Discovery panel, her row on the
+  // student heat map, and the parent card. Pages without the marking grid
+  // never fire the event, so this is inert everywhere else. School-level
+  // panels stay static: one student does not move school-wide figures.
+  const BANDS = {
+    ka: { max: 9, bands: [[8, 'Discerning', 'A'], [6, 'Effective', 'B'], [5, 'Appropriate', 'C'], [3, 'Superficial', 'D'], [0, 'Fragmented', 'E']] },
+    od: { max: 8, bands: [[7, 'Discerning', 'A'], [5, 'Effective', 'B'], [4, 'Suitable', 'C'], [2, 'Inconsistent', 'D'], [0, 'Fragmented', 'E']] },
+    tf: { max: 8, bands: [[7, 'Discerning', 'A'], [5, 'Effective', 'B'], [4, 'Suitable', 'C'], [2, 'Inconsistent', 'D'], [0, 'Fragmented', 'E']] },
+  };
+  const NAMES = { ka: 'knowledge application', od: 'organisation and development', tf: 'textual features' };
+  const DS_STEMS = {
+    ka: (adj) => adj + ' manipulation of cultural assumptions and values',
+    od: (adj) => adj + ' organisation and development of ideas',
+    tf: (adj) => adj + ' use of language features',
+  };
+  const ASKS = {
+    ka: 'Something to ask tonight: whose perspective does her piece take, and why?',
+    od: 'Something to ask tonight: how does her argument build from start to finish?',
+    tf: 'Something to ask tonight: which word choice is she proudest of?',
+  };
+  const CHIP_LV = { A: 'lv3', B: 'lv2', C: 'lv1', D: 'lv1', E: 'lv1' };
+  const COL_CRIT = ['ka', 'ka', 'ka', 'od', 'od', 'od', 'od', 'tf', 'tf', 'tf'];
+  function bandFor(key, score) {
+    const b = BANDS[key].bands.find((x) => score >= x[0]) || BANDS[key].bands[BANDS[key].bands.length - 1];
+    return { label: b[1], letter: b[2] };
+  }
+  function dsComment(pct) {
+    if (pct >= 80) return '“You handle cultural assumptions and values with real discernment. Language is the next lift.”';
+    if (pct >= 65) return '“Strong control of perspective. Sharper synthesis lifts it again.”';
+    if (pct >= 50) return '“The ideas are there. Tighter organisation and more precise language raise the mark.”';
+    return '“A foundation to build on. Perspectives and structure come next.”';
+  }
+  window.addEventListener('rubric:mark', (e) => {
+    const d = e.detail || {};
+    if (typeof d.ka !== 'number') return;
+    const scores = { ka: d.ka, od: d.od, tf: d.tf };
+    const band = { ka: bandFor('ka', d.ka), od: bandFor('od', d.od), tf: bandFor('tf', d.tf) };
+    const keys = ['ka', 'od', 'tf'];
+    const lift = keys.reduce((a, b) => (scores[b] / BANDS[b].max < scores[a] / BANDS[a].max ? b : a));
+
+    // Discovery (scene 2)
+    keys.forEach((k) => {
+      document.querySelectorAll('[data-ds-row="' + k + '"]').forEach((row) => {
+        const tag = row.querySelector('[data-ds-tag]');
+        if (tag) tag.textContent = band[k].label;
+        const bar = row.querySelector('[data-ds-bar]');
+        if (bar) bar.style.width = Math.round((scores[k] / BANDS[k].max) * 100) + '%';
+        const desc = row.querySelector('[data-ds-desc]');
+        if (desc) desc.textContent = DS_STEMS[k](band[k].label);
+      });
+    });
+    document.querySelectorAll('[data-ds-comment]').forEach((el) => (el.textContent = dsComment(d.pct)));
+    document.querySelectorAll('[data-ds-focus]').forEach((el) => (el.textContent = 'Next focus · ' + NAMES[lift]));
+
+    // Sarah's row on the student heat map (scene 3)
+    document.querySelectorAll('.hm-row--me').forEach((row) => {
+      const name = row.querySelector('.hm-name');
+      if (!name || name.textContent.indexOf('Sarah') < 0) return;
+      [...row.querySelectorAll('.hm-cell')].forEach((c, ci) => {
+        const k = COL_CRIT[ci];
+        if (!k) return;
+        c.className = c.className.replace(/\bg[A-F]\b/, 'g' + band[k].letter);
+        c.dataset.grade = band[k].letter;
+        c.dataset.val = String(scores[k]);
+        c.setAttribute('aria-label', ariaFor(c));
+      });
+      const wrap = row.closest('[data-hm]');
+      const tip = wrap && wrap.querySelector('[data-tip]');
+      const def = wrap && wrap.querySelector('.hm-cell[data-default]');
+      if (tip && def) {
+        fillTip(tip, def);
+        placeTip(tip, wrap, def);
+      }
+    });
+
+    // Perspective (scene 6)
+    keys.forEach((k) => {
+      document.querySelectorAll('[data-pv-chip="' + k + '"]').forEach((chip) => {
+        chip.className = 'scene-chip ' + CHIP_LV[band[k].letter];
+        const tag = chip.querySelector('[data-pv-tag]');
+        if (tag) tag.textContent = band[k].label;
+      });
+    });
+    const best = Math.max(scores.ka / 9, scores.od / 8, scores.tf / 8);
+    const strong = keys.filter((k) => scores[k] / BANDS[k].max === best).map((k) => NAMES[k]);
+    document.querySelectorAll('[data-pv-comment]').forEach((el) => {
+      el.innerHTML =
+        strong.length === keys.length
+          ? 'Working at <span class="font-semibold text-ink">' + band.ka.label.toLowerCase() +
+            '</span> across all three criteria. <span class="font-semibold text-ink">Next lift</span> is ' + NAMES[lift] + '.'
+          : '<span class="font-semibold text-ink">Strong</span> in ' +
+            (strong.length > 1 ? strong.join(' and ') : strong[0]) +
+            '. <span class="font-semibold text-ink">Next lift</span> is ' + NAMES[lift] + '.';
+    });
+    document.querySelectorAll('[data-pv-ask]').forEach((el) => (el.textContent = ASKS[lift]));
+  });
+
+  // The quantitative live link: Oliver's surfaces follow the Methods sliders.
+  const Q_MAX = [3, 3, 4, 4, 4, 5, 6, 7, 5, 7, 5, 7];
+  const Q_FAM = ['sf', 'sf', 'sf', 'sf', 'sf', 'sf', 'sf', 'sf', 'cf', 'cf', 'cu', 'cu'];
+  const FAMQ = { sf: { max: 36, label: 'simple familiar' }, cf: { max: 12, label: 'complex familiar' }, cu: { max: 12, label: 'complex unfamiliar' } };
+  const ASKS_Q = {
+    sf: 'Something to ask tonight: which routine step cost the marks, and how would he catch it next time?',
+    cf: 'Something to ask tonight: where did a familiar method need adapting, and how did he spot it?',
+    cu: 'Something to ask tonight: how did he start the question nobody had seen before?',
+  };
+  const qFmt = (v) => (v % 1 ? v.toFixed(1) : String(v));
+  const qGradeOf = (s, m) => {
+    const r = s / m;
+    return r >= 0.85 ? 'A' : r >= 0.7 ? 'B' : r >= 0.55 ? 'C' : r >= 0.4 ? 'D' : 'E';
+  };
+  window.addEventListener('rubric:mark-quant', (e) => {
+    const d = e.detail || {};
+    if (!Array.isArray(d.qs)) return;
+    const fam = { sf: 0, cf: 0, cu: 0 };
+    d.qs.forEach((v, i) => (fam[Q_FAM[i]] += v));
+    const fkeys = ['sf', 'cf', 'cu'];
+    const ratio = {};
+    fkeys.forEach((k) => (ratio[k] = fam[k] / FAMQ[k].max));
+    const lift = fkeys.reduce((a, b) => (ratio[b] < ratio[a] ? b : a));
+    const full = d.total === 60;
+
+    // Discovery (scene 8)
+    fkeys.forEach((k) => {
+      document.querySelectorAll('[data-dsq-row="' + k + '"]').forEach((row) => {
+        const tag = row.querySelector('[data-dsq-tag]');
+        if (tag) tag.textContent = qFmt(fam[k]) + ' / ' + FAMQ[k].max;
+        const bar = row.querySelector('[data-dsq-bar]');
+        if (bar) bar.style.width = Math.round(ratio[k] * 100) + '%';
+      });
+      document.querySelectorAll('[data-pvq-chip="' + k + '"]').forEach((chip) => {
+        chip.className = 'scene-chip ' + (ratio[k] >= 0.85 ? 'lv3' : ratio[k] >= 0.7 ? 'lv2' : 'lv1');
+        const tag = chip.querySelector('[data-pvq-tag]');
+        if (tag) tag.textContent = qFmt(fam[k]) + '/' + FAMQ[k].max;
+      });
+    });
+    document.querySelectorAll('[data-dsq-focus]').forEach((el) => {
+      el.textContent = full ? 'Full marks across the paper' : 'Next focus · ' + FAMQ[lift].label;
+    });
+    const dsqComment = full
+      ? '“Fluent across every situation type. The reasoning justifies each decision.”'
+      : d.pct >= 80
+        ? '“Strong and proficient. The ' + FAMQ[lift].label + ' questions hold the last marks.”'
+        : d.pct >= 60
+          ? '“A thorough foundation. We build toward the unfamiliar from here.”'
+          : '“We start with recall and clear method, and build from there.”';
+    document.querySelectorAll('[data-dsq-comment]').forEach((el) => (el.textContent = dsqComment));
+
+    // Perspective (scene 11)
+    document.querySelectorAll('[data-pvq-comment]').forEach((el) => {
+      el.innerHTML = full
+        ? '<span class="font-semibold text-ink">Fluent</span> across the whole paper. The reasoning justified every decision.'
+        : '<span class="font-semibold text-ink">Next lift</span> is ' + FAMQ[lift].label +
+          '. The named questions are on his Discovery page.';
+    });
+    document.querySelectorAll('[data-pvq-ask]').forEach((el) => {
+      el.textContent = full ? 'Something to ask tonight: which question was he proudest of cracking?' : ASKS_Q[lift];
+    });
+
+    // Oliver's row on the by-question heat map (scene 9)
+    document.querySelectorAll('.hm-row--me').forEach((row) => {
+      const name = row.querySelector('.hm-name');
+      if (!name || name.textContent.indexOf('Oliver') < 0) return;
+      [...row.querySelectorAll('.hm-cell')].forEach((c, ci) => {
+        if (ci >= d.qs.length) return;
+        const g = qGradeOf(d.qs[ci], Q_MAX[ci]);
+        c.className = c.className.replace(/\bg[A-F]\b/, 'g' + g);
+        c.dataset.grade = g;
+        c.dataset.val = qFmt(d.qs[ci]) + ' / ' + Q_MAX[ci];
+        c.setAttribute('aria-label', ariaFor(c));
+      });
+      const wrap = row.closest('[data-hm]');
+      const tip = wrap && wrap.querySelector('[data-tip]');
+      const def = wrap && wrap.querySelector('.hm-cell[data-default]');
+      if (tip && def) {
+        fillTip(tip, def);
+        placeTip(tip, wrap, def);
+      }
+    });
+  });
+</script>

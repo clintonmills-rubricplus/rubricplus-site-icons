@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const team = [
+  {
+    name: 'Clinton Mills',
+    role: 'Co-founder and CEO',
+    bio: `Taught for twelve years in Brisbane schools, most recently as Head of Literature. He knows QCAA senior schooling from the inside, and built rubric+ around the work teachers actually do.`,
+  },
+  {
+    name: 'Bill Clasquin',
+    role: 'Co-founder, Chair and CTO',
+    bio: `Co-founded Envizi, an enterprise data platform whose clients included Netflix, Uber, the US Government and the major banks, acquired by IBM in 2022. He is why rubric+ is built like an enterprise platform. Between them, Clinton and Bill have each built what the other couldn't: the product is considered, and they are considerate.`,
+  },
+  {
+    name: 'Nelson Camara',
+    role: 'Go-to-market',
+    bio: `Thirteen years in commercialisation, helping complex products communicate their value clearly and credibly.`,
+  },
+  {
+    name: 'Gavin Clements',
+    role: 'Adviser',
+    bio: `More than twenty years teaching, a former senior leader across Wales, England and Australia, and a partner of the University of Queensland's Science Learning Research Centre.`,
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="A teacher, an enterprise platform builder and a go-to-market lead, building rubric+ so no student's learning is invisible."
+>
+  <section class="relative overflow-hidden bg-paper-warm">
+    <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
+    <div class="container-rb relative py-20 md:py-28">
+      <h1 class="max-w-3xl h-hero h-hero--split">
+        One of us taught for twelve years. One built enterprise platforms. One takes products to schools.
+      </h1>
+      <p class="mt-7 max-w-2xl lede">
+        rubric+ needs all three: the classroom truth, a platform built to hold evidence at national scale, and the path
+        into the schools that need it.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-rule bg-paper-warm">
+    <div class="rb-reveal container-rb max-w-2xl py-16 md:py-24">
+      <h2 class="h-sub">How it started</h2>
+      <p class="mt-6 body-std">
+        It started with one student and one problem. He was the first student Clinton believed could score a
+        hundred out of a hundred, and the lessons were built around getting him there. While Clinton taught him
+        literature, he kept a spreadsheet of every physics concept he might be tested on, marked red and green from
+        memory. Clinton asked why he couldn't build that with his teachers, and he said it wasn't possible. What if
+        it was?
+      </p>
+      <p class="mt-5 body-std">
+        Years later, that sheet exists for every student, every subject and every skill, because everyone we asked
+        had the same problem: schools create an enormous amount of evidence of learning, and nothing was capturing
+        it. We started rubric+ on one principle: no student's learning is invisible, and every teacher's
+        professional knowledge reaches the people who can act on it.
+      </p>
+      <h2 class="mt-14 h-sub">How we build</h2>
+      <p class="mt-6 body-std">
+        The kid learns, and the teacher learns about the kid. Everything we make serves both. We build the way good
+        marking is done: considered, line by line.
+      </p>
+      <h2 class="mt-14 h-sub">Clinton was that kid</h2>
+      <p class="mt-6 body-std">
+        He moved from South Africa, was told the gap meant he wouldn't be good at maths, and believed it. What
+        changed it was exactly this: skills with names on them, someone in his corner, and the chance to work on the
+        thing by name. rubric+ exists so the next student gets that, wherever they are. He left a classroom he loved
+        because, in his words, he felt he had a duty to pull it off.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-rb py-16 md:py-24">
+    <h2 class="rb-reveal h-sub">The team</h2>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      {
+        team.map((m) => (
+          <div class="card-rb">
+            <p class="font-display h-card">{m.name}</p>
+            <p class="eyebrow mt-1">{m.role}</p>
+            <p class="mt-4 body-card">{m.bio}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="bg-paper-warm">
+    <div class="container-rb py-16 md:py-24">
+      <h2 class="rb-reveal h-sub">The people who vouch for rubric+</h2>
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="font-display text-[15px] font-bold">QCAA leadership</p>
+          <p class="mt-1 body-card">
+            Shown to the most senior people at Queensland's curriculum authority. “It's definitely the right thing
+            to do, the way things should go.”
+          </p>
+        </div>
+        <div>
+          <p class="font-display text-[15px] font-bold">Learning researchers</p>
+          <p class="mt-1 body-card">Professors of learning science, including advisers to international bodies on AI in education.</p>
+        </div>
+        <div>
+          <p class="font-display text-[15px] font-bold">Dr Selena Fisk</p>
+          <p class="mt-1 body-card">Data Storyteller and educator.</p>
+        </div>
+        <div>
+          <p class="font-display text-[15px] font-bold">The pilot teachers</p>
+          <p class="mt-1 body-card">
+            Who used rubric+ through the 2025 pilot. “So good that there's a real teacher on the team who actually
+            knows how senior schooling and QCAA runs.”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading="Build it with us." />
+</BaseLayout>

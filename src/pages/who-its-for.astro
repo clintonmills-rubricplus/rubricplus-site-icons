@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import SceneFrame from '../components/SceneFrame.astro';
+
+const personas = [
+  {
+    id: 'teachers',
+    who: 'Teachers',
+    title: 'Marking that is faster, and thinking that stays yours.',
+    body: `Two questions matter about any new tool: does it leave you with more or less work, and does it touch your thinking? For marking, it is nine clicks and a comment, save and next, and the reporting work is done when the marking is. The thinking, the decisions, the judgement and the value you assigned: all of it is kept.`,
+    label: 'Studio',
+    scene: 0,
+    quote: {
+      text: 'The sciences will work and think in the ways you’re building this. You’re making our lives easier by creating this as a way of capturing and storing and visualising what we are already trying to do.',
+      attr: 'Science teacher · 2025 pilot',
+    },
+    cta: { label: 'See a teacher’s workflow', href: '/how-it-works' },
+  },
+  {
+    id: 'heads-of-faculty',
+    who: 'Heads of Faculty and Coordinators',
+    title: 'The whole lifecycle, in one place.',
+    body: `Your best teachers are already doing this by hand, on their own evenings, in their own time. rubric+ makes that work the whole faculty's and the whole school's, without the extraneous work. Create an assessment against a pre-loaded rubric, manage it to publication, read the cohort on heat maps and band distributions, and the QCAA sheet is generated for you.`,
+    label: 'Publisher',
+    scene: 4,
+    cta: { label: 'See the platform', href: '/platform' },
+  },
+  {
+    id: 'leaders',
+    who: 'Leaders',
+    title: 'Resourcing grounded in evidence.',
+    body: `See across departments, year levels and cohorts. Strategic conversations start from the judgements your teachers actually made, so you can name what you are looking at and act on it.`,
+    label: 'Intelligence',
+    scene: 5,
+    cta: { label: 'See the platform', href: '/platform' },
+  },
+  {
+    id: 'students',
+    who: 'Students',
+    title: 'Know yourself as a learner.',
+    body: `See every subject at a glance, colour-coded, then go criterion by criterion. The gap has a name, so you can take it to a teacher, a tutor, or work on it yourself. Track growth over the terms, set ATAR targets, and find what to study next, prioritised by impact.`,
+    label: 'Discovery',
+    scene: 2,
+    quote: {
+      text: 'Maths land is crying out for the ability to use evidence to inform students about their strengths and weaknesses. This is precisely what a quantitative subject like Methods needs.',
+      attr: 'Maths teacher · 2025 pilot',
+    },
+    quote2: {
+      text: "There's definite potential here, something we'd love to research. Beyond the merit of the insights, we'd be interested in how it would ensure students front up at universities as self-regulated learners.",
+      attr: 'Professor of educational psychology · adviser on AI in education',
+    },
+    cta: { label: 'Book a demo', href: '/contact' },
+  },
+  {
+    id: 'parents',
+    who: 'Parents',
+    title: 'The conversation at home gets specific.',
+    body: `See your child’s evidence at the depth that makes support possible, and the chat becomes: Mum's really good at this. Or Dad's really good at this. Or: I don't understand it either, let's look at it together. It used to be invisible.`,
+    label: 'Perspective',
+    scene: 6,
+    cta: { label: 'Book a demo', href: '/contact' },
+  },
+];
+---
+
+<BaseLayout
+  title="Who it's for"
+  description="One assessment event reaches the teacher, the head of faculty, the leader, the student and the parent. Here is what each of them gets from rubric+."
+>
+  <section class="relative overflow-hidden bg-paper-warm">
+    <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
+    <div class="container-rb relative py-20 md:py-28">
+      <h1 class="max-w-3xl h-hero">
+        Every level of your school sees clearly.
+      </h1>
+      <p class="mt-7 max-w-2xl lede">
+        One assessment reaches the teacher, the head of faculty, the leader, the student and the parent, and each
+        gets something they can act on.
+      </p>
+    </div>
+  </section>
+
+  {
+    personas.map((p, i) => (
+      <section id={p.id} class={`scroll-mt-24 ${i === 0 ? '' : 'border-t border-rule'}`}>
+        <div class="container-rb grid items-center gap-10 py-16 md:py-20 lg:grid-cols-2 lg:gap-16">
+          <div class={`rb-reveal ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+            <p class="eyebrow">{p.who}</p>
+            <h2 class="mt-3 h-sub">{p.title}</h2>
+            <p class="mt-5 max-w-2xl body-std">{p.body}</p>
+            {p.quote && (
+              <blockquote class="mt-6 max-w-xl border-l-[3px] border-green pl-6">
+                <p class="text-[14.5px] leading-relaxed text-ink">“{p.quote.text}”</p>
+                <footer class="caption mt-2">{p.quote.attr}</footer>
+              </blockquote>
+            )}
+            {p.quote2 && (
+              <blockquote class="mt-4 max-w-xl border-l-[3px] border-green pl-6">
+                <p class="text-[14.5px] leading-relaxed text-ink">“{p.quote2.text}”</p>
+                <footer class="caption mt-2">{p.quote2.attr}</footer>
+              </blockquote>
+            )}
+            <a href={p.cta.href} class="btn mt-8">
+              {p.cta.label}
+            </a>
+          </div>
+          <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
+            <SceneFrame label={p.label} scene={p.scene} />
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <CtaBand heading="See it for your school." />
+</BaseLayout>

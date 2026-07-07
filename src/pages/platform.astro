@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ScreenFrame from '../components/ScreenFrame.astro';
+import SceneFrame from '../components/SceneFrame.astro';
+import aiRaw from '../svg/ai-context.svg?raw';
+
+const aiContext = aiRaw
+  .replace(/<\?xml[\s\S]*?\?>/, '')
+  .replace(/(href|xlink:href)="brand\//g, '$1="/brand/')
+  .replace(/SPRINGFIELD SYSTEMS/g, "YOUR SCHOOL'S SYSTEMS")
+  .replace(/Springfield/g, 'Your school')
+  .replace(/ST PETER['’]S/g, 'YOUR SCHOOL')
+  .replace(/St Peter['’]s/g, 'your school');
+
+const sceneFor: Record<string, number> = {
+  Studio: 0,
+  Publisher: 4,
+  Intelligence: 5,
+  Discovery: 2,
+  Journey: 7,
+  Perspective: 6,
+};
+
+const realShot: Record<string, string> = { Studio: '/screens/marking.png', Publisher: '/screens/heatmap.png' };
+
+const gallery = [
+  {
+    label: 'Studio',
+    who: 'Teachers',
+    caption: 'A marked record: the grade, the comment, every descriptor ticked.',
+    src: '/screens/evidence-record.png',
+  },
+  {
+    label: 'Studio',
+    who: 'Teachers',
+    caption: 'Open a class and choose a student to review.',
+    src: '/screens/review-cards.png',
+  },
+  {
+    label: 'Publisher',
+    who: 'Heads of Faculty',
+    caption: 'Class Assessment Review, the cohort criterion by criterion.',
+    src: '/screens/class-review.png',
+  },
+  {
+    label: 'Publisher',
+    who: 'Heads of Faculty',
+    caption: 'Subject areas by lost marks, where to focus next.',
+    src: '/screens/lost-marks.png',
+  },
+  {
+    label: 'Publisher',
+    who: 'Coordinators',
+    caption: 'The Rubric Standards List, every descriptor against the syllabus.',
+    src: '/screens/rubric-standards.png',
+  },
+  {
+    label: 'Studio',
+    who: 'Teachers',
+    caption: 'Criteria mapped to the curriculum codes.',
+    src: '/screens/criteria-map.png',
+  },
+];
+
+const views = [
+  {
+    name: 'Studio',
+    who: 'Teachers',
+    logo: '/brand/logos/studio.png',
+    caption: 'Marking a class, criterion by criterion.',
+    body: 'A teacher opens a class and marks each student against the criteria. Tick the descriptors, write one comment, and the scores, percentages and grade calculate as you go. Review the class, then verify it in one step.',
+  },
+  {
+    name: 'Publisher',
+    who: 'Heads of Faculty and Coordinators',
+    logo: '/brand/logos/publisher.png',
+    caption: 'The lifecycle, cohort analytics, publish.',
+    body: 'Create an assessment against a pre-loaded syllabus and rubric, manage it through its lifecycle, and publish. Cohort analytics show heat maps, band distributions and lost marks. The QCAA spreadsheet is generated for you, LUI numbers and all. Drop a rubric in as a PDF and it arrives mapped: a scan rather than an entire build.',
+  },
+  {
+    name: 'Intelligence',
+    who: 'Leaders',
+    logo: '/brand/logos/intelligence.png',
+    caption: 'Across cohorts, subjects and years.',
+    body: 'Cross-subject comparisons, cohort trends, growth tracking and ATAR analysis, all built from your school\'s own marking. Resourcing and strategy conversations start from evidence you can point at.',
+  },
+  {
+    name: 'Discovery',
+    who: 'Students',
+    logo: '/brand/logos/discovery.png',
+    caption: 'Your evidence, criterion by criterion.',
+    body: 'A student reads their own performance by descriptor, by question, by task and by subject. Colour-coded overviews show where they are strong and where there is ground to cover.',
+  },
+  {
+    name: 'Journey',
+    who: 'Senior students',
+    logo: '/brand/logos/journey.png',
+    caption: 'Growth, ATAR targets, what to study.',
+    body: 'Senior students track growth over time, set and adjust ATAR targets with instant recalculation, and get study recommendations prioritised by impact. They come to the conversation prepared.',
+  },
+  {
+    name: 'Perspective',
+    who: 'Parents',
+    logo: '/brand/logos/perspective.png',
+    caption: 'See what the teacher saw.',
+    body: 'Parents see the same evidence the teacher saw, at a depth that makes support possible. Conversations become specific, about something you can name and point at.',
+  },
+];
+---
+
+<BaseLayout
+  title="The platform"
+  description="Six ways into one body of evidence: Studio, Publisher, Intelligence, Discovery, Journey and Perspective, with real screens from inside rubric+."
+>
+  <section class="relative overflow-hidden bg-paper-warm">
+    <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
+    <div class="rise-group container-rb relative py-20 md:py-28">
+      <h1 data-rise class="max-w-3xl h-hero">
+        Six ways into one body of evidence
+      </h1>
+      <p data-rise="2" class="mt-7 max-w-2xl lede">
+        A teacher marks once, rubric+ keeps the judgement, and each person sees it at the depth that suits them.
+      </p>
+    </div>
+  </section>
+
+  {
+    views.map((v, i) => (
+      <section class={i === 0 ? '' : 'border-t border-rule'}>
+        <div class="container-rb grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
+          <div class={`rb-reveal ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+            <img src={v.logo} alt={`rubric+ ${v.name}`} class="h-8 w-auto" />
+            <p class="eyebrow eyebrow--mute mt-5">{v.who}</p>
+            <h2 class="mt-3 h-sub">{v.caption}</h2>
+            <p class="mt-5 max-w-md body-std">{v.body}</p>
+          </div>
+          <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
+            {realShot[v.name] ? (
+              <ScreenFrame view={v.name} who={v.who} caption={v.caption} src={realShot[v.name]} zoomable />
+            ) : (
+              <SceneFrame label={v.name} scene={sceneFor[v.name]} />
+            )}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="bg-paper-warm">
+    <div class="container-rb py-16 md:py-24">
+      <div class="rb-reveal max-w-2xl">
+        <h2 class="h-sub">Real screens from inside the platform.</h2>
+        <p class="mt-5 body-std">
+          The screens a teacher marks on, and the analytics a head of faculty reads once a class is done. Straight from
+          rubric+.
+        </p>
+      </div>
+      <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        {
+          gallery.map((g) => (
+            <div class="rb-shot">
+              <ScreenFrame view={g.label} who={g.who} caption={g.caption} src={g.src} zoomable />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container-rb py-16 md:py-24">
+      <div class="rb-reveal max-w-2xl">
+        <h2 class="h-sub">Ready for what's coming.</h2>
+        <p class="mt-5 body-std">
+          The AI tools arriving in schools will be only as good as the evidence underneath them. rubric+ structures
+          that evidence, descriptor by descriptor, teacher-validated and checkable. One rule holds through all of
+          it: the way to save time is never to trade the thinking. The student's thinking stays the student's, the
+          teacher's judgement of a student stays the teacher's to write, and rubric+ automates only the parts that
+          never needed thinking: the triple entry, the calculations, the sheets.
+        </p>
+      </div>
+      <figure class="rb-figure mx-auto mt-12 max-w-[960px]">
+        <Fragment set:html={aiContext} />
+      </figure>
+    </div>
+  </section>
+
+  <CtaBand heading="One assessment reaching everyone who needs it" />
+</BaseLayout>

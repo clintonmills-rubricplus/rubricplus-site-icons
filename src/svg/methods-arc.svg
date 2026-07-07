@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+
+<svg viewBox="0 0 880 460" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif">
+
+
+  <text x="0" y="14" class="v-eyebrow v-eyebrow--green">One thread. Two years. Nine assessments.</text>
+  <text x="0" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#111" letter-spacing="-0.3">Trigonometric functions. One student, Unit 1 to the external exam.</text>
+  <text x="0" y="58" font-family="Poppins, sans-serif" font-size="12" fill="#7a7a7a">Mathematical Methods · QCAA syllabus · every question he sat against the thread, and what he named after each.</text>
+
+
+  <g>
+    <text x="115" y="135" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1">100%</text>
+    <text x="115" y="205" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1">80%</text>
+    <text x="115" y="275" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#7a7a7a" letter-spacing="1">60%</text>
+    <text x="115" y="345" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#7a7a7a" letter-spacing="1">40%</text>
+    <line x1="125" y1="120" x2="125" y2="360" stroke="#e6e6e6"></line>
+  </g>
+
+
+  <line x1="130" y1="130" x2="880" y2="130" stroke="#f0f0f0" stroke-dasharray="2 3"></line>
+  <line x1="130" y1="200" x2="880" y2="200" stroke="#f0f0f0" stroke-dasharray="2 3"></line>
+  <line x1="130" y1="270" x2="880" y2="270" stroke="#f0f0f0" stroke-dasharray="2 3"></line>
+  <line x1="130" y1="340" x2="880" y2="340" stroke="#e6e6e6" stroke-dasharray="2 3"></line>
+
+
+  <line x1="320" y1="100" x2="320" y2="380" stroke="#f0f0f0"></line>
+  <line x1="500" y1="100" x2="500" y2="380" stroke="#f0f0f0"></line>
+  <line x1="660" y1="100" x2="660" y2="380" stroke="#f0f0f0"></line>
+  <line x1="790" y1="100" x2="790" y2="380" stroke="#f0f0f0"></line>
+
+  <g>
+    <text x="225" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">UNIT 1 · YEAR 11</text>
+    <text x="410" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">UNIT 2 · YEAR 11</text>
+    <text x="580" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">UNIT 3 · YEAR 12</text>
+    <text x="725" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">UNIT 4</text>
+    <text x="836" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">EXTERNAL</text>
+  </g>
+
+
+  <path d="M 170,312 Q 205,295 240,284 T 300,298 L 370,260 Q 410,262 450,270 T 560,221 L 620,235 Q 670,215 730,186 L 845,158" stroke="#3ccb86" stroke-width="14" fill="none" opacity="0.18" stroke-linecap="round"></path>
+  <path d="M 170,312 L 240,284 L 300,298 L 370,260 L 450,270 L 560,221 L 620,235 L 730,186 L 845,158" stroke="#3ccb86" stroke-width="1.4" fill="none" stroke-dasharray="4 4" opacity="0.6"></path>
+
+
+  <g transform="translate(170, 312)">
+    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
+    <line x1="0" y1="10" x2="0" y2="22" stroke="#7a7a7a" stroke-width="1"></line>
+    <text x="0" y="36" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#111">Topic test · 48%</text>
+    <text x="0" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">U1 · Term 1</text>
+    <text x="0" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1f9a5a" letter-spacing="0.6">named: radian measure</text>
+  </g>
+
+  <g transform="translate(240, 284)">
+    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
+  </g>
+
+  <g transform="translate(300, 298)">
+    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
+    <line x1="0" y1="10" x2="0" y2="22" stroke="#7a7a7a" stroke-width="1"></line>
+    <text x="0" y="36" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#111">Exam 1 · 52%</text>
+    <text x="0" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">U1 · Term 2</text>
+    <text x="0" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1f9a5a" letter-spacing="0.6">named: exact values</text>
+  </g>
+
+  <g transform="translate(370, 260)">
+    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
+  </g>
+
+  <g transform="translate(450, 270)">
+    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
+  </g>
+
+  <g transform="translate(560, 221)">
+    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
+    <line x1="0" y1="-10" x2="0" y2="-22" stroke="#7a7a7a" stroke-width="1"></line>
+    <text x="0" y="-58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#1f9a5a" letter-spacing="0.6">↑ FIRST LIFT</text>
+    <text x="0" y="-44" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#111">IA2 exam · 74%</text>
+    <text x="0" y="-30" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">named: derivatives of sin(x)</text>
+  </g>
+
+  <g transform="translate(620, 235)">
+    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
+  </g>
+
+  <g transform="translate(730, 186)">
+    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
+    <line x1="0" y1="10" x2="0" y2="22" stroke="#7a7a7a" stroke-width="1"></line>
+    <text x="0" y="36" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#111">IA3 exam · 84%</text>
+    <text x="0" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">named: the ambiguous case</text>
+  </g>
+
+  <g transform="translate(845, 158)">
+    <circle cx="0" cy="0" r="9" fill="#3ccb86" stroke="#1f9a5a" stroke-width="2"></circle>
+    <line x1="0" y1="-12" x2="0" y2="-26" stroke="#1f9a5a" stroke-width="1"></line>
+    <text x="0" y="-34" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#1f9a5a">92%</text>
+    <text x="-8" y="-50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">External exam</text>
+  </g>
+
+
+  <line x1="0" y1="395" x2="880" y2="395" stroke="#e6e6e6"></line>
+  <g transform="translate(0, 415)">
+    <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">THE STUDENT COULD NAME</text>
+    <text x="0" y="20" font-family="Poppins, sans-serif" font-size="12" fill="#3a3a3a">the exact questions that cost marks  ·  the sub-topic still to lift  ·  the practice that closed the gap</text>
+  </g>
+</svg>

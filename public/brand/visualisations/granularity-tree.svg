@@ -1,0 +1,272 @@
+<?xml version="1.0"?>
+
+<svg viewBox="0 0 620 680" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif">
+
+
+  
+  <g>
+    <text x="0" y="14" class="v-eyebrow v-eyebrow--mute">Current data depth</text>
+    <text x="0" y="34" font-family="Montserrat, sans-serif" font-weight="700" font-size="13.5" fill="#7a7a7a">Three numbers.</text>
+
+    
+    <text x="60" y="68" text-anchor="middle" class="v-label">Grade</text>
+    <circle cx="60" cy="98" r="22" fill="#d9d9d9"></circle>
+    <text x="60" y="104" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="16" fill="#fff">A+</text>
+
+    <line x1="60" y1="122" x2="60" y2="170" class="v-rule--mute"></line>
+
+    
+    <text x="60" y="186" text-anchor="middle" class="v-label">Summative result</text>
+    <circle cx="60" cy="216" r="22" fill="#bdbdbd"></circle>
+    <text x="60" y="222" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="16" fill="#fff">15</text>
+
+    <line x1="60" y1="240" x2="60" y2="286" class="v-rule--mute"></line>
+
+    
+    <text x="60" y="302" text-anchor="middle" class="v-label">Assessment total</text>
+    <circle cx="60" cy="334" r="28" fill="#9e9e9e"></circle>
+    <text x="60" y="341" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#fff">51</text>
+
+    
+    <line x1="0" y1="410" x2="115" y2="410" stroke="#d9d9d9" stroke-width="1"></line>
+    <text x="0" y="430" class="v-caption">Three numbers reach</text>
+    <text x="0" y="446" class="v-caption">the report. The evidence</text>
+    <text x="0" y="462" class="v-caption">behind them stays in</text>
+    <text x="0" y="478" class="v-caption">the teacher&#39;s spreadsheet.</text>
+  </g>
+
+  
+  <line x1="130" y1="10" x2="130" y2="670" class="v-divider"></line>
+
+  
+  <g transform="translate(150, 0)">
+    <text x="0" y="14" class="v-eyebrow v-eyebrow--green">rubric+ data depth</text>
+    <text x="0" y="34" font-family="Montserrat, sans-serif" font-weight="700" font-size="13.5" fill="#111">What rubric+ holds for the same assessment.</text>
+
+    
+    <line x1="-22" y1="334" x2="0" y2="334" class="v-rule" stroke-dasharray="2 3"></line>
+
+    
+    <path d="M 0,334 C 30,334 30,140 60,140" class="v-rule"></path>
+    <path d="M 0,334 C 30,334 30,472 60,472" class="v-rule"></path>
+
+    
+    <text x="60" y="106" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="10.5" fill="#1f9a5a" letter-spacing="0.8">TECH FREE</text>
+    <circle cx="60" cy="140" r="20" fill="#e8f9f0" stroke="#3ccb86" stroke-width="2"></circle>
+    <text x="60" y="146" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#1f9a5a">14</text>
+
+    
+    <path d="M 80,140 C 110,140 110,76  132,76" class="v-rule"></path>
+    <path d="M 80,140 L 135,142" class="v-rule"></path>
+    <path d="M 80,140 C 110,140 110,200 135,200" class="v-rule"></path>
+
+    
+    <circle cx="145" cy="76" r="13" fill="#fff" stroke="#3ccb86" stroke-width="1.6"></circle>
+    <text x="145" y="79" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#1f9a5a">9</text>
+    <text x="145" y="56" text-anchor="middle" class="v-cell" fill="#7a7a7a">SF</text>
+
+    <circle cx="145" cy="142" r="10" fill="#fff" stroke="#3ccb86" stroke-width="1.6"></circle>
+    <text x="145" y="145" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9" fill="#1f9a5a">2</text>
+    <text x="167" y="145" class="v-cell" fill="#7a7a7a">CF</text>
+
+    <circle cx="145" cy="200" r="10" fill="#fff" stroke="#3ccb86" stroke-width="1.6"></circle>
+    <text x="145" y="203" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="9" fill="#1f9a5a">3</text>
+    <text x="167" y="203" class="v-cell" fill="#7a7a7a">CU</text>
+
+    
+    <path d="M 158,76 C 175,76 175,60 195,60" class="v-rule"></path>
+    <path d="M 158,76 L 195,76" class="v-rule"></path>
+    <path d="M 158,76 C 175,76 175,92 195,92" class="v-rule"></path>
+    <g transform="translate(195, 60)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q1</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">3</text>
+      <text x="74" y="-3" class="v-cell">3.1.1</text>
+      <text x="120" y="-3" class="v-descr">Logarithmic scales</text>
+    </g>
+    <g transform="translate(195, 76)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q2</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">2</text>
+      <text x="74" y="-3" class="v-cell">3.1.2</text>
+      <text x="120" y="-3" class="v-descr">Logarithmic laws</text>
+    </g>
+    <g transform="translate(195, 92)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q3a,b</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">4</text>
+      <text x="74" y="-3" class="v-cell">3.2.1</text>
+      <text x="120" y="-3" class="v-descr">Calculus exp. fn.</text>
+    </g>
+
+    
+    <path d="M 155,142 L 195,142" class="v-rule"></path>
+    <g transform="translate(195, 142)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q3</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">2</text>
+      <text x="74" y="-3" class="v-cell">3.2.1</text>
+      <text x="120" y="-3" class="v-descr">Calculus log. fn.</text>
+    </g>
+
+    
+    <path d="M 155,200 L 195,200" class="v-rule"></path>
+    <g transform="translate(195, 200)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q4</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">3</text>
+      <text x="74" y="-3" class="v-cell">3.3.1</text>
+      <text x="120" y="-3" class="v-descr">Anti-differentiation</text>
+    </g>
+
+    
+    <text x="60" y="436" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="10.5" fill="#1f9a5a" letter-spacing="0.8">TECH ACTIVE</text>
+    <circle cx="60" cy="472" r="26" fill="#3ccb86"></circle>
+    <text x="60" y="479" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="17" fill="#fff">37</text>
+
+    
+    <path d="M 86,472 C 110,472 110,344 130,344" class="v-rule"></path>
+    <path d="M 86,472 C 110,472 110,526 133,526" class="v-rule"></path>
+    <path d="M 86,472 C 110,472 110,608 134,608" class="v-rule"></path>
+
+    
+    <circle cx="145" cy="344" r="16" fill="#fff" stroke="#3ccb86" stroke-width="1.6"></circle>
+    <text x="145" y="348" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="12" fill="#1f9a5a">21</text>
+    <text x="170" y="348" class="v-cell" fill="#7a7a7a">SF</text>
+
+    <circle cx="145" cy="526" r="12" fill="#fff" stroke="#3ccb86" stroke-width="1.6"></circle>
+    <text x="145" y="530" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#1f9a5a">9</text>
+    <text x="169" y="530" class="v-cell" fill="#7a7a7a">CF</text>
+
+    <circle cx="145" cy="608" r="11" fill="#fff" stroke="#3ccb86" stroke-width="1.6"></circle>
+    <text x="145" y="611" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#1f9a5a">7</text>
+    <text x="168" y="611" class="v-cell" fill="#7a7a7a">CU</text>
+
+    
+    <path d="M 161,344 C 178,344 178,296 195,296" class="v-rule"></path>
+    <path d="M 161,344 C 178,344 178,312 195,312" class="v-rule"></path>
+    <path d="M 161,344 C 178,344 178,328 195,328" class="v-rule"></path>
+    <path d="M 161,344 L 195,344" class="v-rule"></path>
+    <path d="M 161,344 C 178,344 178,360 195,360" class="v-rule"></path>
+    <path d="M 161,344 C 178,344 178,376 195,376" class="v-rule"></path>
+    <path d="M 161,344 C 178,344 178,392 195,392" class="v-rule"></path>
+
+    <g transform="translate(195, 296)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q5</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">7</text>
+      <text x="74" y="-3" class="v-cell">3.1.1</text>
+      <text x="120" y="-3" class="v-descr">Asymptotes &amp; translations</text>
+    </g>
+    <g transform="translate(195, 312)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q7</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">3</text>
+      <text x="74" y="-3" class="v-cell">3.2.2</text>
+      <text x="120" y="-3" class="v-descr">Calculus exp. fn.</text>
+    </g>
+    <g transform="translate(195, 328)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q8</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">3</text>
+      <text x="74" y="-3" class="v-cell">3.2.2</text>
+      <text x="120" y="-3" class="v-descr">Calculus exp. fn.</text>
+    </g>
+    <g transform="translate(195, 344)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q9a</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">3</text>
+      <text x="74" y="-3" class="v-cell">3.2.2</text>
+      <text x="120" y="-3" class="v-descr">Logarithmic fn.</text>
+    </g>
+    <g transform="translate(195, 360)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q10</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">2</text>
+      <text x="74" y="-3" class="v-cell">3.2.4</text>
+      <text x="120" y="-3" class="v-descr">Differentiation</text>
+    </g>
+    <g transform="translate(195, 376)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q11a,b</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">2</text>
+      <text x="74" y="-3" class="v-cell">3.2.3</text>
+      <text x="120" y="-3" class="v-descr">Trigonometric fn.</text>
+    </g>
+    <g transform="translate(195, 392)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q12a,c</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">1</text>
+      <text x="74" y="-3" class="v-cell">3.3.1</text>
+      <text x="120" y="-3" class="v-descr">Anti-differentiation</text>
+    </g>
+
+    
+    <path d="M 157,526 C 178,526 178,502 195,502" class="v-rule"></path>
+    <path d="M 157,526 C 178,526 178,518 195,518" class="v-rule"></path>
+    <path d="M 157,526 L 195,534" class="v-rule"></path>
+    <path d="M 157,526 C 178,526 178,550 195,550" class="v-rule"></path>
+
+    <g transform="translate(195, 502)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q6</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">3</text>
+      <text x="74" y="-3" class="v-cell">3.1.1</text>
+      <text x="120" y="-3" class="v-descr">Asymptotes &amp; translations</text>
+    </g>
+    <g transform="translate(195, 518)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q9b</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">2</text>
+      <text x="74" y="-3" class="v-cell">3.2.2</text>
+      <text x="120" y="-3" class="v-descr">Trig. derivatives</text>
+    </g>
+    <g transform="translate(195, 534)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q11c</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">1</text>
+      <text x="74" y="-3" class="v-cell">3.3.3</text>
+      <text x="120" y="-3" class="v-descr">Trigonometric fn.</text>
+    </g>
+    <g transform="translate(195, 550)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q12b,d</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">3</text>
+      <text x="74" y="-3" class="v-cell">3.3.2</text>
+      <text x="120" y="-3" class="v-descr">Fundamental calculus</text>
+    </g>
+
+    
+    <path d="M 156,608 C 178,608 178,600 195,600" class="v-rule"></path>
+    <path d="M 156,608 C 178,608 178,616 195,616" class="v-rule"></path>
+
+    <g transform="translate(195, 600)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q13</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">3</text>
+      <text x="74" y="-3" class="v-cell">3.3.2</text>
+      <text x="120" y="-3" class="v-descr">Fundamental calculus</text>
+    </g>
+    <g transform="translate(195, 616)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#f0f0f0"></line>
+      <text x="0" y="-3" class="v-q">Q14</text>
+      <text x="44" y="-3" class="v-cell" text-anchor="middle">4</text>
+      <text x="74" y="-3" class="v-cell">3.3.3</text>
+      <text x="120" y="-3" class="v-descr">Integration</text>
+    </g>
+
+    
+    <g transform="translate(195, 644)">
+      <line x1="0" y1="0" x2="260" y2="0" stroke="#3ccb86" stroke-width="1.2"></line>
+      <text x="0" y="14" class="v-label" fill="#1f9a5a">Q#</text>
+      <text x="44" y="14" class="v-label" fill="#1f9a5a" text-anchor="middle">Pts</text>
+      <text x="74" y="14" class="v-label" fill="#1f9a5a">Topic</text>
+      <text x="120" y="14" class="v-label" fill="#1f9a5a">Concept &amp; descriptor</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(150, 670)">
+    <text x="0" y="0" class="v-label" fill="#7a7a7a">SF Simple Familiar  ·  CF Complex Familiar  ·  CU Complex Unfamiliar</text>
+  </g>
+</svg>

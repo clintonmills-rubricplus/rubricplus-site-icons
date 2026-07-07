@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+  title="Book a demo"
+  description="Book a demo of rubric+. A real reply from someone who has marked, reported and moderated, and a walkthrough using your school's subjects."
+>
+  <section class="relative overflow-hidden bg-paper-warm">
+    <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
+    <div class="container-rb relative grid gap-14 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <h1 class="h-hero h-hero--split">Book a demo.</h1>
+      <p class="lede lede--split mt-6 max-w-md">
+        See rubric+ working with your school's subjects. We'll walk you through it and answer anything.
+      </p>
+      <div class="mt-10 flex flex-col gap-4 border-t border-rule pt-8">
+        <p class="eyebrow eyebrow--mute">What happens next</p>
+        <ul class="flex flex-col gap-3 body-card">
+          <li class="flex gap-3">
+            <span class="mt-[2px] font-display font-extrabold text-green">+</span> A walkthrough using your school's
+            subjects.
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-[2px] font-display font-extrabold text-green">+</span> Forty minutes, and the pace stays yours.
+          </li>
+        </ul>
+        <p class="mt-4 text-[14px] text-ink-soft">
+          Prefer email? <a class="font-medium text-green-deep underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <form id="demo-form" class="card-rb flex flex-col gap-5" novalidate>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <label class="form-field">
+            <span>First name</span>
+            <input type="text" name="firstName" autocomplete="given-name" required />
+          </label>
+          <label class="form-field">
+            <span>Last name</span>
+            <input type="text" name="lastName" autocomplete="family-name" required />
+          </label>
+        </div>
+        <label class="form-field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label class="form-field">
+          <span>School or organisation</span>
+          <input type="text" name="school" autocomplete="organization" required />
+        </label>
+        <label class="form-field">
+          <span>Your role</span>
+          <input type="text" name="role" placeholder="Teacher, Head of Faculty, Deputy" />
+        </label>
+        <label class="form-field">
+          <span>Anything you'd like us to know</span>
+          <textarea name="message" rows="4"></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary justify-center">Book my demo</button>
+        <p class="caption">Mockup form · delivery wired up at hosting</p>
+      </form>
+
+      <div id="demo-success" class="card-rb hidden flex-col items-start gap-3">
+        <div class="endbar w-12 rounded-full"></div>
+        <h2 class="text-[24px] font-extrabold tracking-[-0.01em]">Thanks. We'll be in touch.</h2>
+        <p class="text-[15px] text-ink-soft">Your message is on its way. We usually reply within a day.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('demo-form');
+    const success = document.getElementById('demo-success');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+      form.classList.add('hidden');
+      success?.classList.remove('hidden');
+      success?.classList.add('flex');
+      success?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
+  </script>
+</BaseLayout>

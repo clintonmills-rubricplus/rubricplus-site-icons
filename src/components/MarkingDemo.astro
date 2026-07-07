@@ -1,0 +1,743 @@
+---
+// Faithful recreation of the rubric+ ISMG marking screen, made interactive.
+// Tick characteristics across the bands; the section score and overall mark calculate themselves.
+const criteria = [
+  {
+    key: 'KA',
+    name: 'Knowledge application',
+    max: 9,
+    bands: [
+      {
+        grade: 'A',
+        value: 9,
+        range: '8.0 – 9.0',
+        descs: [
+          'subtle and complex creation of perspectives and representations of concepts, identities, times and places in an imaginative text',
+          'discerning manipulation of the ways cultural assumptions, attitudes, values and beliefs underpin texts and invite audiences to take up positions',
+          'discerning use of aesthetic features and stylistic devices to prompt emotional and critical audience responses',
+        ],
+      },
+      {
+        grade: 'B',
+        value: 7,
+        range: '6.0 – 7.0',
+        descs: [
+          'effective creation of perspectives and representations of concepts, identities, times and places in an imaginative text',
+          'effective manipulation of the ways cultural assumptions and values underpin texts and invite audiences to take up positions',
+          'effective use of aesthetic features and stylistic devices to prompt emotional and critical audience responses',
+        ],
+      },
+      {
+        grade: 'C',
+        value: 5,
+        range: '5.0',
+        descs: [
+          'appropriate creation of perspectives and representations of concepts and identities',
+          'appropriate use of the ways cultural assumptions and values underpin texts',
+          'appropriate use of aesthetic features and stylistic devices to prompt audience responses',
+        ],
+      },
+      {
+        grade: 'D',
+        value: 4,
+        range: '3.0 – 4.0',
+        descs: [
+          'superficial creation of perspectives and representations',
+          'superficial use of the ways assumptions and values underpin texts',
+          'use of aspects of aesthetic features and stylistic devices that vary in suitability',
+        ],
+      },
+      {
+        grade: 'E',
+        value: 2,
+        range: '1.0 – 2.0',
+        descs: [
+          'creation of fragmented perspectives and representations',
+          'fragmented use of some ways ideas underpin texts',
+          'fragmented use of language features',
+        ],
+      },
+    ],
+  },
+  {
+    key: 'OD',
+    name: 'Organisation and development',
+    max: 8,
+    bands: [
+      {
+        grade: 'A',
+        value: 8,
+        range: '7.0 – 8.0',
+        descs: [
+          'discerning use of the patterns and conventions of an imaginative text and the role of the writer',
+          'discerning selection and synthesis of subject matter to support perspectives',
+          'discerning organisation and sequencing of subject matter, with cohesive devices that emphasise ideas',
+        ],
+      },
+      {
+        grade: 'B',
+        value: 6,
+        range: '5.0 – 6.0',
+        descs: [
+          'effective use of the patterns and conventions of an imaginative text and the role of the writer',
+          'effective selection and synthesis of subject matter to support perspectives',
+          'effective organisation and sequencing of subject matter, with cohesive devices that connect ideas',
+        ],
+      },
+      {
+        grade: 'C',
+        value: 4,
+        range: '4.0',
+        descs: [
+          'suitable use of the patterns and conventions of an imaginative text',
+          'suitable selection and adequate synthesis of subject matter to support perspectives',
+          'suitable organisation and sequencing of subject matter, with some cohesive devices',
+        ],
+      },
+      {
+        grade: 'D',
+        value: 3,
+        range: '2.0 – 3.0',
+        descs: [
+          'inconsistent use of the patterns and conventions of an imaginative text',
+          'narrow selection of subject matter to support perspectives',
+          'disjointed organisation and sequencing, with some use of cohesive devices',
+        ],
+      },
+      {
+        grade: 'E',
+        value: 1,
+        range: '1.0',
+        descs: [
+          'fragmented use of patterns and conventions of an imaginative text',
+          'fragmented selection of subject matter',
+          'some connections between parts of a text',
+        ],
+      },
+    ],
+  },
+  {
+    key: 'TF',
+    name: 'Textual features',
+    max: 8,
+    bands: [
+      {
+        grade: 'A',
+        value: 8,
+        range: '7.0 – 8.0',
+        descs: [
+          'discerning language choices for particular purposes',
+          'discerning combination of grammatically accurate language structures, including clauses and sentences',
+          'discerning use of written features, including conventional spelling and punctuation',
+        ],
+      },
+      {
+        grade: 'B',
+        value: 6,
+        range: '5.0 – 6.0',
+        descs: [
+          'effective language choices for particular purposes',
+          'effective use of grammatically accurate language structures, including clauses and sentences',
+          'effective use of written features, including conventional spelling and punctuation',
+        ],
+      },
+      {
+        grade: 'C',
+        value: 4,
+        range: '4.0',
+        descs: [
+          'suitable language choices for particular purposes',
+          'suitable use of mostly accurate language structures, including clauses and sentences',
+          'suitable use of written features, including conventional spelling and punctuation',
+        ],
+      },
+      {
+        grade: 'D',
+        value: 3,
+        range: '2.0 – 3.0',
+        descs: [
+          'inconsistent language choices',
+          'inconsistent use of grammar and language structures',
+          'use of written features, including spelling and punctuation, that vary in suitability',
+        ],
+      },
+      {
+        grade: 'E',
+        value: 1,
+        range: '1.0',
+        descs: [
+          'inappropriate language choices',
+          'fragmented use of grammar and language structures',
+          'variable and inappropriate use of written features, including spelling and punctuation',
+        ],
+      },
+    ],
+  },
+];
+
+// Default ticks reproduce Sarah's real marks: KA 8/9, OD 7/8, TF 6/8 -> 21/25.
+const defaults = new Set(['KA-A-0', 'KA-A-1', 'KA-B-2', 'OD-A-0', 'OD-A-1', 'OD-B-2', 'TF-B-0', 'TF-B-1', 'TF-B-2']);
+const openDefault = 'KA';
+---
+
+<div class="md" data-md>
+  <div class="md-grid">
+    {
+      criteria.map((c) => (
+        <section class={`md-crit${c.key === openDefault ? ' is-open' : ''}`} data-crit={c.key} data-max={c.max} data-chars={c.bands[0].descs.length}>
+          <button type="button" class="md-crit__head" data-toggle aria-expanded={c.key === openDefault ? 'true' : 'false'}>
+            <span class="md-crit__name">{c.name}</span>
+            <span class="md-crit__right">
+              <span class="md-secscore">
+                Section Score: <b data-score>–</b> / {c.max}
+              </span>
+              <svg class="md-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </span>
+          </button>
+          <div class="md-crit__body">
+            <div class="md-vary">
+              <button type="button" data-vary-btn="-1" aria-label="vary down">−</button>
+              <span>
+                Varied by <b data-vary>0</b>
+              </span>
+              <button type="button" data-vary-btn="1" aria-label="vary up">+</button>
+              <span class="md-info-wrap">
+                <button type="button" class="md-info" data-info aria-label="Why vary a score?">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" /><path d="M12 16v-4M12 8h.01" />
+                  </svg>
+                </button>
+                <span class="md-pop" data-pop hidden>
+                  Rarely, a QCAA subject doesn't lend itself to auto-calculation. Varied by lets the teacher adjust the
+                  section score to respect their judgement.
+                </span>
+              </span>
+            </div>
+            <div class="md-subhead">
+              <span>The student work has the following characteristics</span>
+              <span>Range</span>
+            </div>
+            <div class="md-rows">
+              {c.bands.map((band) =>
+                band.descs.map((d, di) => (
+                  <button
+                    type="button"
+                    class={`md-row${di === 0 ? ' md-row--bandstart' : ''}`}
+                    data-cell={`${c.key}-${band.grade}-${di}`}
+                    data-char={di}
+                    data-bandval={band.value}
+                    aria-pressed="false"
+                  >
+                    <span class="md-box">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <span class="md-desc">{d}</span>
+                    <span class="md-range">{di === 0 ? band.range : ''}</span>
+                  </button>
+                ))
+              )}
+              <button type="button" class="md-row md-row--bandstart" data-cell={`${c.key}-Z-0`} data-char="none" data-bandval="0" aria-pressed="false">
+                <span class="md-box">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span class="md-desc">The student response does not match any of the descriptors above.</span>
+                <span class="md-range" />
+              </button>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="md-result">
+    <div class="md-result__head">
+      <span class="md-result__title">Assessment Results</span>
+      <div class="md-chips">
+        <span class="md-chip">Mark: <b data-total>21</b> / 25</span>
+        <span class="md-chip">Achieved: <b data-pct>84%</b></span>
+        <span class="md-chip" data-natural-chip hidden>Auto-calculated: <b data-natural>21</b> / 25</span>
+        <span class="md-chip md-chip--grade">Grade <b data-grade>A</b></span>
+      </div>
+    </div>
+    <div class="md-comment">
+      <p class="md-comment__label">Teacher's comment</p>
+      <p data-comment>
+        An excellent effort, Sarah. You handle cultural assumptions and values with real discernment, positioning your
+        reader with care. Language is the next lift, reaching for the more precise word.
+      </p>
+    </div>
+    <p class="md-result__foot">Every tick totals itself.</p>
+  </div>
+</div>
+
+<style>
+  .md {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .md-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .md-crit {
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    background: var(--color-paper);
+    overflow: hidden;
+  }
+  .md-crit__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 18px;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .md-crit__head:hover {
+    background: var(--color-paper-warm);
+  }
+  .md-crit__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--color-ink);
+  }
+  .md-crit__right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+  }
+  .md-secscore {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--color-ink-soft);
+    background: var(--color-rule-soft);
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .md-secscore b {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .md-chev {
+    color: var(--color-ink-mute);
+    transition: transform 0.2s var(--ease-out);
+  }
+  .md-crit.is-open .md-chev {
+    transform: rotate(180deg);
+  }
+  .md-crit__body {
+    display: none;
+    padding: 0 18px 16px;
+  }
+  .md-crit.is-open .md-crit__body {
+    display: block;
+  }
+  .md-vary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 2px 0 12px;
+  }
+  .md-vary button {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid #e6cdc6;
+    background: #fbe9e4;
+    color: #b05943;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .md-vary button:hover {
+    background: #f7ddd5;
+  }
+  /* On touch screens the tap area grows past the visual button without
+     changing a rendered pixel; capped sideways so neighbours never overlap. */
+  @media (pointer: coarse) {
+    .md-vary button,
+    .md-vary .md-info {
+      position: relative;
+    }
+    .md-vary button::after,
+    .md-vary .md-info::after {
+      content: '';
+      position: absolute;
+      inset: -11px -4px;
+    }
+  }
+  .md-vary span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-ink-soft);
+  }
+  .md-vary b {
+    color: var(--color-ink);
+  }
+  .md-info-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+  .md-vary .md-info {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink-mute);
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .md-vary .md-info:hover {
+    background: none;
+    color: var(--color-green-deep);
+  }
+  .md-vary .md-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 20;
+    width: min(240px, calc(100vw - 56px));
+    background: var(--color-ink);
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    line-height: 1.45;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: var(--shadow-lg);
+  }
+  .md-vary .md-pop::before {
+    content: '';
+    position: absolute;
+    right: 5px;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    background: var(--color-ink);
+    transform: rotate(45deg);
+  }
+  .md-subhead {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-ink-mute);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .md-rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .md-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--color-rule-soft);
+    padding: 8px 2px;
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .md-row:hover {
+    background: var(--color-paper-warm);
+  }
+  .md-row--bandstart {
+    border-top: 1px solid var(--color-rule);
+  }
+  .md-box {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    border-radius: 4px;
+    border: 1.5px solid #c2c2c2;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .md-box svg {
+    opacity: 0;
+  }
+  .md-row.is-on .md-box {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+  .md-row.is-on .md-box svg {
+    opacity: 1;
+  }
+  .md-desc {
+    flex: 1;
+    font-size: 12px;
+    line-height: 1.35;
+    color: var(--color-ink-soft);
+  }
+  .md-row.is-on .md-desc {
+    color: var(--color-ink);
+  }
+  .md-range {
+    flex: none;
+    width: 56px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-ink-mute);
+    white-space: nowrap;
+  }
+
+  .md-result {
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+    background: var(--color-paper);
+    padding: 18px 20px;
+  }
+  .md-result__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .md-result__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .md-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .md-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-ink-soft);
+    background: var(--color-rule-soft);
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+  .md-chip b {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+  .md-chip--grade {
+    background: var(--color-green-soft);
+    border-color: transparent;
+    color: var(--color-green-deep);
+  }
+  .md-chip--grade b {
+    color: var(--color-green-deep);
+  }
+  .md-comment {
+    margin-top: 14px;
+    border: 1px solid var(--color-rule);
+    border-radius: 8px;
+    background: var(--color-paper-warm);
+    padding: 12px 14px;
+  }
+  .md-comment__label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-ink-mute);
+  }
+  .md-comment p[data-comment] {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  .md-result__foot {
+    margin-top: 12px;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-ink-mute);
+  }
+</style>
+
+<script>
+  function gradeFor(pct: number) {
+    if (pct >= 80) return 'A';
+    if (pct >= 65) return 'B';
+    if (pct >= 50) return 'C';
+    if (pct >= 25) return 'D';
+    return 'E';
+  }
+  function commentFor(pct: number) {
+    if (pct >= 80)
+      return 'An excellent effort, Sarah. You handle cultural assumptions and values with real discernment, positioning your reader with care. Language is the next lift, reaching for the more precise word.';
+    if (pct >= 65)
+      return 'A strong piece, Sarah. Your control of perspective is clear. Push for sharper synthesis and it lifts again.';
+    if (pct >= 50)
+      return 'A solid attempt, Sarah. The ideas are there. Tighter organisation and more precise language will raise the mark.';
+    return 'A foundation to build on, Sarah. Next we work on developing perspectives and steadier structure.';
+  }
+  function wireMarking() {
+    document.querySelectorAll('[data-md]').forEach((root) => {
+      if ((root as HTMLElement).dataset.wired) return;
+      (root as HTMLElement).dataset.wired = '1';
+      const vary: Record<string, number> = {};
+
+      const critScore = (crit: Element) => {
+        const max = Number((crit as HTMLElement).dataset.max);
+        const key = (crit as HTMLElement).dataset.crit as string;
+        // Each descriptor carries its band value / number of descriptors. The section
+        // score is the sum of the ticked descriptors' weights, i.e. sum(band values) / N.
+        const chars = Number((crit as HTMLElement).dataset.chars) || 3;
+        const on = crit.querySelectorAll('.md-row.is-on');
+        let sum = 0;
+        on.forEach((r) => (sum += Number((r as HTMLElement).dataset.bandval)));
+        const natural = Math.max(0, Math.min(max, Math.round(sum / chars)));
+        let v = vary[key] || 0;
+        // clamp varied-by so the final score stays within range
+        v = Math.max(-natural, Math.min(max - natural, v));
+        vary[key] = v;
+        const score = natural + v;
+        const sEl = crit.querySelector('[data-score]');
+        if (sEl) sEl.textContent = on.length ? String(score) : '–';
+        const vEl = crit.querySelector('[data-vary]');
+        if (vEl) vEl.textContent = (v > 0 ? '+' : '') + String(v);
+        return on.length ? { score, natural } : { score: 0, natural: 0 };
+      };
+
+      const recalc = () => {
+        const scores: Record<string, number> = {};
+        let total = 0;
+        let naturalTotal = 0;
+        root.querySelectorAll('[data-crit]').forEach((crit) => {
+          const s = critScore(crit);
+          scores[(crit as HTMLElement).dataset.crit as string] = s.score;
+          total += s.score;
+          naturalTotal += s.natural;
+        });
+        const pct = Math.round((total / 25) * 100);
+        root.querySelectorAll('[data-total]').forEach((el) => (el.textContent = String(total)));
+        // The auto-calculated chip only appears when a teacher has varied the mark.
+        const nEl = root.querySelector('[data-natural]');
+        if (nEl) nEl.textContent = String(naturalTotal);
+        const nChip = root.querySelector('[data-natural-chip]') as HTMLElement | null;
+        if (nChip) nChip.hidden = naturalTotal === total;
+        const pEl = root.querySelector('[data-pct]');
+        if (pEl) pEl.textContent = pct + '%';
+        const gEl = root.querySelector('[data-grade]');
+        if (gEl) gEl.textContent = gradeFor(pct);
+        const cEl = root.querySelector('[data-comment]');
+        if (cEl) cEl.textContent = commentFor(pct);
+        // Broadcast the result so the reporting sheet downstream can mirror it.
+        window.dispatchEvent(
+          new CustomEvent('rubric:mark', {
+            detail: { ka: scores.KA || 0, od: scores.OD || 0, tf: scores.TF || 0, total, pct, grade: gradeFor(pct) },
+          })
+        );
+      };
+
+      // rows: one level per characteristic. Ticking a band drops any other band
+      // already ticked for that same characteristic (you cannot be two levels at once).
+      const setRow = (r: Element, on: boolean) => {
+        r.classList.toggle('is-on', on);
+        r.setAttribute('aria-pressed', on ? 'true' : 'false');
+      };
+      root.querySelectorAll('.md-row').forEach((row) => {
+        row.addEventListener('click', () => {
+          const crit = row.closest('[data-crit]');
+          if (!crit) return;
+          const ch = (row as HTMLElement).dataset.char;
+          const wasOn = row.classList.contains('is-on');
+          if (ch === 'none') {
+            // "does not match" clears everything else in the criterion
+            if (!wasOn) crit.querySelectorAll('.md-row.is-on').forEach((r) => setRow(r, false));
+            setRow(row, !wasOn);
+          } else {
+            const nm = crit.querySelector('.md-row[data-char="none"].is-on');
+            if (nm) setRow(nm, false);
+            if (!wasOn) crit.querySelectorAll(`.md-row[data-char="${ch}"].is-on`).forEach((r) => setRow(r, false));
+            setRow(row, !wasOn);
+          }
+          recalc();
+        });
+      });
+      // collapse toggles
+      root.querySelectorAll('[data-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const crit = btn.closest('.md-crit');
+          if (!crit) return;
+          const open = crit.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+      // varied-by
+      root.querySelectorAll('[data-vary-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const crit = btn.closest('[data-crit]');
+          if (!crit) return;
+          const key = (crit as HTMLElement).dataset.crit as string;
+          vary[key] = (vary[key] || 0) + Number((btn as HTMLElement).dataset.varyBtn);
+          recalc();
+        });
+      });
+      // info popovers next to varied-by
+      root.querySelectorAll('[data-info]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pop = btn.parentElement?.querySelector('[data-pop]');
+          const willOpen = pop?.hasAttribute('hidden');
+          root.querySelectorAll('[data-pop]').forEach((p) => p.setAttribute('hidden', ''));
+          if (willOpen && pop) pop.removeAttribute('hidden');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!(e.target as HTMLElement).closest('.md-info-wrap')) {
+          root.querySelectorAll('[data-pop]').forEach((p) => p.setAttribute('hidden', ''));
+        }
+      });
+
+      // defaults
+      const defaults = ['KA-A-0', 'KA-A-1', 'KA-B-2', 'OD-A-0', 'OD-A-1', 'OD-B-2', 'TF-B-0', 'TF-B-1', 'TF-B-2'];
+      defaults.forEach((id) => {
+        const row = root.querySelector(`.md-row[data-cell="${id}"]`);
+        if (row) {
+          row.classList.add('is-on');
+          row.setAttribute('aria-pressed', 'true');
+        }
+      });
+      recalc();
+    });
+  }
+  wireMarking();
+  document.addEventListener('astro:after-swap', wireMarking);
+</script>

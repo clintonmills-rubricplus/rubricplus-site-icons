@@ -1,0 +1,55 @@
+---
+import { SITE } from '../consts';
+const year = 2026;
+---
+
+<footer class="mt-24 border-t border-rule bg-paper">
+  <div class="container-rb grid grid-cols-1 gap-10 py-16 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <img src="/brand/rubric-plus-logo.png" alt="rubric+" class="block h-7 w-auto" />
+      <p class="mt-5 max-w-xs text-[14px] leading-relaxed text-ink-mute">{SITE.blurb}</p>
+      <p class="caption mt-4">
+        Assessment evidence for Australian schools
+      </p>
+    </div>
+
+    <div class="md:col-span-3">
+      <p class="footer-h">Product</p>
+      <ul class="footer-list">
+        <li><a href="/how-it-works">How it works</a></li>
+        <li><a href="/platform">The platform</a></li>
+        <li><a href="/security">Security</a></li>
+      </ul>
+      <p class="footer-h mt-8">Who it's for</p>
+      <ul class="footer-list">
+        <li><a href="/who-its-for">Teachers, leaders, students, parents</a></li>
+      </ul>
+    </div>
+
+    <div class="md:col-span-4">
+      <p class="footer-h">Company</p>
+      <ul class="footer-list">
+        <li><a href="/about">About</a></li>
+        <li><a href="/insights">Insights</a></li>
+        <li><a href="/contact">Book a demo</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+      </ul>
+      <p class="footer-h mt-8">Contact</p>
+      <ul class="footer-list">
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={SITE.linkedin}>LinkedIn</a></li>
+        <li><a href={SITE.youtube}>YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div
+    class="container-rb flex flex-wrap items-center justify-between gap-3 border-t border-rule py-6 caption"
+  >
+    <span>© {year} rubric+</span>
+    <span>Built alongside the teachers who use it</span>
+  </div>
+  <div class="endbar"></div>
+</footer>
+
+<!-- .footer-h / .footer-list styles live in global.css with the other shared type roles -->

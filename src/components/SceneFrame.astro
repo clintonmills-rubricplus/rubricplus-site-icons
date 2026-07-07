@@ -1,0 +1,21 @@
+---
+import Scene from './Scene.astro';
+
+interface Props {
+  label: string;
+  scene: number;
+}
+const { label, scene } = Astro.props;
+---
+
+<div class="scrolly-frame">
+  <div class="scrolly-chrome">
+    <span class="scrolly-dot"></span>
+    <span class="scrolly-dot"></span>
+    <span class="scrolly-dot"></span>
+    <span class="scrolly-chrome__title">{label}</span>
+  </div>
+  <div class="scrolly-stage">
+    <div class="scene is-active"><Scene index={scene} /></div>
+  </div>
+</div>

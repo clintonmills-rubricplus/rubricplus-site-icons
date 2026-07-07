@@ -1,0 +1,148 @@
+<?xml version="1.0"?>
+
+<svg viewBox="0 0 880 480" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif">
+
+
+  
+  <text x="0" y="14" class="v-eyebrow v-eyebrow--mute">The old way · seven steps · spans the cycle</text>
+
+  
+  <g transform="translate(8, 32)">
+    
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="120" height="76" rx="4" fill="#fafafa" stroke="#e6e6e6"></rect>
+      <text x="10" y="18" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1.2">STEP 01</text>
+      <text x="10" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#3a3a3a">Mark</text>
+      <text x="10" y="52" font-family="Poppins, sans-serif" font-size="10.5" fill="#7a7a7a">on paper</text>
+      <text x="10" y="68" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9e9e9e" letter-spacing="0.6">teacher</text>
+    </g>
+    <g transform="translate(124,0)">
+      <rect x="0" y="0" width="120" height="76" rx="4" fill="#fafafa" stroke="#e6e6e6"></rect>
+      <text x="10" y="18" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1.2">STEP 02</text>
+      <text x="10" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#3a3a3a">Spreadsheet</text>
+      <text x="10" y="52" font-family="Poppins, sans-serif" font-size="10.5" fill="#7a7a7a">collation</text>
+      <text x="10" y="68" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9e9e9e" letter-spacing="0.6">teacher</text>
+    </g>
+    <g transform="translate(248,0)">
+      <rect x="0" y="0" width="120" height="76" rx="4" fill="#fafafa" stroke="#e6e6e6"></rect>
+      <text x="10" y="18" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1.2">STEP 03</text>
+      <text x="10" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#3a3a3a">Moderation</text>
+      <text x="10" y="52" font-family="Poppins, sans-serif" font-size="10.5" fill="#7a7a7a">rebuilds</text>
+      <text x="10" y="68" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9e9e9e" letter-spacing="0.6">teacher + HoF</text>
+    </g>
+    <g transform="translate(372,0)">
+      <rect x="0" y="0" width="120" height="76" rx="4" fill="#fafafa" stroke="#e6e6e6"></rect>
+      <text x="10" y="18" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1.2">STEP 04</text>
+      <text x="10" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#3a3a3a">Reconcile</text>
+      <text x="10" y="52" font-family="Poppins, sans-serif" font-size="10.5" fill="#7a7a7a">at cohort</text>
+      <text x="10" y="68" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9e9e9e" letter-spacing="0.6">HoF</text>
+    </g>
+    <g transform="translate(496,0)">
+      <rect x="0" y="0" width="120" height="76" rx="4" fill="#fafafa" stroke="#e6e6e6"></rect>
+      <text x="10" y="18" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1.2">STEP 05</text>
+      <text x="10" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#3a3a3a">Comments</text>
+      <text x="10" y="52" font-family="Poppins, sans-serif" font-size="10.5" fill="#7a7a7a">drafted</text>
+      <text x="10" y="68" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9e9e9e" letter-spacing="0.6">teacher</text>
+    </g>
+    <g transform="translate(620,0)">
+      <rect x="0" y="0" width="120" height="76" rx="4" fill="#fafafa" stroke="#e6e6e6"></rect>
+      <text x="10" y="18" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1.2">STEP 06</text>
+      <text x="10" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#3a3a3a">QCAA upload</text>
+      <text x="10" y="52" font-family="Poppins, sans-serif" font-size="10.5" fill="#7a7a7a">built by hand</text>
+      <text x="10" y="68" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9e9e9e" letter-spacing="0.6">HoF + admin</text>
+    </g>
+    <g transform="translate(744,0)">
+      <rect x="0" y="0" width="120" height="76" rx="4" fill="#fafafa" stroke="#e6e6e6"></rect>
+      <text x="10" y="18" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1.2">STEP 07</text>
+      <text x="10" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#3a3a3a">Reports</text>
+      <text x="10" y="52" font-family="Poppins, sans-serif" font-size="10.5" fill="#7a7a7a">re-entered</text>
+      <text x="10" y="68" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#9e9e9e" letter-spacing="0.6">admin</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(8, 116)">
+    <line x1="0" y1="0" x2="864" y2="0" stroke="#e6e6e6" stroke-width="1"></line>
+    <text x="0" y="14" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1">WEEK 1</text>
+    <text x="864" y="14" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#9e9e9e" letter-spacing="1">WEEK 4 · REPORTS OUT</text>
+  </g>
+
+  
+  <g stroke="#3ccb86" stroke-width="1.2" fill="none" opacity="0.55">
+    
+    <path d="M 68,140 C 68,180 148,180 148,220"></path>
+    
+    <path d="M 192,140 C 192,180 448,180 448,220"></path>
+    <path d="M 316,140 C 316,180 448,180 448,220"></path>
+    <path d="M 440,140 C 440,180 448,180 448,220"></path>
+    
+    <path d="M 564,140 C 564,180 748,180 748,220"></path>
+    <path d="M 688,140 C 688,180 748,180 748,220"></path>
+    <path d="M 812,140 C 812,180 748,180 748,220"></path>
+  </g>
+
+  
+  <text x="0" y="210" class="v-eyebrow v-eyebrow--green">The way rubric+ runs · three actions · one source of truth</text>
+
+  <g transform="translate(8, 220)" font-family="Poppins, sans-serif">
+    
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="280" height="232" rx="8" fill="#3ccb86"></rect>
+      <text x="22" y="32" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" fill="rgba(255,255,255,0.7)" letter-spacing="1.4">ACTION 01</text>
+      <text x="22" y="62" font-family="Montserrat, sans-serif" font-weight="800" font-size="26" fill="#fff" letter-spacing="-0.5">Mark</text>
+      <text x="22" y="82" font-family="Poppins, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">teacher in Studio</text>
+      <line x1="22" y1="100" x2="258" y2="100" stroke="rgba(255,255,255,0.35)" stroke-width="1"></line>
+      <text x="22" y="124" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500" fill="rgba(255,255,255,0.7)" letter-spacing="1.2">WHAT NOW SITS INSIDE</text>
+      
+      <g transform="translate(22, 138)" font-family="Poppins, sans-serif" font-size="11" fill="#fff">
+        <text x="0" y="14">→ Score per criterion or per question</text>
+        <text x="0" y="34">→ Free-text comment (up to 2000 chars)</text>
+        <text x="0" y="54">→ Auto-grade calculation</text>
+        <text x="0" y="74">→ Class-level analytics in the same view</text>
+      </g>
+    </g>
+
+    
+    <g transform="translate(300,0)">
+      <rect x="0" y="0" width="280" height="232" rx="8" fill="#1f9a5a"></rect>
+      <text x="22" y="32" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" fill="rgba(255,255,255,0.7)" letter-spacing="1.4">ACTION 02</text>
+      <text x="22" y="62" font-family="Montserrat, sans-serif" font-weight="800" font-size="26" fill="#fff" letter-spacing="-0.5">Verify</text>
+      <text x="22" y="82" font-family="Poppins, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)">teacher then Head of Faculty</text>
+      <line x1="22" y1="100" x2="258" y2="100" stroke="rgba(255,255,255,0.35)" stroke-width="1"></line>
+      <text x="22" y="124" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500" fill="rgba(255,255,255,0.7)" letter-spacing="1.2">WHAT NOW SITS INSIDE</text>
+      <g transform="translate(22, 138)" font-family="Poppins, sans-serif" font-size="11" fill="#fff">
+        <text x="0" y="14">→ Review the class, one screen</text>
+        <text x="0" y="34">→ Moderate at cohort, same screen</text>
+        <text x="0" y="54">→ One marksheet, already reconciled</text>
+        <text x="0" y="74">→ Lock and attest in one action</text>
+      </g>
+    </g>
+
+    
+    <g transform="translate(600,0)">
+      <rect x="0" y="0" width="280" height="232" rx="8" fill="#111"></rect>
+      <text x="22" y="32" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" fill="rgba(255,255,255,0.55)" letter-spacing="1.4">ACTION 03</text>
+      <text x="22" y="62" font-family="Montserrat, sans-serif" font-weight="800" font-size="26" fill="#fff" letter-spacing="-0.5">Publish</text>
+      <text x="22" y="82" font-family="Poppins, sans-serif" font-size="11" fill="#3ccb86">HoF in Publisher</text>
+      <line x1="22" y1="100" x2="258" y2="100" stroke="rgba(255,255,255,0.18)" stroke-width="1"></line>
+      <text x="22" y="124" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500" fill="rgba(255,255,255,0.55)" letter-spacing="1.2">WHAT NOW SITS INSIDE</text>
+      <g transform="translate(22, 138)" font-family="Poppins, sans-serif" font-size="11" fill="#fff">
+        <text x="0" y="14">→ Release to students &amp; parents</text>
+        <text x="0" y="34">→ QCAA spreadsheet auto-generated</text>
+        <text x="0" y="54">→ LUI numbers, ready for download</text>
+        <text x="0" y="74">→ Report record exists from this moment</text>
+      </g>
+    </g>
+
+    
+    <g stroke="#1f9a5a" stroke-width="2" fill="none">
+      <path d="M 282,116 L 298,116" marker-end="url(#arr2)"></path>
+      <path d="M 582,116 L 598,116" marker-end="url(#arr2)"></path>
+    </g>
+    <defs>
+      <marker id="arr2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#1f9a5a"></path>
+      </marker>
+    </defs>
+  </g>
+</svg>

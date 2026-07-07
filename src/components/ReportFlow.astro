@@ -1,0 +1,265 @@
+---
+// "Marking is reporting" — the lifecycle, made interactive.
+// The marks land in the report by criterion; verify, then publish, flows the
+// whole cohort through to progressive reporting and the QCAA view.
+const rows = [
+  { name: 'Chen, Sarah', me: true, mark: 21, pct: 84, ka: 8, od: 7, tf: 6 },
+  { name: 'Khan, Aisha', mark: 22, pct: 88, ka: 8, od: 7, tf: 7 },
+  { name: 'Donnelly, Mia', mark: 20, pct: 80, ka: 7, od: 7, tf: 6 },
+  { name: 'Sullivan, Jack', mark: 18, pct: 72, ka: 6, od: 6, tf: 6 },
+  { name: 'Nair, Priya', mark: 25, pct: 100, ka: 9, od: 8, tf: 8 },
+  { name: 'Harper, Ben', mark: 16, pct: 64, ka: 6, od: 5, tf: 5 },
+];
+const classes = ['12 A', '12 B', '12 C', '12 D', '12 E', '12 F', '12 G', '12 H', '12 I'];
+
+// The QCAA submission, auto-generated on publish. Fabricated LUIs and dates, no real data.
+const qcaa = [
+  { lui: '4810 0239 01', given: 'Sarah', family: 'Chen', dob: '14/03/2008', sex: 'F', ka: 8, od: 7, tf: 6, result: 'A', me: true },
+  { lui: '4810 0239 02', given: 'Aisha', family: 'Khan', dob: '02/11/2008', sex: 'F', ka: 8, od: 7, tf: 7, result: 'A' },
+  { lui: '4810 0239 03', given: 'Mia', family: 'Donnelly', dob: '27/06/2008', sex: 'F', ka: 7, od: 7, tf: 6, result: 'A' },
+  { lui: '4810 0239 04', given: 'Jack', family: 'Sullivan', dob: '19/01/2008', sex: 'M', ka: 6, od: 6, tf: 6, result: 'B' },
+  { lui: '4810 0239 05', given: 'Priya', family: 'Nair', dob: '08/09/2008', sex: 'F', ka: 9, od: 8, tf: 8, result: 'A' },
+  { lui: '4810 0239 06', given: 'Ben', family: 'Harper', dob: '30/04/2008', sex: 'M', ka: 6, od: 5, tf: 5, result: 'C' },
+];
+---
+
+<div class="rf" data-rf data-stage="assessed">
+  <div class="rf-cols">
+    <!-- The report -->
+    <div class="rf-panel">
+      <div class="rf-bar">
+        <span class="rf-grid" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+        </span>
+        <div>
+          <p class="rf-title">Assessment Submissions</p>
+          <p class="rf-fileline">12 ENG IA2 2026 · English (ENG) (2025)</p>
+        </div>
+        <svg class="rf-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+        </svg>
+      </div>
+      <p class="rf-note">The marks arrived with the marking, criterion by criterion.</p>
+      <div class="rf-tablewrap">
+        <table class="rf-table">
+          <thead>
+            <tr>
+              <th class="rf-l">Student</th>
+              <th>Status</th>
+              <th class="rf-n">Marks (25)</th>
+              <th class="rf-n">%</th>
+              <th class="rf-n">KA (9)</th>
+              <th class="rf-n">OD (8)</th>
+              <th class="rf-n">TF (8)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr class={r.me ? 'rf-me' : ''}>
+                  <td class="rf-l">{r.name}</td>
+                  <td>
+                    <span class="rf-status" data-status>
+                      Assessed
+                    </span>
+                  </td>
+                  <td class="rf-n" data-mk={r.me ? '' : undefined}>{r.mark}</td>
+                  <td class="rf-n" data-pc={r.me ? '' : undefined}>{r.pct}%</td>
+                  <td class="rf-n" data-ka={r.me ? '' : undefined}>{r.ka}</td>
+                  <td class="rf-n" data-od={r.me ? '' : undefined}>{r.od}</td>
+                  <td class="rf-n" data-tf={r.me ? '' : undefined}>{r.tf}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- The head of faculty's lifecycle view -->
+    <div class="rf-panel">
+      <div class="rf-bar rf-bar--plain">
+        <div>
+          <p class="rf-title">Assessment Life Cycle Centre</p>
+          <p class="rf-fileline">Student submission status by class</p>
+        </div>
+        <span class="rf-pub" data-pubtag>In progress</span>
+      </div>
+      <div class="rf-lc">
+        {
+          classes.map((c) => (
+            <div class="rf-lcrow">
+              <span class="rf-lcname">{c} English</span>
+              <span class="rf-lcbar">
+                <span class="rf-lcfill" data-fill />
+              </span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="rf-legend">
+        <span><i class="d-as" /> Assessed</span>
+        <span><i class="d-ve" /> Verified</span>
+        <span><i class="d-pu" /> Published</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- The lifecycle controls -->
+  <div class="rf-flow">
+    <div class="rf-pipe">
+      <span class="rf-step is-on" data-step="assessed">Marked</span>
+      <span class="rf-arrow">→</span>
+      <span class="rf-step" data-step="verified">Verified</span>
+      <span class="rf-arrow">→</span>
+      <span class="rf-step" data-step="published">Published</span>
+    </div>
+    <div class="rf-btns">
+      <button type="button" class="rf-act" data-verify>Verify submissions</button>
+      <button type="button" class="rf-act" data-publish disabled>Publish submissions</button>
+      <button type="button" class="rf-reset" data-reset hidden>Reset</button>
+    </div>
+  </div>
+  <p class="rf-payoff" data-payoff>
+    A teacher verifies. A head of faculty publishes. That is the reporting done.
+  </p>
+
+  <div class="rf-qcaa" data-qcaa hidden>
+    <div class="rf-bar">
+      <span class="rf-grid" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+      </span>
+      <div>
+        <p class="rf-title">QCAA Assessment Submission</p>
+        <p class="rf-fileline">Generated on publish · 12 ENG IA2 2026 · English (ENG) (2025)</p>
+      </div>
+      <svg class="rf-dl" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+      </svg>
+    </div>
+    <div class="rf-tablewrap">
+      <table class="rf-table rf-qcaa-table">
+        <thead>
+          <tr>
+            <th class="rf-l">LUI</th>
+            <th class="rf-l">Given names</th>
+            <th class="rf-l">Family name</th>
+            <th class="rf-l">Date of birth</th>
+            <th class="rf-l">Sex</th>
+            <th class="rf-l">Subject</th>
+            <th class="rf-n">Start</th>
+            <th class="rf-n">Compl.</th>
+            <th class="rf-l">Result item</th>
+            <th class="rf-n">KA (9)</th>
+            <th class="rf-n">OD (8)</th>
+            <th class="rf-n">TF (8)</th>
+            <th class="rf-n">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            qcaa.map((q) => (
+              <tr class={q.me ? 'rf-me' : ''}>
+                <td class="rf-l rf-mono">{q.lui}</td>
+                <td class="rf-l">{q.given}</td>
+                <td class="rf-l">{q.family}</td>
+                <td class="rf-l rf-mono">{q.dob}</td>
+                <td class="rf-l">{q.sex}</td>
+                <td class="rf-l">English</td>
+                <td class="rf-n">2025</td>
+                <td class="rf-n">2026</td>
+                <td class="rf-l">IA2</td>
+                <td class="rf-n" data-ka={q.me ? '' : undefined}>{q.ka}</td>
+                <td class="rf-n" data-od={q.me ? '' : undefined}>{q.od}</td>
+                <td class="rf-n" data-tf={q.me ? '' : undefined}>{q.tf}</td>
+                <td class="rf-n" data-res={q.me ? '' : undefined}>{q.result}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  function wireReport() {
+    document.querySelectorAll('[data-rf]').forEach((root) => {
+      if ((root as HTMLElement).dataset.wired) return;
+      (root as HTMLElement).dataset.wired = '1';
+      const statuses = root.querySelectorAll('[data-status]');
+      const fills = root.querySelectorAll('[data-fill]');
+      const steps = root.querySelectorAll('[data-step]');
+      const verifyBtn = root.querySelector('[data-verify]') as HTMLButtonElement;
+      const publishBtn = root.querySelector('[data-publish]') as HTMLButtonElement;
+      const resetBtn = root.querySelector('[data-reset]') as HTMLButtonElement;
+      const payoff = root.querySelector('[data-payoff]') as HTMLElement;
+      const pubtag = root.querySelector('[data-pubtag]') as HTMLElement;
+      const qcaa = root.querySelector('[data-qcaa]') as HTMLElement;
+
+      const setStep = (name: string) => {
+        steps.forEach((s) => s.classList.toggle('is-on', (s as HTMLElement).dataset.step === name));
+      };
+      const setStatus = (cls: string, label: string) => {
+        statuses.forEach((s) => {
+          s.classList.remove('is-verified', 'is-published');
+          if (cls) s.classList.add(cls);
+          s.textContent = label;
+        });
+        fills.forEach((f) => {
+          f.classList.remove('is-verified', 'is-published');
+          if (cls) f.classList.add(cls);
+        });
+      };
+
+      const toAssessed = () => {
+        setStep('assessed');
+        setStatus('', 'Assessed');
+        verifyBtn.disabled = false; verifyBtn.classList.remove('is-done'); verifyBtn.textContent = 'Verify submissions';
+        publishBtn.disabled = true; publishBtn.classList.remove('is-done'); publishBtn.textContent = 'Publish submissions';
+        pubtag.textContent = 'In progress';
+        payoff.innerHTML = 'A teacher verifies. A head of faculty publishes. That is the reporting done.';
+        qcaa.hidden = true;
+        resetBtn.hidden = true;
+      };
+      verifyBtn.addEventListener('click', () => {
+        setStep('verified');
+        setStatus('is-verified', 'Verified');
+        verifyBtn.disabled = true; verifyBtn.classList.add('is-done'); verifyBtn.textContent = 'Verified ✓';
+        publishBtn.disabled = false;
+        pubtag.textContent = 'Verified';
+        payoff.innerHTML = 'Every class checked and locked. Now the head of faculty <b>publishes</b>.';
+      });
+      publishBtn.addEventListener('click', () => {
+        setStep('published');
+        setStatus('is-published', 'Published');
+        publishBtn.disabled = true; publishBtn.classList.add('is-done'); publishBtn.textContent = 'Published ✓';
+        pubtag.textContent = 'Published';
+        payoff.innerHTML =
+          'Done. The result is now in <b>progressive reporting</b> and the <b>QCAA spreadsheet</b> below, LUI numbers and all.';
+        qcaa.hidden = false;
+        resetBtn.hidden = false;
+      });
+      resetBtn.addEventListener('click', toAssessed);
+
+      // Mirror the live marking result into Sarah's report and QCAA rows.
+      window.addEventListener('rubric:mark', (e: Event) => {
+        const d = (e as CustomEvent).detail;
+        root.querySelectorAll('[data-mk]').forEach((el) => (el.textContent = String(d.total)));
+        root.querySelectorAll('[data-pc]').forEach((el) => (el.textContent = d.pct + '%'));
+        root.querySelectorAll('[data-ka]').forEach((el) => (el.textContent = String(d.ka)));
+        root.querySelectorAll('[data-od]').forEach((el) => (el.textContent = String(d.od)));
+        root.querySelectorAll('[data-tf]').forEach((el) => (el.textContent = String(d.tf)));
+        root.querySelectorAll('[data-res]').forEach((el) => (el.textContent = d.grade));
+      });
+    });
+  }
+  wireReport();
+  document.addEventListener('astro:after-swap', wireReport);
+</script>
