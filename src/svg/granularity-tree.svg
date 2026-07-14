@@ -267,6 +267,6 @@
 
   
   <g transform="translate(150, 670)">
-    <text x="0" y="0" class="v-label" fill="#7a7a7a">SF Simple Familiar  ·  CF Complex Familiar  ·  CU Complex Unfamiliar</text>
+    <text x="0" y="0" class="v-label" fill="#7a7a7a">SF Simple Familiar  |  CF Complex Familiar  |  CU Complex Unfamiliar</text>
   </g>
 </svg>
