@@ -1,0 +1,311 @@
+---
+// Reporting lifecycle, told honestly. Sourced from the "Assessment lifecycle,
+// before vs rubric+" workbook (gts-strategy). The "now" steps are phrased the way
+// a QCAA senior school actually experiences them, so a coordinator reading down
+// nods at each one. rubric+'s side is deliberately honest: what collapses, and
+// what stays with QCAA or outside. Terrace-specific system names are generalised;
+// the universal QCAA terms (ISMG, LUI) are kept because schools recognise them.
+const phases = [
+  {
+    id: 'build',
+    title: 'Build and set up the assessment',
+    systems: 'QCAA portal · your LMS · Turnitin · the curriculum team',
+    now: 11,
+    then: 1,
+    nowSteps: [
+      'Build the instrument in the QCAA portal',
+      'Replicate it in your LMS so it can be marked',
+      'Stand up the submission space and Turnitin',
+      'Share the ISMG and wait for the rubric to be built',
+      'Build the rubric to match the ISMG, word for word',
+      'QC the rubric against the ISMG and sign it off',
+      'Expose the task to the class pages',
+    ],
+    thenText:
+      'One Create Assessment form in Publisher. The curriculum rubric is already loaded from QCAA, so there is no rebuild and no ISMG check-and-sign-off loop.',
+    stays: 'The QCAA portal stays QCAA.',
+  },
+  {
+    id: 'mark',
+    title: 'Mark the class',
+    systems: 'your LMS · Turnitin',
+    now: 6,
+    then: 3,
+    nowSteps: [
+      'Check the Turnitin report',
+      'Mark in the rubric, criterion by criterion',
+      'Enter each criterion section score by hand',
+      'Record the overall assessment score',
+      'Write the comment',
+      'Save, and on to the next student',
+    ],
+    thenText:
+      'One marking screen in Studio. Tick the descriptors, or drag the marks, and the section scores, the total and the grade build themselves. Write the one comment alongside the evidence.',
+    stays: 'Turnitin stays where it is.',
+  },
+  {
+    id: 'publish',
+    title: 'Verify and publish',
+    systems: 'your LMS · your results system',
+    now: 4,
+    then: 2,
+    nowSteps: [
+      'Final-check the class results',
+      'Publish class by class into the results system',
+      'Ingest the results into that system',
+      'Pipeline them onward for reporting',
+    ],
+    thenText:
+      'Verify the class in one click, then publish the whole cohort in one action. It releases to students, parents and analytics at once, with no ingest layer in between.',
+    stays: '',
+  },
+  {
+    id: 'qcaa',
+    title: 'The QCAA results spreadsheet',
+    systems: 'a shared spreadsheet · your results system',
+    now: 7,
+    then: 1,
+    nowSteps: [
+      'Create the QCAA spreadsheet from the template',
+      'Populate it by hand',
+      'Download the markbook from the results system',
+      'Cross-check every cell for missing marks',
+      'Fix the gaps',
+      'Submit it to the Studies Office, then build the PDF pack',
+    ],
+    thenText:
+      'The QCAA spreadsheet builds itself on publish, LUIs and all. Nothing to populate and nothing to cross-check, because the evidence was captured at the source.',
+    stays: '',
+  },
+  {
+    id: 'confirm',
+    title: 'The QCAA 10% confirmation',
+    systems: 'QCAA · shared drives · the scanner',
+    now: 11,
+    then: null,
+    nowSteps: [
+      'Receive the confirmation cohort',
+      'Download or scan each response, de-identify it, upload it',
+      'Locate and annotate the ISMG, scan it, upload it',
+      'Assemble and validate the bundle, and submit it to QCAA',
+    ],
+    thenText:
+      'Honestly, most of this stays with you and QCAA for now. Your descriptor selections at marking time already are the ISMG annotation, so that part is done. Assembling the bundle is a clear next thing for us to take on.',
+    stays: 'Mostly stays yours, and we say so.',
+    honest: true,
+  },
+];
+---
+
+<div class="rl" data-rl>
+  <div class="rl-legend">
+    <span class="rl-legend__now">How reporting runs now</span>
+    <span class="rl-legend__then">With rubric+</span>
+  </div>
+
+  <ol class="rl-list">
+    {
+      phases.map((p, i) => (
+        <li class={`rl-phase${p.honest ? ' rl-phase--honest' : ''}`} data-phase>
+          <button type="button" class="rl-bar" data-toggle aria-expanded={i === 0 ? 'true' : 'false'}>
+            <span class={`rl-badge${p.then === null ? ' rl-badge--stay' : ''}`}>
+              {p.then === null ? 'Stays with you' : `${p.now} → ${p.then}`}
+            </span>
+            <span class="rl-heads">
+              <span class="rl-title">{p.title}</span>
+              <span class="rl-sys">{p.systems}</span>
+            </span>
+            <span class="rl-chev" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+            </span>
+          </button>
+          <div class="rl-body" data-body>
+            <div class="rl-inner">
+              <div class="rl-col rl-col--now">
+                <p class="rl-col-h">What you do now</p>
+                <ul class="rl-steps">
+                  {p.nowSteps.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="rl-col rl-col--then">
+                <p class="rl-col-h">With rubric+</p>
+                <p class="rl-then">{p.thenText}</p>
+                {p.stays && <p class="rl-stays">{p.stays}</p>}
+              </div>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="rl-foot">
+    Across the four phases rubric+ touches, that is <b>28 steps down to 7</b>, in one place instead of six systems.
+    QCAA stays QCAA. Turnitin and the 10% confirmation bundle stay where they are. You always know what rubric+ does,
+    and what it leaves to you.
+  </p>
+</div>
+
+<style>
+  .rl {
+    border: 1px solid var(--color-rule);
+    border-radius: 14px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+  .rl-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .rl-legend span {
+    padding: 12px 20px;
+    background: var(--color-paper-warm);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .rl-legend__now { color: var(--color-ink-mute); }
+  .rl-legend__then { color: var(--color-green-deep); }
+
+  .rl-list { list-style: none; margin: 0; padding: 0; }
+  .rl-phase { border-top: 1px solid var(--color-rule); }
+  .rl-phase:first-child { border-top: 0; }
+
+  .rl-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 16px 20px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+    transition: background var(--time-quick) var(--ease-out);
+  }
+  .rl-bar:hover { background: var(--color-paper-warm); }
+  .rl-bar:focus-visible { outline: 2px solid var(--color-green-deep); outline-offset: -2px; }
+
+  .rl-badge {
+    flex: none;
+    min-width: 62px;
+    text-align: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--color-green-soft);
+    color: var(--color-green-deep);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .rl-badge--stay {
+    background: var(--color-rule-soft);
+    color: var(--color-ink-mute);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .rl-heads { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rl-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-ink); }
+  .rl-sys { font-size: 12.5px; color: var(--color-ink-mute); }
+
+  .rl-chev { flex: none; color: var(--color-ink-mute); display: inline-flex; transition: transform var(--time-standard) var(--ease-out); }
+  .rl-bar[aria-expanded='true'] .rl-chev { transform: rotate(180deg); }
+
+  .rl-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--time-standard) var(--ease-out); }
+  .rl-bar[aria-expanded='true'] + .rl-body { grid-template-rows: 1fr; }
+  .rl-body > .rl-inner { overflow: hidden; }
+
+  .rl-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--color-rule);
+    margin: 0 20px 18px;
+    border: 1px solid var(--color-rule);
+    border-radius: 10px;
+  }
+  .rl-col { background: var(--color-paper); padding: 16px 18px; }
+  .rl-col--then { background: color-mix(in srgb, var(--color-green-soft) 45%, var(--color-paper)); }
+  .rl-phase--honest .rl-col--then { background: var(--color-paper-warm); }
+
+  .rl-col-h {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-mute);
+    margin-bottom: 10px;
+  }
+  .rl-col--then .rl-col-h { color: var(--color-green-deep); }
+
+  .rl-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .rl-steps li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+  }
+  .rl-steps li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--color-ink-mute);
+    opacity: 0.5;
+  }
+  .rl-then { font-size: 14px; line-height: 1.55; color: var(--color-ink); }
+  .rl-stays {
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-ink-mute);
+    padding-top: 9px;
+    border-top: 1px dashed var(--color-rule);
+  }
+
+  .rl-foot {
+    padding: 16px 20px;
+    border-top: 1px solid var(--color-rule);
+    background: var(--color-paper-warm);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+  .rl-foot b { color: var(--color-ink); font-weight: 700; }
+
+  @media (max-width: 640px) {
+    .rl-inner { grid-template-columns: 1fr; margin-inline: 14px; }
+    .rl-bar { padding-inline: 14px; gap: 12px; }
+    .rl-legend span { padding-inline: 14px; }
+    .rl-title { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rl-body, .rl-chev { transition: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-rl]').forEach((rl) => {
+    rl.querySelectorAll('[data-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+    });
+  });
+</script>

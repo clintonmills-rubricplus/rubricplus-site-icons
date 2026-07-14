@@ -3,19 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { VIEWS } from '../consts';
 import granularityRaw from '../svg/granularity-tree.svg?raw';
-import markingRaw from '../svg/marking-is-reporting.svg?raw';
+import ReportingLifecycle from '../components/ReportingLifecycle.astro';
 import ScreenFrame from '../components/ScreenFrame.astro';
 import SceneFrame from '../components/SceneFrame.astro';
 import FAQ from '../components/FAQ.astro';
 
 const granularityTree = granularityRaw.replace(/<\?xml[\s\S]*?\?>/, '');
-const markingIsReporting = markingRaw.replace(/<\?xml[\s\S]*?\?>/, '');
 
-const proof = [
-  { figure: '200+', label: 'QCAA rubrics pre-loaded' },
-  { figure: '50+', label: 'QCAA senior subjects mapped' },
-  { figure: '6', label: 'ways into one body of evidence' },
+// Three curriculums, one body of evidence. Figures sourced from the build
+// workspace on 13 Jul 2026: built and QA-clean, NOT yet confirmed live in the
+// platform by Bill. Confirm before publishing (brief §4).
+//   ACARA: 49 of 80 F-10 subjects built; 625 rubrics staged (shown as 600+).
+//   VET: 19 qualifications validated; 749 unit rubrics (shown as 700+).
+//   QCAA: 73 senior subjects / 200+ rubrics, still to be re-confirmed (site was 50+).
+const curricula = [
+  { code: 'ACARA', sub: 'Australian Curriculum', subjects: '49', rubrics: '600+' },
+  { code: 'QCAA', sub: 'Queensland senior', subjects: '73', rubrics: '200+' },
+  { code: 'VET', sub: 'for RTOs', subjects: '19', rubrics: '700+' },
 ];
+const isToken = (v: string) => v.startsWith('{{');
 ---
 
 <BaseLayout
@@ -27,8 +33,8 @@ const proof = [
     <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[560px] opacity-60"></div>
     <div class="container-rb relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
       <div class="rise-group">
-        <h1 data-rise class="h-hero h-hero--split">
-          Every mark in every subject, captured at the moment the teacher gives it
+        <h1 data-rise class="h-hero">
+          Every mark, captured the moment it's made.
         </h1>
         <p data-rise="2" class="mt-6 max-w-xl lede lede--split">
           Against every descriptor and every question, rubric+ stores the marking teachers already do and carries
@@ -63,7 +69,7 @@ const proof = [
         <div
           class="absolute bottom-16 -left-4 z-20 hidden rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:block"
         >
-          <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-mute">Verified by the teacher</p>
+          <p class="font-mono text-[9px]  tracking-[0.14em] text-ink-mute">Verified by the teacher</p>
           <p class="mt-1.5 flex items-center gap-2 font-display text-[13px] font-bold text-ink">
             <span class="inline-flex h-4 w-4 items-center justify-center rounded-md bg-green-soft">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1f9a5a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
@@ -75,18 +81,40 @@ const proof = [
     </div>
   </section>
 
-  <!-- Proof strip -->
+  <!-- Proof strip: three curriculums into one body of evidence -->
   <section class="border-b border-rule bg-paper">
-    <div class="rise-group container-rb grid grid-cols-2 gap-8 py-14 md:grid-cols-3">
-      {
-        proof.map((p, i) => (
-          <div data-rise={i + 1} class={i > 0 ? 'md:border-l md:border-rule md:pl-8' : ''}>
-            <p class="stat-figure text-[clamp(26px,5vw,46px)]">{p.figure}</p>
-            <p class="mt-2 text-[14px] text-ink-soft">{p.label}</p>
-            {p.note && <p class="caption mt-1">{p.note}</p>}
-          </div>
-        ))
-      }
+    <div class="container-rb py-14">
+      <div class="rise-group grid grid-cols-1 gap-10 sm:grid-cols-3">
+        {
+          curricula.map((c, i) => (
+            <div data-rise={i + 1} class={i > 0 ? 'sm:border-l sm:border-rule sm:pl-8' : ''}>
+              <p class="font-display text-[15px] font-bold tracking-[-0.01em] text-ink">{c.code}</p>
+              <p class="caption mt-0.5">{c.sub}</p>
+              <div class="mt-5 flex flex-col gap-4">
+                <div>
+                  {isToken(c.subjects) ? (
+                    <span class="inline-block border-b-2 border-dashed border-rule pb-0.5 font-display text-[clamp(17px,2.6vw,24px)] font-bold text-ink-mute">{c.subjects}</span>
+                  ) : (
+                    <p class="stat-figure text-[clamp(24px,4vw,40px)]">{c.subjects}</p>
+                  )}
+                  <p class="mt-1 text-[13px] text-ink-soft">subjects mapped</p>
+                </div>
+                <div>
+                  {isToken(c.rubrics) ? (
+                    <span class="inline-block border-b-2 border-dashed border-rule pb-0.5 font-display text-[clamp(17px,2.6vw,24px)] font-bold text-ink-mute">{c.rubrics}</span>
+                  ) : (
+                    <p class="stat-figure text-[clamp(24px,4vw,40px)]">{c.rubrics}</p>
+                  )}
+                  <p class="mt-1 text-[13px] text-ink-soft">rubrics loaded</p>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-12 max-w-2xl body-lead">
+        Together they map the whole student journey, at a granularity you can see below.
+      </p>
     </div>
   </section>
 
@@ -150,17 +178,16 @@ const proof = [
   <section class="container-rb py-20 md:py-28">
     <div class="rb-reveal max-w-2xl">
       <h2 class="h-section">
-        Reporting season, in three steps
+        Reporting season, honestly
       </h2>
       <p class="mt-6 body-lead">
-        Mark your assessments, verify your assessments, publish your assessments: that is reporting season. The sheet
-        builds itself while teachers mark, verifying is reading it, and publishing sends it everywhere it needs to
-        go, progressive reporting and the QCAA sheet included, LUI numbers and all.
+        The reporting a senior school runs is around forty steps across six systems. rubric+ collapses the parts it
+        can and leaves the rest with you and QCAA. Here it is, phase by phase, the way it actually happens.
       </p>
     </div>
-    <figure class="rb-figure mx-auto mt-12 max-w-[960px]">
-      <Fragment set:html={markingIsReporting} />
-    </figure>
+    <div class="rb-reveal mx-auto mt-12 max-w-[880px]">
+      <ReportingLifecycle />
+    </div>
     <div class="mt-10">
       <a href="/how-it-works" class="btn">See one assessment, end to end</a>
     </div>

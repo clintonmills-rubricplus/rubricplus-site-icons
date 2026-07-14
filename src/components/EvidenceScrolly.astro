@@ -67,19 +67,6 @@ const steps = [
       scene: 11,
     },
   },
-  {
-    module: 'Growth',
-    qual: {
-      role: 'Next year, a new teacher already knows',
-      body: `A new teacher opens Sarah's profile and sees knowledge application strong since Term 2, textual features still lifting. She starts from what is known.`,
-      scene: 7,
-    },
-    quant: {
-      role: 'Next year, a new teacher already knows',
-      body: `A new teacher opens Oliver's profile and sees optimisation strong since Term 2, continuous random variables still lifting. He starts from what is known.`,
-      scene: 12,
-    },
-  },
 ];
 ---
 
@@ -89,8 +76,8 @@ const steps = [
     <div>
       {
         steps.map((s, i) => (
-          <section class="scrolly-step flex min-h-[56vh] flex-col justify-center py-10 lg:min-h-[82vh]" data-step={i}>
-            <p class="eyebrow">{s.module}</p>
+          <section class="scrolly-step flex min-h-[56vh] flex-col justify-center py-10 lg:min-h-[82vh]" data-step={i} data-module={s.module}>
+            <img src={`/brand/module-logos/trimmed/${s.module.toLowerCase()}.png`} alt={`rubric+ ${s.module}`} class="block h-7 w-auto self-start" loading="lazy" />
             <div data-mode-qual={s.quant ? '' : undefined}>
               <h3 class="mt-3 text-[clamp(22px,2.6vw,32px)] font-extrabold leading-[1.12] tracking-[-0.02em]">{s.qual.role}</h3>
               <p class="mt-4 max-w-md body-std">{s.qual.body}</p>
@@ -179,7 +166,7 @@ const steps = [
     const steps = Array.from(root.querySelectorAll('.scrolly-step'));
     const scenes = Array.from(root.querySelectorAll('[data-scene]'));
     const chrome = root.querySelector('[data-chrome]');
-    const modules = steps.map((s) => s.querySelector('p')?.textContent?.trim() || '');
+    const modules = steps.map((s) => (s as HTMLElement).dataset.module || '');
     let active = -1;
     const setActive = (i: number) => {
       if (i === active || i < 0) return;

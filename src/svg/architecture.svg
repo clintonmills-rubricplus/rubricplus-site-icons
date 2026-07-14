@@ -4,11 +4,11 @@
 
 
           
-          <text x="440" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.6">EVIDENCE BELONGS TO ST PETER&#39;S  ·  EXPORTABLE IN STANDARD FORMATS AT ANY TIME</text>
+          <text x="440" y="20" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.6">EVIDENCE BELONGS TO ST PETER&#39;S  ·  EXPORTABLE IN STANDARD FORMATS AT ANY TIME</text>
 
           
           <g transform="translate(0, 60)" font-family="Poppins, sans-serif">
-            <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="9" fill="#7a7a7a" letter-spacing="1.4">SPRINGFIELD SYSTEMS</text>
+            <text x="0" y="0" font-family="Poppins, sans-serif" font-size="9" fill="#7a7a7a" letter-spacing="1.4">SPRINGFIELD SYSTEMS</text>
 
             
             <g transform="translate(0, 20)">
@@ -36,7 +36,7 @@
           </g>
 
           
-          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#1f9a5a" letter-spacing="1">
+          <g font-family="Poppins, sans-serif" font-size="9" fill="#1f9a5a" letter-spacing="1">
             <text x="200" y="100" text-anchor="middle">API · OAUTH 2</text>
             <text x="200" y="180" text-anchor="middle">SAML 2.0</text>
             <text x="200" y="260" text-anchor="middle" fill="#7a7a7a">PARALLEL · NOT COUPLED</text>
@@ -51,12 +51,12 @@
 
           
           <rect x="260" y="60" width="360" height="340" rx="14" fill="#fff" stroke="#3ccb86" stroke-width="1.6" stroke-dasharray="5 4"></rect>
-          <text x="275" y="82" font-family="JetBrains Mono, monospace" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">MICROSOFT AZURE · AUSTRALIA EAST</text>
+          <text x="275" y="82" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">MICROSOFT AZURE · AUSTRALIA EAST</text>
 
           
           <rect x="285" y="100" width="310" height="284" rx="10" fill="#fafafa" stroke="#e6e6e6"></rect>
-          <text x="298" y="118" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500" fill="#7a7a7a" letter-spacing="1.2">COMPLIANCE</text>
-          <g font-family="JetBrains Mono, monospace" font-size="9" fill="#3a3a3a" letter-spacing="0.8">
+          <text x="298" y="118" font-family="Poppins, sans-serif" font-size="9" font-weight="500" fill="#7a7a7a" letter-spacing="1.2">COMPLIANCE</text>
+          <g font-family="Poppins, sans-serif" font-size="9" fill="#3a3a3a" letter-spacing="0.8">
             <text x="430" y="118" text-anchor="end">APP</text>
             <text x="470" y="118" text-anchor="end">·</text>
             <text x="520" y="118" text-anchor="end">ESSENTIAL 8</text>
@@ -66,18 +66,18 @@
 
           
           <rect x="305" y="138" width="270" height="226" rx="8" fill="#fff" stroke="#e6e6e6"></rect>
-          <text x="318" y="156" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500" fill="#7a7a7a" letter-spacing="1.2">AUTHENTICATION &amp; AUTHORISATION</text>
-          <text x="558" y="156" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#3a3a3a" letter-spacing="0.8">PER-ROLE</text>
+          <text x="318" y="156" font-family="Poppins, sans-serif" font-size="9" font-weight="500" fill="#7a7a7a" letter-spacing="1.2">AUTHENTICATION &amp; AUTHORISATION</text>
+          <text x="558" y="156" text-anchor="end" font-family="Poppins, sans-serif" font-size="9" fill="#3a3a3a" letter-spacing="0.8">PER-ROLE</text>
 
           
           <rect x="325" y="176" width="230" height="170" rx="6" fill="#fafafa" stroke="#e6e6e6"></rect>
-          <text x="338" y="194" font-family="JetBrains Mono, monospace" font-size="9" font-weight="500" fill="#7a7a7a" letter-spacing="1.2">ENCRYPTION</text>
-          <text x="538" y="194" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#3a3a3a" letter-spacing="0.8">REST + TRANSIT</text>
+          <text x="338" y="194" font-family="Poppins, sans-serif" font-size="9" font-weight="500" fill="#7a7a7a" letter-spacing="1.2">ENCRYPTION</text>
+          <text x="538" y="194" text-anchor="end" font-family="Poppins, sans-serif" font-size="9" fill="#3a3a3a" letter-spacing="0.8">REST + TRANSIT</text>
 
           
           <rect x="345" y="208" width="190" height="120" rx="6" fill="#fff" stroke="#3ccb86" stroke-width="1.6"></rect>
           <image href="brand/rubric-plus-logo.png" x="370" y="222" width="140" height="38" preserveAspectRatio="xMidYMid meet"></image>
-          <text x="440" y="278" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500" fill="#1f9a5a" letter-spacing="1.2">EVIDENCE LAYER</text>
+          <text x="440" y="278" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="500" fill="#1f9a5a" letter-spacing="1.2">EVIDENCE LAYER</text>
           
           <g fill="#3ccb86">
             <circle cx="365" cy="298" r="2.5"></circle><circle cx="378" cy="298" r="2.5"></circle><circle cx="391" cy="298" r="2.5"></circle><circle cx="404" cy="298" r="2.5"></circle><circle cx="417" cy="298" r="2.5"></circle><circle cx="430" cy="298" r="2.5"></circle><circle cx="443" cy="298" r="2.5"></circle><circle cx="456" cy="298" r="2.5"></circle><circle cx="469" cy="298" r="2.5"></circle><circle cx="482" cy="298" r="2.5"></circle><circle cx="495" cy="298" r="2.5"></circle><circle cx="508" cy="298" r="2.5"></circle>
@@ -87,11 +87,11 @@
 
           
           <rect x="345" y="350" width="190" height="22" rx="11" fill="#e8f9f0" stroke="#3ccb86"></rect>
-          <text x="440" y="365" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="500" fill="#1f9a5a" letter-spacing="1">DAILY · WEEKLY · MONTHLY × 90d</text>
+          <text x="440" y="365" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="500" fill="#1f9a5a" letter-spacing="1">DAILY · WEEKLY · MONTHLY × 90d</text>
 
           
           <g transform="translate(720, 60)" font-family="Poppins, sans-serif">
-            <text x="0" y="0" font-family="JetBrains Mono, monospace" font-size="9" fill="#7a7a7a" letter-spacing="1.4">ROLE-BASED READERS</text>
+            <text x="0" y="0" font-family="Poppins, sans-serif" font-size="9" fill="#7a7a7a" letter-spacing="1.4">ROLE-BASED READERS</text>
 
             <g transform="translate(0, 20)">
               <rect x="0" y="0" width="160" height="44" rx="5" fill="#fafafa" stroke="#e6e6e6"></rect>
@@ -125,7 +125,7 @@
 
           
           <line x1="0" y1="420" x2="880" y2="420" stroke="#e6e6e6"></line>
-          <g font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1" fill="#7a7a7a">
+          <g font-family="Poppins, sans-serif" font-size="9" letter-spacing="1" fill="#7a7a7a">
             <text x="0" y="440">99.5% UPTIME · RPO 1h · RTO 4h</text>
             <text x="290" y="440">·</text>
             <text x="310" y="440">WCAG 2.2 AA · STUDENT PORTALS</text>

@@ -7,7 +7,7 @@ export const SITE = {
   linkedin: 'https://www.linkedin.com/company/rubricplus/',
   youtube: 'https://www.youtube.com/@rubric-plus',
   tagline: 'Assessment evidence for Australian schools, kept at the depth teachers mark it.',
-  blurb: 'rubric+ captures the marking teachers already do and shows the evidence of learning to everyone who can help the student.',
+  blurb: 'rubric+ captures the marking teachers already do and carries the evidence to everyone who can help the student.',
 };
 
 export const NAV = [

@@ -22,7 +22,13 @@ const sceneFor: Record<string, number> = {
   Perspective: 6,
 };
 
-const realShot: Record<string, string> = { Studio: '/screens/marking.png', Publisher: '/screens/heatmap.png' };
+// Real, recoloured platform screens (brand green), captured July 2026. Fictional student names.
+const realShot: Record<string, string> = {
+  Studio: '/screens/real/studio-marking.png',
+  Publisher: '/screens/real/publisher-analytics.png',
+  Journey: '/screens/real/journey-results.png',
+  Intelligence: '/screens/real/intelligence-timeline.png',
+};
 
 const gallery = [
   {
@@ -63,61 +69,64 @@ const gallery = [
   },
 ];
 
+// Ordered student-first: the story starts wherever the student is, then builds
+// out to the other roles. Each card says what that person can do next, and ties
+// back to the student naming the thing they need to work on (brief §7).
 const views = [
+  {
+    name: 'Discovery',
+    who: 'Students',
+    logo: '/brand/logos/discovery.png',
+    caption: 'Naming the thing to work on.',
+    body: 'A student reads their own evidence, criterion by criterion, by question, by task and by subject. Colour-coded overviews show where they are strong and where they have ground to cover, so they can name the thing they need to work on. Everything else builds from there.',
+  },
+  {
+    name: 'Journey',
+    who: 'Senior students',
+    logo: '/brand/logos/journey.png',
+    caption: 'Marks adding up to the ATAR.',
+    body: 'Everything in Discovery happens here too, tailored to a task. Every mark a teacher makes against a student\'s work rolls up toward the ATAR they are aiming at, so the target stays tied to the evidence behind it. Senior students set and adjust that target and watch it recalculate on the spot, read study recommendations ordered by impact, and come to the conversation already knowing what to work on and what working on it is worth.',
+  },
   {
     name: 'Studio',
     who: 'Teachers',
     logo: '/brand/logos/studio.png',
     caption: 'Marking a class, criterion by criterion.',
-    body: 'A teacher opens a class and marks each student against the criteria. Tick the descriptors, write one comment, and the scores, percentages and grade calculate as you go. Review the class, then verify it in one step.',
+    body: 'A teacher opens a class and marks each student against the criteria. Tick the descriptors, write one comment, and the scores, percentages and grade calculate as you go. Review the class, then verify it in one step, marking against the same descriptors the student can name.',
   },
   {
     name: 'Publisher',
     who: 'Heads of Faculty and Coordinators',
     logo: '/brand/logos/publisher.png',
     caption: 'The lifecycle, cohort analytics, publish.',
-    body: 'Create an assessment against a pre-loaded syllabus and rubric, manage it through its lifecycle, and publish. Cohort analytics show heat maps, band distributions and lost marks. The QCAA spreadsheet is generated for you, LUI numbers and all. Drop a rubric in as a PDF and it arrives mapped: a scan rather than an entire build.',
+    body: 'Create an assessment against a pre-loaded syllabus and rubric, carry it through its lifecycle, and publish. Cohort analytics show heat maps, band distributions and lost marks, and a single student traces back to the descriptor they need to work on. Drop a rubric in as a PDF and it arrives mapped, scanned in one pass, and the QCAA spreadsheet is generated for you, LUI numbers and all.',
   },
   {
     name: 'Intelligence',
     who: 'Leaders',
     logo: '/brand/logos/intelligence.png',
     caption: 'Across cohorts, subjects and years.',
-    body: 'Cross-subject comparisons, cohort trends, growth tracking and ATAR analysis, all built from your school\'s own marking. Resourcing and strategy conversations start from evidence you can point at.',
-  },
-  {
-    name: 'Discovery',
-    who: 'Students',
-    logo: '/brand/logos/discovery.png',
-    caption: 'Your evidence, criterion by criterion.',
-    body: 'A student reads their own performance by descriptor, by question, by task and by subject. Colour-coded overviews show where they are strong and where there is ground to cover.',
-  },
-  {
-    name: 'Journey',
-    who: 'Senior students',
-    logo: '/brand/logos/journey.png',
-    caption: 'Growth, ATAR targets, what to study.',
-    body: 'Senior students track growth over time, set and adjust ATAR targets with instant recalculation, and get study recommendations prioritised by impact. They come to the conversation prepared.',
+    body: 'A leader sees the cohort picture in one view: cross-subject comparisons, cohort trends, growth tracking, ATAR analysis and department patterns, all built from the school\'s own marking. Each figure carries the descriptors teachers marked, the same evidence a student uses to name what to work on next. Resourcing and strategy conversations start from evidence you can point at.',
   },
   {
     name: 'Perspective',
     who: 'Parents',
     logo: '/brand/logos/perspective.png',
     caption: 'See what the teacher saw.',
-    body: 'Parents see the same evidence the teacher saw, at a depth that makes support possible. Conversations become specific, about something you can name and point at.',
+    body: 'Parents open the marked work and read the same evidence the teacher read, close enough to see where their child stands, ticked line by line against what the task asked for. The conversation at home turns specific, about something both can name and point at.',
   },
 ];
 ---
 
 <BaseLayout
   title="The platform"
-  description="Six ways into one body of evidence: Studio, Publisher, Intelligence, Discovery, Journey and Perspective, with real screens from inside rubric+."
+  description="Six views onto one body of evidence: Discovery, Journey, Studio, Publisher, Intelligence and Perspective, with real screens from inside rubric+."
 >
   <section class="relative overflow-hidden bg-paper-warm">
     <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
     <div class="rise-group container-rb relative py-20 md:py-28">
       <h1 data-rise class="max-w-3xl h-hero">
-        Six ways into one body of evidence
+        Six views onto one body of evidence
       </h1>
       <p data-rise="2" class="mt-7 max-w-2xl lede">
         A teacher marks once, rubric+ keeps the judgement, and each person sees it at the depth that suits them.
