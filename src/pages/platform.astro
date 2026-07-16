@@ -30,43 +30,15 @@ const realShot: Record<string, string> = {
   Intelligence: '/screens/real/intelligence-timeline.png',
 };
 
-const gallery = [
-  {
-    label: 'Studio',
-    who: 'Teachers',
-    caption: 'A marked record: the grade, the comment, every descriptor ticked.',
-    src: '/screens/evidence-record.png',
-  },
-  {
-    label: 'Studio',
-    who: 'Teachers',
-    caption: 'Open a class and choose a student to review.',
-    src: '/screens/review-cards.png',
-  },
-  {
-    label: 'Publisher',
-    who: 'Heads of Faculty',
-    caption: 'Class Assessment Review, the cohort criterion by criterion.',
-    src: '/screens/class-review.png',
-  },
-  {
-    label: 'Publisher',
-    who: 'Heads of Faculty',
-    caption: 'Subject areas by lost marks, where to focus next.',
-    src: '/screens/lost-marks.png',
-  },
-  {
-    label: 'Publisher',
-    who: 'Coordinators',
-    caption: 'The Rubric Standards List, every descriptor against the syllabus.',
-    src: '/screens/rubric-standards.png',
-  },
-  {
-    label: 'Studio',
-    who: 'Teachers',
-    caption: 'Criteria mapped to the curriculum codes.',
-    src: '/screens/criteria-map.png',
-  },
+// The coordinator's day, birth to QCAA — rendered as the rail under Publisher.
+// Screens for steps 2/3/5/6 arrive with the capture round (see SITE-HANDOFF).
+const publisherJourney = [
+  { name: 'Create', line: 'One form against the pre-loaded syllabus and rubric, and the whole lifecycle is scheduled at birth. Minutes, and it exists.' },
+  { name: 'Mark', line: 'The faculty marks on the ISMG matrix teachers know on paper, and a coordinator can mark anyone in the faculty, so cover and moderation need no workarounds.' },
+  { name: 'Review', line: 'The sheet fills itself as the marking lands, criterion by criterion, and problem records surface by name: no submission, no comment.' },
+  { name: 'Comments', line: 'Every comment for the class on one screen before anything goes home. Click a cell, fix it in place.' },
+  { name: 'Publish', line: 'Verify the class, preview exactly what the family will see, then the lock. After the lock there is one door back in, and it is named.' },
+  { name: 'QCAA', line: 'The results spreadsheet builds itself on publish, LUI numbers and all. Download and send.' },
 ];
 
 // Ordered student-first: the story starts wherever the student is, then builds
@@ -92,6 +64,7 @@ const views = [
     caption: 'Marks adding up to the ATAR.',
     body: 'Everything in Discovery happens here too, tailored to a task. Every mark a teacher makes against a student\'s work rolls up toward the ATAR they are aiming at, so the target stays tied to the evidence behind it. Senior students set and adjust that target and watch it recalculate on the spot, read study recommendations ordered by impact, and come to the conversation already knowing what to work on and what working on it is worth.',
     highlight: 'what to work on and what working on it is worth',
+    shotCaption: 'Results rolling up toward the target the student set.',
   },
   {
     name: 'Studio',
@@ -111,8 +84,9 @@ const views = [
     who: 'Heads of Faculty and Coordinators',
     logo: '/brand/module-logos/trimmed/publisher.png',
     caption: 'The lifecycle, cohort analytics, publish.',
-    body: 'Create an assessment against a pre-loaded syllabus and rubric, carry it through its lifecycle, and publish. Cohort analytics show heat maps, band distributions and lost marks, and a single student traces back to the descriptor they need to work on. Drop a rubric in as a PDF and it arrives mapped, scanned in one pass, and the QCAA spreadsheet is generated for you, LUI numbers and all.',
+    body: 'Publisher is the coordinator\'s whole day in one place: an assessment\'s life runs from one Create form to the QCAA spreadsheet, step by step below. Cohort analytics show heat maps, band distributions and lost marks, and a single student traces back to the descriptor they need to work on. Drop a rubric in as a PDF and it arrives mapped, scanned in one pass.',
     highlight: 'a single student traces back to the descriptor they need to work on',
+    shotCaption: 'Cohort Assessment Review: the histogram, with Criterion, Students and Classes pivots.',
   },
   {
     name: 'Intelligence',
@@ -121,6 +95,7 @@ const views = [
     caption: 'Across cohorts, subjects and years.',
     body: 'A leader sees the cohort picture in one view: cross-subject comparisons, cohort trends, growth tracking, ATAR analysis and department patterns, all built from the school\'s own marking. Each figure carries the descriptors teachers marked, the same evidence a student uses to name what to work on next. Resourcing and strategy conversations start from evidence you can point at.',
     highlight: 'the same evidence a student uses to name what to work on next',
+    shotCaption: 'Across cohorts, subjects and years, built from the school\'s own marking.',
   },
   {
     name: 'Perspective',
@@ -196,38 +171,33 @@ const marked = views.map((v) => {
                 <SceneFrame label="Studio | by question" scene={13} />
               </div>
             ) : realShot[v.name] ? (
-              <ScreenFrame view={v.name} who={v.who} caption={v.caption} src={realShot[v.name]} zoomable />
+              <ScreenFrame view={v.name} who={v.who} caption={v.shotCaption || v.caption} src={realShot[v.name]} zoomable />
             ) : (
               <SceneFrame label={v.name} scene={sceneFor[v.name]} />
             )}
           </div>
         </div>
+        {v.name === 'Publisher' && (
+          <div class="container-rb pb-16 md:pb-24">
+            <p class="eyebrow eyebrow--bright">One assessment, birth to QCAA</p>
+            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {publisherJourney.map((s, n) => (
+                <div class="card-rb">
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green-soft font-display text-[13px] font-bold text-green-deep" aria-hidden="true">
+                    {n + 1}
+                  </span>
+                  <h3 class="mt-4 h-card">{s.name}</h3>
+                  <p class="mt-2 body-card">{s.line}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </section>
     ))
   }
 
-  <section class="bg-paper-warm">
-    <div class="container-rb py-16 md:py-24">
-      <div class="rb-reveal max-w-2xl">
-        <h2 class="h-sub">Real screens from inside the platform.</h2>
-        <p class="mt-5 body-std">
-          The screens a teacher marks on, and the analytics a head of faculty reads once a class is done. Straight from
-          rubric+.
-        </p>
-      </div>
-      <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
-        {
-          gallery.map((g) => (
-            <div class="rb-shot">
-              <ScreenFrame view={g.label} who={g.who} caption={g.caption} src={g.src} zoomable />
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section>
+  <section class="border-t border-rule">
     <div class="container-rb py-16 md:py-24">
       <div class="rb-reveal max-w-2xl">
         <h2 class="h-sub">Ready for what's coming.</h2>
