@@ -4,15 +4,7 @@ import CtaBand from '../components/CtaBand.astro';
 import ScreenFrame from '../components/ScreenFrame.astro';
 import SceneFrame from '../components/SceneFrame.astro';
 import JourneyDemo from '../components/JourneyDemo.astro';
-import aiRaw from '../svg/ai-context.svg?raw';
-
-const aiContext = aiRaw
-  .replace(/<\?xml[\s\S]*?\?>/, '')
-  .replace(/(href|xlink:href)="brand\//g, '$1="/brand/')
-  .replace(/SPRINGFIELD SYSTEMS/g, "YOUR SCHOOL'S SYSTEMS")
-  .replace(/Springfield/g, 'Your school')
-  .replace(/ST PETER['’]S/g, 'YOUR SCHOOL')
-  .replace(/St Peter['’]s/g, 'your school');
+import AiConversations from '../components/AiConversations.astro';
 
 const sceneFor: Record<string, number> = {
   Studio: 0,
@@ -212,9 +204,12 @@ const marked = views.map((v) => {
           never needed thinking: the triple entry, the calculations, the sheets.
         </p>
       </div>
-      <figure class="rb-figure mx-auto mt-12 max-w-[960px]">
-        <Fragment set:html={aiContext} />
-      </figure>
+      <p class="rb-reveal mt-4 max-w-2xl font-display text-[18px] font-semibold leading-[1.5] text-ink">
+        The same descriptor-level evidence. Four different conversations.
+      </p>
+      <div class="mt-10">
+        <AiConversations />
+      </div>
     </div>
   </section>
 

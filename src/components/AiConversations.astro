@@ -1,0 +1,378 @@
+---
+// "Ready for what's coming", made interactive: the same descriptor-level
+// evidence, four conversations that stem from it. The student receives her
+// insight; the teacher, head of faculty and director ask in natural language.
+// Every reply is footed with the atoms it drew from — traceable by design —
+// and the role is the lens: the assistant reads only what your role already
+// sees. Scripted for this page (no model behind it); the AI voice writes in
+// Caveat, in pencil, because the teacher's judgement is the record.
+const atoms = [
+  { name: 'Cultural Assumptions', level: 'Effective' },
+  { name: 'Stylistic Devices', level: 'Suitable' },
+  { name: 'Concept', level: 'Discerning' },
+  { name: 'Aesthetic Features', level: 'Effective' },
+  { name: 'Audience & Purpose', level: 'Effective' },
+  { name: 'Textual Features', level: 'Suitable' },
+  { name: 'Synthesis of Texts', level: 'Effective' },
+  { name: 'Critical Perspective', level: 'Discerning' },
+];
+
+const roles = [
+  {
+    key: 'student',
+    who: 'Student',
+    view: 'Discovery',
+    pushed: true,
+    intro: 'The student does not prompt. Her insight arrives considered, drawn from her own atoms.',
+    threads: [
+      {
+        q: null,
+        tag: 'Suggestion',
+        a: 'Stylistic Devices is your one Suitable. The comparative essay in Unit 3 is where Effective tends to first show. Try a 40-minute timed practice.',
+        from: ['Stylistic Devices', 'Cultural Assumptions'],
+      },
+    ],
+  },
+  {
+    key: 'teacher',
+    who: 'Teacher',
+    view: 'Studio',
+    placeholder: 'Ask about your class, e.g. who moved on cultural assumptions?',
+    threads: [
+      {
+        q: 'Who moved on Cultural Assumptions since IA1?',
+        keys: ['cultural', 'moved', 'ia1'],
+        tag: 'Pattern',
+        a: 'Four students lifted a level since IA1. Two held at Suitable across both tasks, and in both cases the descriptor evidence points at paragraph-level cohesion. The judgements are yours; this is your own marking, read back.',
+        from: ['Cultural Assumptions', 'Textual Features'],
+      },
+      {
+        q: 'What should Tuesday’s lesson lean on?',
+        keys: ['lesson', 'tuesday', 'teach', 'focus'],
+        tag: 'Pattern',
+        a: 'Stylistic Devices carries the most Suitables in this class, and the same students sit at Effective for Audience & Purpose, so the gap is technique, and the audience awareness to build on is already there.',
+        from: ['Stylistic Devices', 'Audience & Purpose'],
+      },
+    ],
+  },
+  {
+    key: 'hof',
+    who: 'Head of Faculty',
+    view: 'Publisher',
+    placeholder: 'Ask across the subject, e.g. how does 11A sit against the cohort?',
+    threads: [
+      {
+        q: 'How does 11A’s Concept sit against the cohort?',
+        keys: ['11a', 'concept', 'cohort', 'class'],
+        tag: 'Anomaly',
+        a: '11A’s Concept distribution sits 1.7 below the cohort norm. Four students are at Adequate where the historical median for this task is Effective. Worth a moderation conversation before publish.',
+        from: ['Concept', 'Critical Perspective'],
+      },
+      {
+        q: 'Where are marks being lost across Year 11?',
+        keys: ['lost', 'marks', 'year'],
+        tag: 'Anomaly',
+        a: 'Synthesis of Texts costs the most across Year 11 this term: strong openings, thin weaving of the second text. Three classes show the same shape, so it reads as a teaching opportunity, and one class does not, which reads as practice worth sharing.',
+        from: ['Synthesis of Texts', 'Aesthetic Features'],
+      },
+    ],
+  },
+  {
+    key: 'director',
+    who: 'Director T&L',
+    view: 'Intelligence',
+    placeholder: 'Ask across the school, e.g. did the alignment workshop move anything?',
+    threads: [
+      {
+        q: 'Did the Term 1 alignment workshop move anything?',
+        keys: ['workshop', 'term', 'alignment', 'moved'],
+        tag: 'Trend',
+        a: 'Stylistic Devices at Effective is up 18% across the senior English cohort since the Term 1 alignment workshop. Concept lift remains flat, which suggests the next workshop has its subject.',
+        from: ['Stylistic Devices', 'Concept'],
+      },
+      {
+        q: 'Which faculty shows the strongest growth this year?',
+        keys: ['faculty', 'growth', 'strongest', 'school'],
+        tag: 'Trend',
+        a: 'English leads on descriptor-level growth this year, and the shape matters more than the rank: the growth concentrates exactly where its faculty ran targeted moderation. The evidence points at the practice, and the practice travels.',
+        from: ['Critical Perspective', 'Synthesis of Texts'],
+      },
+    ],
+  },
+];
+---
+
+<div class="aic" data-aic>
+  <div class="grid gap-8 lg:grid-cols-[0.9fr_1.4fr] lg:gap-12">
+    <div>
+      <p class="eyebrow eyebrow--bright">Evidence atoms | the cohort</p>
+      <p class="caption mt-2">Descriptor × student × assessment. The role is the lens: each person’s assistant reads only what their role already sees.</p>
+      <div class="mt-4 flex flex-col gap-1.5">
+        {
+          atoms.map((a) => (
+            <div class="flex items-center justify-between gap-2 rounded-lg border border-rule bg-paper px-3 py-1.5">
+              <span class="truncate text-[11.5px] text-ink-soft">{a.name}</span>
+              <span class={`hero-lvl-mini ${a.level === 'Suitable' ? 'is-mid' : 'is-good'}`}>{a.level}</span>
+            </div>
+          ))
+        }
+      </div>
+      <p class="caption mt-3">+ 612 more for this student, thousands across the cohort.</p>
+    </div>
+
+    <div class="min-w-0">
+      <div class="flex flex-wrap gap-1" role="tablist" aria-label="Choose a role">
+        {
+          roles.map((r, i) => (
+            <button type="button" class={`aic-tab${i === 0 ? ' is-active' : ''}`} data-aic-tab={r.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {r.who}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        roles.map((r, i) => (
+          <div class="mt-4" data-aic-panel={r.key} hidden={i !== 0} data-role-name={r.who}>
+            <p class="font-mono text-[9px]  tracking-[0.12em] text-ink-mute">{r.who.toUpperCase()} | {r.view.toUpperCase()}</p>
+            {r.pushed && <p class="caption mt-2">{r.intro}</p>}
+            <div class="mt-3 flex flex-col gap-3" data-aic-thread>
+              {r.threads
+                .filter((t) => r.pushed)
+                .map((t) => (
+                  <div class="aic-reply">
+                    <p class="font-mono text-[8px]  tracking-[0.12em] text-ink-mute">{r.view.toUpperCase()} | {t.tag.toUpperCase()}</p>
+                    <p class="aic-hand mt-1.5">“{t.a}”</p>
+                    <p class="mt-2 flex flex-wrap items-center gap-1 font-mono text-[8px] text-ink-mute">
+                      Drawn from
+                      {t.from.map((f) => (
+                        <span class="aic-atom">{f}</span>
+                      ))}
+                    </p>
+                  </div>
+                ))}
+            </div>
+            {!r.pushed && (
+              <form class="mt-3 flex gap-2" data-aic-form>
+                <input
+                  type="text"
+                  class="aic-input"
+                  placeholder={r.placeholder}
+                  aria-label={`Ask as the ${r.who}`}
+                />
+                <button type="submit" class="aic-send" aria-label="Ask">→</button>
+              </form>
+            )}
+            {!r.pushed && (
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                {r.threads.map((t, ti) => (
+                  <button type="button" class="aic-chip" data-aic-suggest={ti}>
+                    {t.q}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="mt-8 border-t border-rule pt-4 font-mono text-[9px]  tracking-[0.14em] text-ink-mute">
+    Same evidence | four roles | each reply traceable to the atoms it was drawn from
+  </p>
+  <p class="mt-2 font-mono text-[8px]  tracking-wider text-ink-mute">
+    Illustrative | scripted for this page. No model training, transient sessions, and the teacher’s judgement remains the authoritative record.
+  </p>
+</div>
+
+<script define:vars={{ roles }}>
+  function wireAic() {
+    document.querySelectorAll('[data-aic]').forEach((root) => {
+      if (root.dataset.wired) return;
+      root.dataset.wired = '1';
+
+      // tabs
+      root.querySelectorAll('[data-aic-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.aicTab;
+          root.querySelectorAll('[data-aic-panel]').forEach((p) => (p.hidden = p.dataset.aicPanel !== key));
+          root.querySelectorAll('[data-aic-tab]').forEach((b) => {
+            const on = b === tab;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      });
+
+      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+      const reply = (panel, role, t) => {
+        const thread = panel.querySelector('[data-aic-thread]');
+        const view = role.view.toUpperCase();
+        const el = document.createElement('div');
+        el.innerHTML =
+          (t.q ? `<p class="aic-ask">“${esc(t.q)}”</p>` : '') +
+          `<div class="aic-reply"><p class="font-mono text-[8px]  tracking-[0.12em] text-ink-mute">${view} | ${esc((t.tag || 'Reply').toUpperCase())}</p>` +
+          `<p class="aic-hand mt-1.5">“${esc(t.a)}”</p>` +
+          `<p class="mt-2 flex flex-wrap items-center gap-1 font-mono text-[8px] text-ink-mute">Drawn from ${(t.from || [])
+            .map((f) => `<span class="aic-atom">${esc(f)}</span>`)
+            .join('')}</p></div>`;
+        [...el.children].forEach((c) => thread.appendChild(c));
+      };
+
+      roles
+        .filter((r) => !r.pushed)
+        .forEach((role) => {
+          const panel = root.querySelector(`[data-aic-panel="${role.key}"]`);
+          if (!panel) return;
+          const ask = (t) => reply(panel, role, t);
+
+          panel.querySelectorAll('[data-aic-suggest]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              const t = role.threads[Number(chip.dataset.aicSuggest)];
+              if (t) ask(t);
+              chip.remove();
+            });
+          });
+
+          const form = panel.querySelector('[data-aic-form]');
+          form?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = form.querySelector('input');
+            const q = (input.value || '').trim();
+            if (!q) return;
+            input.value = '';
+            const lower = q.toLowerCase();
+            const hit = role.threads.find((t) => (t.keys || []).some((k) => lower.includes(k)));
+            if (hit) {
+              ask({ ...hit, q });
+            } else {
+              ask({
+                q,
+                tag: 'Reply',
+                a: `In the product this reads your live evidence. On this page the ${role.who.toLowerCase()}’s assistant carries ${role.threads.length} worked conversations — try one of the suggestions below, or book a demo and ask it for real.`,
+                from: [],
+              });
+            }
+          });
+        });
+    });
+  }
+  wireAic();
+  document.addEventListener('astro:after-swap', wireAic);
+</script>
+
+<style is:global>
+  .aic-tab {
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .aic-tab:hover {
+    background: var(--color-paper-warm);
+    color: var(--color-ink);
+  }
+  .aic-tab.is-active,
+  .aic-tab.is-active:hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #fff;
+  }
+  .aic-reply {
+    border: 1px solid color-mix(in srgb, var(--color-green) 45%, var(--color-rule));
+    border-radius: 12px;
+    background: var(--color-paper);
+    padding: 12px 16px;
+  }
+  .aic-hand {
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+  .aic-ask {
+    align-self: flex-end;
+    max-width: 85%;
+    margin-left: auto;
+    border-radius: 12px 12px 3px 12px;
+    background: var(--color-rule-soft);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: var(--color-ink);
+  }
+  .aic-atom {
+    border-radius: 999px;
+    background: var(--color-green-soft);
+    color: var(--color-green-deep);
+    padding: 2px 8px;
+    letter-spacing: 0;
+  }
+  .aic-chip {
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-paper-warm);
+    color: var(--color-ink-soft);
+    font-size: 11.5px;
+    padding: 5px 12px;
+    cursor: pointer;
+  }
+  .aic-chip:hover {
+    border-color: color-mix(in srgb, var(--color-green) 55%, var(--color-rule));
+    color: var(--color-ink);
+  }
+  .aic-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-paper);
+    padding: 9px 16px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    color: var(--color-ink);
+  }
+  .aic-input::placeholder {
+    color: var(--color-ink-mute);
+  }
+  .aic-send {
+    flex: none;
+    width: 38px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-green);
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .aic-send:hover {
+    background: var(--color-green-deep);
+    color: #fff;
+  }
+  .hero-lvl-mini {
+    flex: none;
+    font-family: var(--font-display);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .hero-lvl-mini.is-good {
+    background: var(--color-green-soft);
+    color: var(--color-green-deep);
+  }
+  .hero-lvl-mini.is-mid {
+    background: #faf3df;
+    color: #a97a1f;
+  }
+</style>
