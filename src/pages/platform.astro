@@ -79,6 +79,11 @@ const views = [
     logo: '/brand/module-logos/trimmed/discovery.png',
     caption: 'Naming the thing to work on.',
     body: 'A student reads their own evidence, criterion by criterion, by question, by task and by subject. Colour-coded overviews show where they are strong and where they have ground to cover, so they can name the thing they need to work on. Everything else builds from there.',
+    highlight: 'name the thing they need to work on',
+    act: {
+      label: 'The student',
+      line: 'Two of the six views belong to the student: reading their own evidence, and knowing what to do next.',
+    },
   },
   {
     name: 'Journey',
@@ -86,6 +91,7 @@ const views = [
     logo: '/brand/module-logos/trimmed/journey.png',
     caption: 'Marks adding up to the ATAR.',
     body: 'Everything in Discovery happens here too, tailored to a task. Every mark a teacher makes against a student\'s work rolls up toward the ATAR they are aiming at, so the target stays tied to the evidence behind it. Senior students set and adjust that target and watch it recalculate on the spot, read study recommendations ordered by impact, and come to the conversation already knowing what to work on and what working on it is worth.',
+    highlight: 'what to work on and what working on it is worth',
   },
   {
     name: 'Studio',
@@ -93,6 +99,12 @@ const views = [
     logo: '/brand/module-logos/trimmed/studio.png',
     caption: 'Marking a class, criterion by criterion.',
     body: 'A teacher opens a class and marks each student against the criteria. Tick the descriptors, write one comment, and the scores, percentages and grade calculate as you go. Review the class, then verify it in one step, marking against the same descriptors the student can name.',
+    highlight: 'the same descriptors the student can name',
+    act: {
+      label: 'The school',
+      line: 'Three views carry the school\'s work: the teacher marks, the faculty runs the lifecycle to publication, the leaders see across it.',
+    },
+    door: { label: 'Mark an essay yourself', href: '/how-it-works' },
   },
   {
     name: 'Publisher',
@@ -100,6 +112,7 @@ const views = [
     logo: '/brand/module-logos/trimmed/publisher.png',
     caption: 'The lifecycle, cohort analytics, publish.',
     body: 'Create an assessment against a pre-loaded syllabus and rubric, carry it through its lifecycle, and publish. Cohort analytics show heat maps, band distributions and lost marks, and a single student traces back to the descriptor they need to work on. Drop a rubric in as a PDF and it arrives mapped, scanned in one pass, and the QCAA spreadsheet is generated for you, LUI numbers and all.',
+    highlight: 'a single student traces back to the descriptor they need to work on',
   },
   {
     name: 'Intelligence',
@@ -107,6 +120,7 @@ const views = [
     logo: '/brand/module-logos/trimmed/intelligence.png',
     caption: 'Across cohorts, subjects and years.',
     body: 'A leader sees the cohort picture in one view: cross-subject comparisons, cohort trends, growth tracking, ATAR analysis and department patterns, all built from the school\'s own marking. Each figure carries the descriptors teachers marked, the same evidence a student uses to name what to work on next. Resourcing and strategy conversations start from evidence you can point at.',
+    highlight: 'the same evidence a student uses to name what to work on next',
   },
   {
     name: 'Perspective',
@@ -114,8 +128,25 @@ const views = [
     logo: '/brand/module-logos/trimmed/perspective.png',
     caption: 'See what the teacher saw.',
     body: 'Parents open the marked work and read the same evidence the teacher read, close enough to see where their child stands, ticked line by line against what the task asked for. The conversation at home turns specific, about something both can name and point at.',
+    highlight: 'something both can name and point at',
+    act: {
+      label: 'Home',
+      line: 'The last view goes home.',
+    },
+    door: { label: "Who it's for", href: '/who-its-for' },
   },
 ];
+
+// Split each body around its marked phrase so the template can wrap it in <mark>.
+const marked = views.map((v) => {
+  const at = v.highlight ? v.body.indexOf(v.highlight) : -1;
+  return {
+    ...v,
+    bodyPre: at >= 0 ? v.body.slice(0, at) : v.body,
+    bodyMark: at >= 0 ? v.highlight : null,
+    bodyPost: at >= 0 ? v.body.slice(at + v.highlight.length) : '',
+  };
+});
 ---
 
 <BaseLayout
@@ -130,19 +161,33 @@ const views = [
       </h1>
       <p data-rise="2" class="mt-7 max-w-2xl lede">
         A teacher marks once, rubric+ keeps the judgement, and each person sees it at the depth that suits them.
+        It starts, like everything in rubric+, with the student.
       </p>
     </div>
   </section>
 
   {
-    views.map((v, i) => (
+    marked.map((v, i) => (
       <section class={i === 0 ? '' : 'border-t border-rule'}>
+        {v.act && (
+          <div class="container-rb pt-14 md:pt-20">
+            <p class="eyebrow eyebrow--bright">{v.act.label}</p>
+            <p class="mt-3 max-w-2xl body-lead">{v.act.line}</p>
+          </div>
+        )}
         <div class="container-rb grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
           <div class={`rb-reveal ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
             <img src={v.logo} alt={`rubric+ ${v.name}`} class="h-8 w-auto" />
             <p class="eyebrow eyebrow--mute mt-5">{v.who}</p>
             <h2 class="mt-3 h-sub">{v.caption}</h2>
-            <p class="mt-5 max-w-md body-std">{v.body}</p>
+            <p class="mt-5 max-w-md body-std">
+              {v.bodyPre}{v.bodyMark && <mark class="mark-key">{v.bodyMark}</mark>}{v.bodyPost}
+            </p>
+            {v.door && (
+              <div class="mt-7">
+                <a href={v.door.href} class="link-arrow">{v.door.label} <span class="arr" aria-hidden="true">→</span></a>
+              </div>
+            )}
           </div>
           <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
             {realShot[v.name] ? (

@@ -181,6 +181,13 @@ const openDefault = 'KA';
 ---
 
 <div class="md" data-md>
+  <div class="md-style">
+    <div class="md-style__btns" role="group" aria-label="Marking style">
+      <button type="button" class="is-active" data-style="tick" aria-pressed="true">By descriptor</button>
+      <button type="button" data-style="matrix" aria-pressed="false">On the ISMG matrix</button>
+    </div>
+    <p class="md-style__hint">Two ways to mark, one judgement: tick the descriptors, or work on the matrix you already know.</p>
+  </div>
   <div class="md-grid">
     {
       criteria.map((c) => (
@@ -250,6 +257,40 @@ const openDefault = 'KA';
                 <span class="md-range" />
               </button>
             </div>
+            <div class="md-matrix">
+              <div class="md-mgrid">
+                {c.bands.map((band) => (
+                  <div class="md-mhead">
+                    <b>{band.grade}</b>
+                    <span>{band.range}</span>
+                  </div>
+                ))}
+                <div class="md-mhead">
+                  <b>F</b>
+                  <span>&nbsp;</span>
+                </div>
+                {c.bands[0].descs.map((_, di) => (
+                  <Fragment>
+                    {c.bands.map((band) => (
+                      <button type="button" class="md-mcell" data-mcell={`${c.key}-${band.grade}-${di}`} aria-pressed="false">
+                        {band.descs[di]}
+                      </button>
+                    ))}
+                    {di === 0 && (
+                      <button
+                        type="button"
+                        class="md-mcell md-mcell--none"
+                        style={`grid-row: span ${c.bands[0].descs.length}`}
+                        data-mcell={`${c.key}-Z-0`}
+                        aria-pressed="false"
+                      >
+                        The student response does not match any of the descriptors above.
+                      </button>
+                    )}
+                  </Fragment>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       ))
@@ -282,6 +323,106 @@ const openDefault = 'KA';
     display: flex;
     flex-direction: column;
     gap: 18px;
+  }
+  .md-style {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .md-style__btns {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-paper);
+  }
+  .md-style__btns button {
+    border: 0;
+    background: none;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .md-style__btns button.is-active {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .md-style__hint {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--color-ink-mute);
+  }
+  .md-matrix {
+    display: none;
+  }
+  .md--matrix .md-matrix {
+    display: block;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .md--matrix .md-rows,
+  .md--matrix .md-subhead {
+    display: none;
+  }
+  .md-mgrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(150px, 1fr)) minmax(120px, 0.75fr);
+    min-width: 900px;
+    border: 1px solid var(--color-rule);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+  .md-mhead {
+    background: var(--color-paper-warm);
+    border-bottom: 1px solid var(--color-rule);
+    border-left: 1px solid var(--color-rule-soft);
+    padding: 8px 10px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-ink-mute);
+  }
+  .md-mhead:first-child {
+    border-left: 0;
+  }
+  .md-mhead b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--color-ink);
+  }
+  .md-mcell {
+    border: 0;
+    border-top: 1px solid var(--color-rule-soft);
+    border-left: 1px solid var(--color-rule-soft);
+    background: none;
+    text-align: left;
+    padding: 10px 11px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .md-mcell:hover {
+    background: var(--color-paper-warm);
+  }
+  .md-mcell.is-on {
+    background: var(--color-green-soft);
+    color: var(--color-ink);
+    box-shadow: inset 0 0 0 1.5px var(--color-green);
+  }
+  .md-mcell--none {
+    font-size: 11px;
+    color: var(--color-ink-mute);
   }
   .md-grid {
     display: flex;
@@ -726,6 +867,38 @@ const openDefault = 'KA';
         }
       });
 
+      // ISMG matrix cells proxy to their twin rows: same ids, same state, same
+      // scoring — the matrix is a second projection of the one judgement.
+      const syncMatrix = () => {
+        root.querySelectorAll('.md-mcell').forEach((cell) => {
+          const id = (cell as HTMLElement).dataset.mcell;
+          const twin = root.querySelector(`.md-row[data-cell="${id}"]`);
+          const on = !!twin && twin.classList.contains('is-on');
+          cell.classList.toggle('is-on', on);
+          cell.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      };
+      root.querySelectorAll('.md-mcell').forEach((cell) => {
+        cell.addEventListener('click', () => {
+          const id = (cell as HTMLElement).dataset.mcell;
+          const twin = root.querySelector(`.md-row[data-cell="${id}"]`) as HTMLElement | null;
+          if (twin) twin.click();
+          syncMatrix();
+        });
+      });
+      // marking-style toggle (tick list vs ISMG matrix)
+      root.querySelectorAll('[data-style]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const style = (btn as HTMLElement).dataset.style;
+          root.classList.toggle('md--matrix', style === 'matrix');
+          root.querySelectorAll('[data-style]').forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+
       // defaults
       const defaults = ['KA-A-0', 'KA-A-1', 'KA-B-2', 'OD-A-0', 'OD-A-1', 'OD-B-2', 'TF-B-0', 'TF-B-1', 'TF-B-2'];
       defaults.forEach((id) => {
@@ -736,6 +909,7 @@ const openDefault = 'KA';
         }
       });
       recalc();
+      syncMatrix();
     });
   }
   wireMarking();
