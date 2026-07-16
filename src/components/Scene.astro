@@ -641,76 +641,102 @@ const qFams = [
 
 {
   index === 14 && (
-    <div class="flex h-full flex-col" data-pvc-chart>
-      <div class="flex items-baseline justify-between gap-2">
-        <p class="font-body text-[15px] font-bold text-ink">Sarah | English</p>
-        <span class="font-mono text-[9px]  tracking-wider text-ink-mute">Performance vs. Cohort</span>
-      </div>
-      <p class="mt-1 font-mono text-[9px] text-ink-mute">My score, the course average and the top score, per descriptor</p>
-      <div class="relative mt-5" data-pvc-plot style="height:190px">
-        {[0, 33.3, 66.6].map((t) => (
-          <div class="absolute inset-x-0 border-t border-rule-soft" style={`top:${t}%`} />
-        ))}
-        <div class="absolute inset-0 flex items-end gap-[9px]">
-          {pvc.map((d) => (
-            <div class="group/pvc relative flex h-full flex-1 items-end gap-[3px]" data-hint={d.hint ? 'true' : undefined} data-pvc-live={d.live}>
-              <div class="flex-1 rounded-t-[3px] transition-[height] duration-300" data-series="my" style={`height:${Math.round((d.my / 3) * 100)}%;background:${PVC_MY}`} />
-              <div class="flex-1 rounded-t-[3px]" data-series="avg" style={`height:${Math.round((d.avg / 3) * 100)}%;background:${PVC_AVG}`} />
-              <div class="flex-1 rounded-t-[3px]" data-series="max" style={`height:${Math.round((d.max / 3) * 100)}%;background:${PVC_MAX}`} />
-              <div class="pvc-tip pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden w-max -translate-x-1/2 rounded-md bg-ink px-3 py-2 text-left group-hover/pvc:block">
-                <p class="font-body text-[11px] font-semibold leading-tight text-white">{d.name}</p>
-                <p class="mt-0.5 font-mono text-[9px] text-white/75">
-                  My <span data-pvc-myval>{d.my.toFixed(1)}</span> | Course {d.avg.toFixed(1)} | Max {d.max.toFixed(1)}
-                </p>
-              </div>
+    <div class="scene-vtcanvas" data-pvc-chart>
+      <div class="vt-appbar" />
+      <div class="vt-page">
+        <div class="vt-card">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-body text-[15px] font-medium text-ink">Sarah | English</p>
+            <span class="vt-chip">Performance vs. Cohort</span>
+          </div>
+          <p class="mt-1 font-body text-[9.5px] text-ink-mute">My score, the course average and the top score, per descriptor</p>
+          <div class="relative mt-4" data-pvc-plot style="height:168px">
+            {[
+              ['6.0', 0],
+              ['4.0', 33.3],
+              ['2.0', 66.6],
+              ['0', 100],
+            ].map(([label, t]) => (
+              <>
+                <div class="absolute right-0 border-t border-rule-soft" style={`top:${t}%;left:24px`} />
+                <span class="absolute font-body text-[8.5px] text-ink-mute" style={`top:${t}%;left:0;transform:translateY(-50%)`}>{label}</span>
+              </>
+            ))}
+            <div class="absolute inset-y-0 right-0 flex items-end gap-[9px]" style="left:24px">
+              {pvc.map((d) => (
+                <div class="group/pvc relative flex h-full flex-1 items-end gap-[3px]" data-hint={d.hint ? 'true' : undefined} data-pvc-live={d.live}>
+                  <div class="flex-1 rounded-t-[2px] transition-[height] duration-300" data-series="my" style={`height:${Math.round((d.my / 6) * 100)}%;background:${PVC_MY}`} />
+                  <div class="flex-1 rounded-t-[2px]" data-series="avg" style={`height:${Math.round((d.avg / 6) * 100)}%;background:${PVC_AVG}`} />
+                  <div class="flex-1 rounded-t-[2px]" data-series="max" style={`height:${Math.round((d.max / 6) * 100)}%;background:${PVC_MAX}`} />
+                  <div class="pvc-tip vt-tip pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden w-max -translate-x-1/2 text-left group-hover/pvc:block">
+                    <p class="vt-tip__name font-body">{d.name}</p>
+                    <p class="vt-tip__row font-body"><span class="vt-tip__dot" style={`background:${PVC_MY}`} />My Score<span class="vt-tip__val" data-pvc-myval>{d.my.toFixed(1)}</span></p>
+                    <p class="vt-tip__row font-body"><span class="vt-tip__dot" style={`background:${PVC_AVG}`} />Course Average<span class="vt-tip__val">{d.avg.toFixed(1)}</span></p>
+                    <p class="vt-tip__row font-body"><span class="vt-tip__dot" style={`background:${PVC_MAX}`} />Max Score<span class="vt-tip__val">{d.max.toFixed(1)}</span></p>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+          <div class="mt-3 flex items-center justify-center gap-4 font-body text-[10px] text-ink-soft">
+            <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="my" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_MY}`} />My Score</button>
+            <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="avg" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_AVG}`} />Course Average</button>
+            <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="max" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_MAX}`} />Max Score</button>
+          </div>
+          <p class="mt-auto pt-2 text-center font-body text-[8.5px] text-ink-mute">Hover a descriptor for the numbers | untick a score to drop it from the chart</p>
         </div>
       </div>
-      <div class="mt-4 flex items-center justify-center gap-5 border-t border-rule pt-3 font-mono text-[9.5px] text-ink-soft">
-        <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="my" aria-pressed="true"><span class="h-2.5 w-2.5 rounded-[2px]" style={`background:${PVC_MY}`} />My Score</button>
-        <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="avg" aria-pressed="true"><span class="h-2.5 w-2.5 rounded-[2px]" style={`background:${PVC_AVG}`} />Course Average</button>
-        <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="max" aria-pressed="true"><span class="h-2.5 w-2.5 rounded-[2px]" style={`background:${PVC_MAX}`} />Max Score</button>
-      </div>
-      <p class="mt-auto pt-3 font-mono text-[9px]  tracking-wider text-ink-mute">Hover a descriptor for the numbers | untick a score to drop it from the chart</p>
     </div>
   )
 }
 
 {
   index === 15 && (
-    <div class="flex h-full flex-col" data-pvc-chart>
-      <div class="flex items-baseline justify-between gap-2">
-        <p class="font-body text-[15px] font-bold text-ink">Oliver | Mathematical Methods</p>
-        <span class="font-mono text-[9px]  tracking-wider text-ink-mute">Performance vs. Cohort</span>
-      </div>
-      <p class="mt-1 font-mono text-[9px] text-ink-mute">My score, the course average and the top score, per topic</p>
-      <div class="relative mt-5" data-pvc-plot style="height:190px">
-        {[0, 33.3, 66.6].map((t) => (
-          <div class="absolute inset-x-0 border-t border-rule-soft" style={`top:${t}%`} />
-        ))}
-        <div class="absolute inset-0 flex items-end gap-[9px]">
-          {pvcQ.map((d) => (
-            <div class="group/pvc relative flex h-full flex-1 items-end gap-[3px]" data-hint={d.hint ? 'true' : undefined}>
-              <div class="flex-1 rounded-t-[3px]" data-series="my" style={`height:${Math.round((d.my / pvcQMax) * 100)}%;background:${PVC_MY}`} />
-              <div class="flex-1 rounded-t-[3px]" data-series="avg" style={`height:${Math.round((d.avg / pvcQMax) * 100)}%;background:${PVC_AVG}`} />
-              <div class="flex-1 rounded-t-[3px]" data-series="max" style={`height:${Math.round((d.max / pvcQMax) * 100)}%;background:${PVC_MAX}`} />
-              <div class="pvc-tip pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden w-max -translate-x-1/2 rounded-md bg-ink px-3 py-2 text-left group-hover/pvc:block">
-                <p class="font-body text-[11px] font-semibold leading-tight text-white">{d.name}</p>
-                <p class="mt-0.5 font-mono text-[9px] text-white/75">
-                  My {d.my.toFixed(1)} | Course {d.avg.toFixed(1)} | Max {d.max.toFixed(1)}
-                </p>
-              </div>
+    <div class="scene-vtcanvas" data-pvc-chart>
+      <div class="vt-appbar" />
+      <div class="vt-page">
+        <div class="vt-card">
+          <div class="flex items-center justify-between gap-2">
+            <p class="font-body text-[15px] font-medium text-ink">Oliver | Mathematical Methods</p>
+            <span class="vt-chip">Performance vs. Cohort</span>
+          </div>
+          <p class="mt-1 font-body text-[9.5px] text-ink-mute">My score, the course average and the top score, per topic</p>
+          <div class="relative mt-4" data-pvc-plot style="height:168px">
+            {[
+              ['15', 11.8],
+              ['10', 41.2],
+              ['5', 70.6],
+              ['0', 100],
+            ].map(([label, t]) => (
+              <>
+                <div class="absolute right-0 border-t border-rule-soft" style={`top:${t}%;left:24px`} />
+                <span class="absolute font-body text-[8.5px] text-ink-mute" style={`top:${t}%;left:0;transform:translateY(-50%)`}>{label}</span>
+              </>
+            ))}
+            <div class="absolute inset-y-0 right-0 flex items-end gap-[9px]" style="left:24px">
+              {pvcQ.map((d) => (
+                <div class="group/pvc relative flex h-full flex-1 items-end gap-[3px]" data-hint={d.hint ? 'true' : undefined}>
+                  <div class="flex-1 rounded-t-[2px]" data-series="my" style={`height:${Math.round((d.my / pvcQMax) * 100)}%;background:${PVC_MY}`} />
+                  <div class="flex-1 rounded-t-[2px]" data-series="avg" style={`height:${Math.round((d.avg / pvcQMax) * 100)}%;background:${PVC_AVG}`} />
+                  <div class="flex-1 rounded-t-[2px]" data-series="max" style={`height:${Math.round((d.max / pvcQMax) * 100)}%;background:${PVC_MAX}`} />
+                  <div class="pvc-tip vt-tip pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden w-max -translate-x-1/2 text-left group-hover/pvc:block">
+                    <p class="vt-tip__name font-body">{d.name}</p>
+                    <p class="vt-tip__row font-body"><span class="vt-tip__dot" style={`background:${PVC_MY}`} />My Score<span class="vt-tip__val">{d.my.toFixed(1)}</span></p>
+                    <p class="vt-tip__row font-body"><span class="vt-tip__dot" style={`background:${PVC_AVG}`} />Course Average<span class="vt-tip__val">{d.avg.toFixed(1)}</span></p>
+                    <p class="vt-tip__row font-body"><span class="vt-tip__dot" style={`background:${PVC_MAX}`} />Max Score<span class="vt-tip__val">{d.max.toFixed(1)}</span></p>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+          <div class="mt-3 flex items-center justify-center gap-4 font-body text-[10px] text-ink-soft">
+            <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="my" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_MY}`} />My Score</button>
+            <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="avg" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_AVG}`} />Course Average</button>
+            <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="max" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_MAX}`} />Max Score</button>
+          </div>
+          <p class="mt-auto pt-2 text-center font-body text-[8.5px] text-ink-mute">Hover a topic for the numbers | untick a score to drop it from the chart</p>
         </div>
       </div>
-      <div class="mt-4 flex items-center justify-center gap-5 border-t border-rule pt-3 font-mono text-[9.5px] text-ink-soft">
-        <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="my" aria-pressed="true"><span class="h-2.5 w-2.5 rounded-[2px]" style={`background:${PVC_MY}`} />My Score</button>
-        <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="avg" aria-pressed="true"><span class="h-2.5 w-2.5 rounded-[2px]" style={`background:${PVC_AVG}`} />Course Average</button>
-        <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="max" aria-pressed="true"><span class="h-2.5 w-2.5 rounded-[2px]" style={`background:${PVC_MAX}`} />Max Score</button>
-      </div>
-      <p class="mt-auto pt-3 font-mono text-[9px]  tracking-wider text-ink-mute">Hover a topic for the numbers | untick a score to drop it from the chart</p>
     </div>
   )
 }
@@ -922,7 +948,7 @@ const qFams = [
     keys.forEach((k) => {
       document.querySelectorAll('[data-pvc-live="' + k + '"]').forEach((g) => {
         const bar = g.querySelector('[data-series="my"]');
-        if (bar) bar.style.height = Math.round((scores[k] / BANDS[k].max) * 100) + '%';
+        if (bar) bar.style.height = Math.round((scores[k] / BANDS[k].max) * 50) + '%';
         const val = g.querySelector('[data-pvc-myval]');
         if (val) val.textContent = ((scores[k] / BANDS[k].max) * 3).toFixed(1);
       });

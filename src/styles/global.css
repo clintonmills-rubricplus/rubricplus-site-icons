@@ -322,6 +322,69 @@
     color: var(--color-ink-mute);
   }
   .scrolly-stage { position: relative; height: 430px; }
+
+  /* ============================================================
+     The platform skin. Inside a browser-chrome frame the content
+     is a claim about the product, so it speaks what the product
+     speaks: Vuetify 3 — Roboto, Material cards on the grey
+     canvas, the platform's green. One token block; when the
+     platform restyles, this is the one place to update.
+     Everything outside a chrome frame stays in the site's own
+     language, because there it is clearly illustration.
+     ============================================================ */
+  .scrolly-stage {
+    --font-display: Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-body: Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --color-ink: #212121;
+    --color-ink-soft: #424242;
+    --color-ink-mute: #757575;
+    --color-rule: #e0e0e0;
+    --color-rule-soft: #eeeeee;
+    --color-green: #2e9e52;
+    --color-green-deep: #1f7a44;
+    --color-green-soft: #e7f2ea;
+  }
+  /* A converted scene is the platform's canvas: the green app bar,
+     grey ground, white elevated card. Unconverted scenes keep the
+     plain white panel until their pass. */
+  .scene--vt { padding: 0; background: #ededed; display: flex; flex-direction: column; }
+  /* Scene content renders inside .scene's 28px padding; the platform canvas
+     bleeds back out to the frame edges. */
+  .scene-vtcanvas { margin: -28px; height: calc(100% + 56px); display: flex; flex-direction: column; background: #ededed; }
+  .vt-appbar { height: 30px; flex: none; background: #2e9e52; }
+  .vt-page { flex: 1; min-height: 0; padding: 18px; display: flex; flex-direction: column; }
+  .vt-card {
+    flex: 1;
+    min-height: 0;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 18px 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,.12), 0 4px 5px 0 rgba(0,0,0,.07), 0 1px 10px 0 rgba(0,0,0,.06);
+  }
+  .vt-chip {
+    border: 1px solid #bdbdbd;
+    color: #616161;
+    background: #f5f5f5;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 9.5px;
+    white-space: nowrap;
+  }
+  /* ECharts-style tooltip: white floating card, one row per series */
+  .vt-tip {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.18);
+    padding: 8px 12px;
+  }
+  .vt-tip__name { color: #666; font-size: 10.5px; }
+  .vt-tip__row { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: #333; margin-top: 3px; }
+  .vt-tip__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .vt-tip__val { margin-left: auto; font-weight: 700; padding-left: 14px; }
   .scene {
     position: absolute;
     inset: 0;
@@ -415,10 +478,12 @@
     width: 3px; border-radius: 2px; background: var(--color-green);
   }
   .hm-sel { box-shadow: inset 0 0 0 2px var(--color-green-deep); }
+  /* White ECharts-style tooltip, matching what the platform's own charts
+     show on hover (part of the platform skin). */
   .hm-tip {
     position: absolute; z-index: 6; left: 0; top: 0;
-    background: #23403b; border-radius: 8px; padding: 8px 10px;
-    box-shadow: var(--shadow-md); pointer-events: none; max-width: 210px;
+    background: #fff; border: 1px solid #eee; border-radius: 6px; padding: 8px 10px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18); pointer-events: none; max-width: 210px;
     transition: left 0.09s linear, top 0.09s linear;
   }
   /* Guide tooltip: a hover/focus hint that helps a first-time visitor see what
@@ -454,10 +519,10 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
-  .hm-tip__row { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 10px; color: #fff; white-space: nowrap; }
-  .hm-tip__row b { font-weight: 700; color: #a8fcf0; }
+  .hm-tip__row { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 10px; color: #333; white-space: nowrap; }
+  .hm-tip__row b { font-weight: 700; color: #111; }
   .hm-tip__sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
-  .hm-tip__desc { margin-top: 3px; font-size: 8.5px; color: #9fc7bd; }
+  .hm-tip__desc { margin-top: 3px; font-size: 8.5px; color: #757575; }
   @media (prefers-reduced-motion: reduce) {
     .hm-cell { transition: none; }
     .hm-cell:hover { transform: none; }
