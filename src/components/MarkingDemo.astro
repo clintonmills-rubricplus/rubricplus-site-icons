@@ -205,11 +205,13 @@ const openDefault = 'KA';
           </button>
           <div class="md-crit__body">
             <div class="md-vary">
-              <button type="button" data-vary-btn="-1" aria-label="vary down">−</button>
-              <span>
-                Varied by <b data-vary>0</b>
+              <span class="md-vary__btn">
+                <button type="button" data-vary-btn="-1" aria-label="vary down">−</button>
+                <span>
+                  Varied by <b data-vary>0</b>
+                </span>
+                <button type="button" data-vary-btn="1" aria-label="vary up">+</button>
               </span>
-              <button type="button" data-vary-btn="1" aria-label="vary up">+</button>
               <span class="md-info-wrap">
                 <button type="button" class="md-info" data-info aria-label="Why vary a score?">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -356,7 +358,7 @@ const openDefault = 'KA';
   }
   .md-style__btns button.is-active,
   .md-style__btns button.is-active:hover {
-    background: var(--color-ink);
+    background: var(--color-green);
     color: #fff;
   }
   .md-style__hint {
@@ -417,10 +419,10 @@ const openDefault = 'KA';
     background: var(--color-paper-warm);
   }
   .md-mcell.is-on {
-    color: var(--color-ink);
+    color: var(--color-green-deep);
   }
   .md-mcell.is-on .md-mcell__in {
-    background: var(--color-green-soft);
+    background: #e8ecf3;
   }
   .md-mcell--none {
     font-size: 11px;
@@ -432,10 +434,10 @@ const openDefault = 'KA';
     gap: 12px;
   }
   .md-crit {
-    border: 1px solid var(--color-rule);
-    border-radius: 10px;
+    border-radius: 14px;
     background: var(--color-paper);
     overflow: hidden;
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.12), 0 4px 5px 0 rgba(0, 0, 0, 0.07), 0 1px 10px 0 rgba(0, 0, 0, 0.06);
   }
   .md-crit__head {
     display: flex;
@@ -497,22 +499,31 @@ const openDefault = 'KA';
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 8px;
+    gap: 10px;
     margin: 2px 0 12px;
+  }
+  .md-vary__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #bf5321;
+    border-radius: 5px;
+    padding: 3px 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   }
   .md-vary button {
     width: 22px;
     height: 22px;
-    border-radius: 6px;
-    border: 1px solid #e6cdc6;
-    background: #fbe9e4;
-    color: #b05943;
+    border-radius: 4px;
+    border: 0;
+    background: none;
+    color: #fff;
     font-weight: 700;
     line-height: 1;
     cursor: pointer;
   }
   .md-vary button:hover {
-    background: #f7ddd5;
+    background: rgba(255, 255, 255, 0.15);
   }
   /* On touch screens the tap area grows past the visual button without
      changing a rendered pixel; capped sideways so neighbours never overlap. */
@@ -528,13 +539,13 @@ const openDefault = 'KA';
       inset: -11px -4px;
     }
   }
-  .md-vary span {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--color-ink-soft);
+  .md-vary__btn span {
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    color: #fff;
   }
-  .md-vary b {
-    color: var(--color-ink);
+  .md-vary__btn b {
+    color: #fff;
   }
   .md-info-wrap {
     position: relative;
@@ -562,8 +573,9 @@ const openDefault = 'KA';
     top: calc(100% + 8px);
     z-index: 20;
     width: min(240px, calc(100vw - 56px));
-    background: var(--color-ink);
-    color: #fff;
+    background: #fff;
+    color: #333;
+    border: 1px solid #eee;
     border-radius: 8px;
     padding: 10px 12px;
     font-family: var(--font-body);
@@ -571,16 +583,18 @@ const openDefault = 'KA';
     line-height: 1.45;
     letter-spacing: 0;
     text-transform: none;
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
   }
   .md-vary .md-pop::before {
     content: '';
     position: absolute;
     right: 5px;
-    top: -5px;
+    top: -6px;
     width: 10px;
     height: 10px;
-    background: var(--color-ink);
+    background: #fff;
+    border-left: 1px solid #eee;
+    border-top: 1px solid #eee;
     transform: rotate(45deg);
   }
   .md-subhead {
@@ -634,8 +648,8 @@ const openDefault = 'KA';
     opacity: 0;
   }
   .md-row.is-on .md-box {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
+    background: var(--color-green);
+    border-color: var(--color-green);
   }
   .md-row.is-on .md-box svg {
     opacity: 1;
@@ -660,10 +674,10 @@ const openDefault = 'KA';
   }
 
   .md-result {
-    border: 1px solid var(--color-rule);
-    border-radius: 10px;
+    border-radius: 14px;
     background: var(--color-paper);
     padding: 18px 20px;
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.12), 0 4px 5px 0 rgba(0, 0, 0, 0.07), 0 1px 10px 0 rgba(0, 0, 0, 0.06);
   }
   .md-result__head {
     display: flex;

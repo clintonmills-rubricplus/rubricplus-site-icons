@@ -16,6 +16,11 @@ const { label, scene } = Astro.props;
     <span class="scrolly-chrome__title">{label}</span>
   </div>
   <div class="scrolly-stage">
-    <div class="scene is-active"><Scene index={scene} /></div>
+    <div class="scene is-active">
+      <div class="scene-vtcanvas">
+        <div class="vt-appbar"></div>
+        <div class="vt-page"><div class="vt-card"><Scene index={scene} /></div></div>
+      </div>
+    </div>
   </div>
 </div>

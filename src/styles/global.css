@@ -332,7 +332,8 @@
      Everything outside a chrome frame stays in the site's own
      language, because there it is clearly illustration.
      ============================================================ */
-  .scrolly-stage {
+  .scrolly-stage,
+  .demo-frame__canvas {
     --font-display: Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-body: Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-mono: Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -349,9 +350,33 @@
      grey ground, white elevated card. Unconverted scenes keep the
      plain white panel until their pass. */
   .scene--vt { padding: 0; background: #ededed; display: flex; flex-direction: column; }
+  /* Full-page interactive demos (the marking screens) get the same promise:
+     browser chrome, the green app bar, the platform's canvas. Height follows
+     the content, unlike the fixed scrolly stage. */
+  .demo-frame {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-frame);
+    background: #ededed;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    outline: 1px solid rgba(17, 17, 17, 0.06);
+    outline-offset: -1px;
+  }
+  .demo-frame__canvas {
+    background: #ededed;
+    padding: 18px;
+  }
+  @media (min-width: 768px) {
+    .demo-frame__canvas { padding: 24px; }
+  }
   /* Scene content renders inside .scene's 28px padding; the platform canvas
      bleeds back out to the frame edges. */
   .scene-vtcanvas { margin: -28px; height: calc(100% + 56px); display: flex; flex-direction: column; background: #ededed; }
+  .scene-vtcanvas .vt-appbar { height: 22px; }
+  .scene-vtcanvas .vt-page { padding: 12px; }
+  .scene-vtcanvas .vt-card { padding: 12px 14px 10px; border-radius: 10px; }
+  /* The scene's own root keeps filling the card */
+  .scene-vtcanvas .vt-card > * { flex: 1; min-height: 0; }
   .vt-appbar { height: 30px; flex: none; background: #2e9e52; }
   .vt-page { flex: 1; min-height: 0; padding: 18px; display: flex; flex-direction: column; }
   .vt-card {

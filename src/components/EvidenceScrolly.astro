@@ -98,7 +98,10 @@ const steps = [
                 </div>
                 <div class="scrolly-stage">
                   <div class="scene is-active">
-                    <Scene index={s.qual.scene} />
+                    <div class="scene-vtcanvas">
+                      <div class="vt-appbar" />
+                      <div class="vt-page"><div class="vt-card"><Scene index={s.qual.scene} /></div></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -114,7 +117,10 @@ const steps = [
                   </div>
                   <div class="scrolly-stage">
                     <div class="scene is-active">
-                      <Scene index={s.quant.scene} />
+                      <div class="scene-vtcanvas">
+                        <div class="vt-appbar" />
+                        <div class="vt-page"><div class="vt-card"><Scene index={s.quant.scene} /></div></div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -139,7 +145,10 @@ const steps = [
             {
               steps.map((s, i) => (
                 <div class={`scene${i === 0 ? ' is-active' : ''}`} data-scene={i} data-mode-qual={s.quant ? '' : undefined}>
-                  <Scene index={s.qual.scene} />
+                  <div class="scene-vtcanvas">
+                    <div class="vt-appbar" />
+                    <div class="vt-page"><div class="vt-card"><Scene index={s.qual.scene} /></div></div>
+                  </div>
                 </div>
               ))
             }
@@ -148,7 +157,10 @@ const steps = [
                 (s, i) =>
                   s.quant && (
                     <div class={`scene${i === 0 ? ' is-active' : ''}`} data-scene={i} data-mode-quant hidden>
-                      <Scene index={s.quant.scene} />
+                      <div class="scene-vtcanvas">
+                        <div class="vt-appbar" />
+                        <div class="vt-page"><div class="vt-card"><Scene index={s.quant.scene} /></div></div>
+                      </div>
                     </div>
                   )
               )

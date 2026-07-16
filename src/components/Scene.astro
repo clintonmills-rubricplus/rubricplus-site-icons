@@ -641,12 +641,9 @@ const qFams = [
 
 {
   index === 14 && (
-    <div class="scene-vtcanvas" data-pvc-chart>
-      <div class="vt-appbar" />
-      <div class="vt-page">
-        <div class="vt-card">
-          <div class="flex items-center justify-between gap-2">
-            <p class="font-body text-[15px] font-medium text-ink">Sarah | English</p>
+    <div class="flex h-full flex-col" data-pvc-chart>
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-body text-[15px] font-medium text-ink">Sarah | English</p>
             <span class="vt-chip">Performance vs. Cohort</span>
           </div>
           <p class="mt-1 font-body text-[9.5px] text-ink-mute">My score, the course average and the top score, per descriptor</p>
@@ -683,21 +680,16 @@ const qFams = [
             <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="avg" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_AVG}`} />Course Average</button>
             <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="max" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_MAX}`} />Max Score</button>
           </div>
-          <p class="mt-auto pt-2 text-center font-body text-[8.5px] text-ink-mute">Hover a descriptor for the numbers | untick a score to drop it from the chart</p>
-        </div>
-      </div>
+      <p class="mt-auto pt-2 text-center font-body text-[8.5px] text-ink-mute">Hover a descriptor for the numbers | untick a score to drop it from the chart</p>
     </div>
   )
 }
 
 {
   index === 15 && (
-    <div class="scene-vtcanvas" data-pvc-chart>
-      <div class="vt-appbar" />
-      <div class="vt-page">
-        <div class="vt-card">
-          <div class="flex items-center justify-between gap-2">
-            <p class="font-body text-[15px] font-medium text-ink">Oliver | Mathematical Methods</p>
+    <div class="flex h-full flex-col" data-pvc-chart>
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-body text-[15px] font-medium text-ink">Oliver | Mathematical Methods</p>
             <span class="vt-chip">Performance vs. Cohort</span>
           </div>
           <p class="mt-1 font-body text-[9.5px] text-ink-mute">My score, the course average and the top score, per topic</p>
@@ -734,9 +726,7 @@ const qFams = [
             <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="avg" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_AVG}`} />Course Average</button>
             <button type="button" class="pvc-leg flex items-center gap-1.5" data-legend="max" aria-pressed="true"><span class="h-[8px] w-[13px] rounded-[2.5px]" style={`background:${PVC_MAX}`} />Max Score</button>
           </div>
-          <p class="mt-auto pt-2 text-center font-body text-[8.5px] text-ink-mute">Hover a topic for the numbers | untick a score to drop it from the chart</p>
-        </div>
-      </div>
+      <p class="mt-auto pt-2 text-center font-body text-[8.5px] text-ink-mute">Hover a topic for the numbers | untick a score to drop it from the chart</p>
     </div>
   )
 }
