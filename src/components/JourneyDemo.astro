@@ -14,22 +14,16 @@ const subjects = [
 ];
 ---
 
-<div class="jd overflow-hidden rounded-xl border border-rule bg-paper" data-jd data-atar-target="97.15">
-  <div class="flex items-center gap-2 border-b border-rule bg-paper-warm px-4 py-2.5">
-    <span class="h-2.5 w-2.5 rounded-full bg-[#ec6a5e]/70"></span>
-    <span class="h-2.5 w-2.5 rounded-full bg-[#f4bf4f]/70"></span>
-    <span class="h-2.5 w-2.5 rounded-full bg-[#61c454]/70"></span>
-    <span class="mx-auto inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper px-3 py-1 font-mono text-[10px]  tracking-wider text-ink-mute">
-      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" class="text-green-deep">
-        <rect x="5" y="11" width="14" height="9" rx="2"></rect>
-        <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
-      </svg>
-      rubric+ Journey
-    </span>
-    <span class="w-[42px]"></span>
+<div class="jd demo-frame" data-jd data-atar-target="97.15">
+  <div class="scrolly-chrome">
+    <span class="scrolly-dot"></span>
+    <span class="scrolly-dot"></span>
+    <span class="scrolly-dot"></span>
+    <span class="scrolly-chrome__title">rubric+ Journey</span>
   </div>
-
-  <div class="p-5">
+  <div class="vt-appbar"></div>
+  <div class="demo-frame__canvas">
+  <div class="vt-card p-5">
     <div class="flex items-baseline justify-between gap-2">
       <p class="font-body text-[13px] font-bold text-ink">Sarah | Year 12</p>
       <span class="font-mono text-[8px]  tracking-wider text-ink-mute">Estimated ATAR attained</span>
@@ -58,9 +52,9 @@ const subjects = [
               <b class="w-7 flex-none text-right font-mono text-[11px] font-bold text-ink" data-jd-val style="font-variant-numeric: tabular-nums">{s.score}</b>
               <span class="jd-status hidden w-[86px] flex-none sm:block" data-jd-status>On track</span>
             </div>
-            <div class="pointer-events-none absolute bottom-full left-[40%] z-10 mb-1 hidden -translate-x-1/2 rounded-md bg-ink px-2.5 py-1.5 group-hover/jd:block">
-              <p class="whitespace-nowrap font-mono text-[7.5px] text-white/80">
-                Score <b class="text-white" data-jd-tip-score>{s.score}</b> | Target {s.target}
+            <div class="vt-tip pointer-events-none absolute bottom-full left-[40%] z-10 mb-1 hidden -translate-x-1/2 group-hover/jd:block">
+              <p class="whitespace-nowrap font-body text-[9px] text-[#555]">
+                Score <b class="text-ink" data-jd-tip-score>{s.score}</b> | Target {s.target}
               </p>
             </div>
           </div>
@@ -83,9 +77,14 @@ const subjects = [
       Illustrative | the platform estimates from prior-year state results data
     </p>
   </div>
+  </div>
 </div>
 
 <style>
+  .jd .vt-card {
+    display: block;
+    padding: 18px 20px;
+  }
   .jd-chip {
     font-family: var(--font-mono);
     font-size: 10px;
