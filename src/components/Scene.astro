@@ -102,6 +102,116 @@ const pvcQ = [
 ];
 const pvcQMax = Math.max(...pvcQ.map((d) => d.max));
 
+// Scene 16 — Intelligence: Whole of School Assessment Life Cycle (the real
+// screen, made interactive). Rows are real subject-code grammar; the year
+// tabs swap cohorts; hover a bar for the assessment and its due date.
+const TL_STATUS = {
+  published: { label: 'Published', bar: '#8e24aa', zone: '#efe3f6' },
+  verify: { label: 'Verification in Progress', bar: '#43a047', zone: '#e2f0dd' },
+  marking: { label: 'Marking in Progress', bar: '#ef9a1a', zone: '#f9ecd2' },
+};
+const tlYears = [
+  {
+    year: 'Year 12',
+    rows: [
+      { name: '12 MUS IA2 2026', st: 'published', init: 'KC', start: 3, span: 2, due: '13/05/2026' },
+      { name: '12 MEP IA2 2026', st: 'published', init: 'KC', start: 2, span: 2, due: '05/05/2026' },
+      { name: '12 GEO IA1 2026', st: 'published', init: 'KC', start: 1, span: 2, due: '01/05/2026' },
+      { name: '12 ENG IA3 2026', st: 'published', init: 'BC', start: 4, span: 2, due: '01/06/2026' },
+      { name: '12 PED IA2 2026', st: 'published', init: 'CM', start: 2, span: 2, due: '05/05/2026' },
+      { name: '12 GMA IA3 2026', st: 'verify', init: 'KC', start: 5, span: 2, due: '05/06/2026' },
+      { name: '12 MAM IA3 2026', st: 'verify', init: 'CM', start: 5, span: 2, due: '05/06/2026' },
+      { name: '12 BIO IA3 2026', st: 'marking', init: 'KC', start: 6, span: 1, due: '08/06/2026' },
+    ],
+  },
+  {
+    year: 'Year 11',
+    rows: [
+      { name: '11 ENG IA1 2026', st: 'published', init: 'BC', start: 1, span: 2, due: '28/04/2026' },
+      { name: '11 MAM FIA1 2026', st: 'published', init: 'CM', start: 2, span: 2, due: '06/05/2026' },
+      { name: '11 BIO IA1 2026', st: 'published', init: 'KC', start: 2, span: 2, due: '08/05/2026' },
+      { name: '11 LEG IA1 2026', st: 'verify', init: 'SA', start: 3, span: 2, due: '22/05/2026' },
+      { name: '11 CHE IA1 2026', st: 'verify', init: 'KC', start: 4, span: 2, due: '29/05/2026' },
+      { name: '11 PHY IA1 2026', st: 'marking', init: 'CM', start: 5, span: 2, due: '05/06/2026' },
+      { name: '11 ACC IA1 2026', st: 'marking', init: 'BC', start: 5, span: 2, due: '05/06/2026' },
+      { name: '11 SOR IA1 2026', st: 'marking', init: 'KC', start: 6, span: 1, due: '10/06/2026' },
+    ],
+  },
+  {
+    year: 'Year 10',
+    rows: [
+      { name: '10 ENG A2 2026', st: 'published', init: 'BC', start: 1, span: 2, due: '30/04/2026' },
+      { name: '10 MAT A2 2026', st: 'published', init: 'CM', start: 2, span: 1, due: '04/05/2026' },
+      { name: '10 SCI A2 2026', st: 'published', init: 'KC', start: 2, span: 2, due: '11/05/2026' },
+      { name: '10 HIS A2 2026', st: 'verify', init: 'KC', start: 3, span: 2, due: '20/05/2026' },
+      { name: '10 JPN A2 2026', st: 'verify', init: 'SA', start: 4, span: 2, due: '27/05/2026' },
+      { name: '10 HPE A2 2026', st: 'marking', init: 'CM', start: 5, span: 1, due: '01/06/2026' },
+      { name: '10 DES A2 2026', st: 'marking', init: 'BC', start: 5, span: 2, due: '05/06/2026' },
+      { name: '10 DRA A2 2026', st: 'marking', init: 'KC', start: 6, span: 1, due: '09/06/2026' },
+    ],
+  },
+];
+const tlWeeks = [
+  ['Week 1', '20/04'],
+  ['Week 2', '27/04'],
+  ['Week 3', '04/05'],
+  ['Week 4', '11/05'],
+  ['Week 5', '18/05'],
+  ['Week 6', '25/05'],
+];
+
+// Scene 17 — Publisher: Cohort Assessment Review histogram, with the real
+// pivots. Default is the mark distribution; Criterion, Students and Classes
+// re-pivot the same marking.
+const PH_GREEN = '#3ee08f';
+const phViews = [
+  {
+    key: 'marks',
+    label: null,
+    sub: 'Distribution of marks for all students',
+    max: 2,
+    bars: [
+      { x: '95%', v: 0 }, { x: '90%', v: 2 }, { x: '85%', v: 0 }, { x: '80%', v: 0 },
+      { x: '75%', v: 1 }, { x: '70%', v: 1 }, { x: '65%', v: 2 }, { x: '60%', v: 2 },
+      { x: '55%', v: 2 }, { x: '50%', v: 0 }, { x: '45%', v: 1 }, { x: '40%', v: 1 },
+    ],
+  },
+  {
+    key: 'criterion',
+    label: 'Criterion',
+    sub: 'Average mark per question, as a percentage',
+    max: 100,
+    bars: [
+      { x: 'Q1', v: 92 }, { x: 'Q2', v: 84 }, { x: 'Q3', v: 88 }, { x: 'Q4', v: 79 },
+      { x: 'Q5', v: 83 }, { x: 'Q6', v: 76 }, { x: 'Q7', v: 71 }, { x: 'Q8', v: 82 },
+      { x: 'Q9', v: 74 }, { x: 'Q10', v: 78 }, { x: 'Q11', v: 62 }, { x: 'Q12', v: 68 },
+    ],
+  },
+  {
+    key: 'students',
+    label: 'Students',
+    sub: 'Each student\'s total, as a percentage',
+    max: 100,
+    bars: [
+      { x: 'OT', v: 96, name: 'Oliver Tran' }, { x: 'AN', v: 88, name: 'Ada Nwosu' },
+      { x: 'AO', v: 84, name: 'Amara Okafor' }, { x: 'IM', v: 76, name: 'Isla McKinnon' },
+      { x: 'HW', v: 73, name: 'Hannah Whitfield' }, { x: 'JP', v: 66, name: 'Jonas Park' },
+      { x: 'FL', v: 64, name: 'Freya Lindqvist' }, { x: 'MC', v: 58, name: 'Marco Costa' },
+      { x: 'SW', v: 56, name: 'Sam Whitehouse' }, { x: 'LB', v: 47, name: 'Lena Bright' },
+      { x: 'TK', v: 42, name: 'Theo Kass' }, { x: 'RD', v: 38, name: 'Ruth Diaz' },
+    ],
+  },
+  {
+    key: 'classes',
+    label: 'Classes',
+    sub: 'Class averages across the cohort',
+    max: 100,
+    bars: [
+      { x: '11 MAM A', v: 66 }, { x: '11 MAM B', v: 71 }, { x: '11 MAM C', v: 63 },
+    ],
+  },
+];
+
 // Levels are judgements, so the growth line is a staircase: hold the level,
 // rise at the assessment that lifted it, every dot ON a band line (24/65/106/150).
 const arcPts = '12,150 116,150 116,106 220,106 220,65 292,65 292,24';
@@ -761,6 +871,234 @@ const qFams = [
   )
 }
 
+{
+  index === 16 && (
+    <div class="flex h-full flex-col" data-tl>
+      <div class="flex items-center gap-3 border-b border-rule pb-1.5">
+        {tlYears.map((y, yi) => (
+          <button type="button" class="tl-tab" data-tl-tab={yi} aria-pressed={yi === 0 ? 'true' : 'false'}>
+            {y.year}
+          </button>
+        ))}
+        {['Year 9', 'Year 8', 'Year 7'].map((y) => (
+          <span class="font-body text-[9px] text-ink-mute/60">{y}</span>
+        ))}
+      </div>
+      <p class="mt-2 font-body text-[13px] font-medium text-ink">Whole of School Assessment Life Cycle</p>
+      <p class="mt-0.5 font-body text-[8px] leading-snug text-ink-mute">
+        Every assessment this term, in date order, week by week. Hover a bar for the assessment and its due date; the colour is its stage.
+      </p>
+      <div class="mt-2 min-h-0 flex-1 overflow-hidden rounded-md border border-rule-soft">
+        <div class="grid h-full" style="grid-template-columns: 128px 1fr">
+          <div class="border-r border-rule-soft">
+            <div class="tl-headcell font-body text-[8px] font-semibold text-ink">Assessments <span class="font-normal text-ink-mute">(Term 2 2026)</span></div>
+            {tlYears.map((y, yi) => (
+              <div data-tl-year={yi} hidden={yi !== 0}>
+                {y.rows.map((r) => (
+                  <div class="tl-namerow">
+                    <span class="truncate font-body text-[8px] text-ink-soft">{r.name} ({TL_STATUS[r.st].label.split(' ')[0]})</span>
+                    <span class="tl-init">{r.init}</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div class="relative">
+            <div class="grid" style={`grid-template-columns: repeat(${tlWeeks.length}, 1fr)`}>
+              {tlWeeks.map(([w, d]) => (
+                <div class="tl-headcell border-l border-rule-soft text-center first:border-l-0">
+                  <span class="block font-body text-[8px] font-semibold text-ink">{w}</span>
+                  <span class="block font-body text-[7px] text-ink-mute">{d}</span>
+                </div>
+              ))}
+            </div>
+            {tlYears.map((y, yi) => (
+              <div data-tl-year={yi} hidden={yi !== 0}>
+                {y.rows.map((r) => (
+                  <div class="tl-bandrow" style={`background:${TL_STATUS[r.st].zone}`}>
+                    {tlWeeks.map((_, wi) => (
+                      <span class="absolute inset-y-0 border-l border-white/50" style={`left:${(wi / tlWeeks.length) * 100}%`} />
+                    ))}
+                    <span class="group/tl tl-bar" style={`left:${((r.start - 1) / tlWeeks.length) * 100}%;width:${(r.span / tlWeeks.length) * 100}%;background:${TL_STATUS[r.st].bar}`}>
+                      <span class="tl-bar__due">Due by: {r.due}</span>
+                      <span class="vt-tip pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden w-max -translate-x-1/2 text-left group-hover/tl:block">
+                        <span class="vt-tip__name block font-body">{r.name}</span>
+                        <span class="block font-body text-[9px] font-medium" style={`color:${TL_STATUS[r.st].bar}`}>{TL_STATUS[r.st].label} | due {r.due}</span>
+                      </span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="mt-1.5 flex items-center justify-center gap-4 font-body text-[8px] text-ink-soft">
+        {Object.values(TL_STATUS).map((st) => (
+          <span class="flex items-center gap-1.5"><span class="h-[7px] w-[12px] rounded-[2px]" style={`background:${st.bar}`} />{st.label}</span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+{
+  index === 17 && (
+    <div class="flex h-full flex-col" data-ph>
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-body text-[13px] font-medium text-ink">Cohort Assessment Review</p>
+        <div class="flex gap-1.5">
+          {phViews.filter((v) => v.label).map((v) => (
+            <button type="button" class="ph-pivot" data-ph-pivot={v.key} aria-pressed="false">{v.label}</button>
+          ))}
+        </div>
+      </div>
+      <p class="mt-1 font-body text-[8.5px] text-ink-mute">
+        [ Assessment: 11 MAM FEA4 2025 ] <span class="border-b-2 border-green pb-0.5 font-medium text-green-deep">11 Mathematical Methods A (2026)</span>
+        <span class="ml-2">11 Mathematical Methods B (2026)</span>
+      </p>
+      <p class="mt-3 font-body text-[10.5px] font-medium text-ink">Cohort Performance Histogram</p>
+      <p class="mt-0.5 font-body text-[8px] text-ink-mute" data-ph-sub>Distribution of marks for all students</p>
+      <div class="relative mt-3 min-h-0 flex-1">
+        {[0, 33.3, 66.6, 100].map((t) => (
+          <div class="absolute inset-x-0 border-t border-rule-soft" style={`top:${t}%`} />
+        ))}
+        {phViews.map((v, vi) => (
+          <div class="absolute inset-0 flex items-end gap-[6px]" data-ph-view={v.key} hidden={vi !== 0}>
+            {v.bars.map((b) => (
+              <span class="group/ph relative flex h-full flex-1 items-end">
+                <span class="ph-bar" style={`height:${Math.max(1.5, (b.v / v.max) * 100)}%`}>
+                  {b.v > 0 && <span class="ph-bar__n">{b.v}</span>}
+                </span>
+                <span class="vt-tip pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden w-max -translate-x-1/2 text-left group-hover/ph:block">
+                  <span class="vt-tip__name block font-body">{b.name || b.x}</span>
+                  <span class="block font-body text-[9px] font-bold text-ink">{v.key === 'marks' ? `${b.v} student${b.v === 1 ? '' : 's'}` : `${b.v}%`}</span>
+                </span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      {phViews.map((v, vi) => (
+        <div class="mt-1 flex gap-[6px]" data-ph-view={v.key} hidden={vi !== 0}>
+          {v.bars.map((b) => (
+            <span class="flex-1 text-center font-body text-[7px] text-ink-mute">{b.x}</span>
+          ))}
+        </div>
+      ))}
+      <p class="mt-2 text-center font-body text-[9px] text-ink-mute">( GPA : 66.00 )</p>
+      <p class="mt-1 text-center font-body text-[8px] text-ink-mute">Hover a bar for the numbers | pivot by criterion, student or class</p>
+    </div>
+  )
+}
+
+<style>
+  .tl-tab {
+    border: 0;
+    background: none;
+    padding: 2px 0 4px;
+    font-family: var(--font-body);
+    font-size: 9.5px;
+    color: var(--color-ink-mute);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tl-tab.is-on,
+  .tl-tab[aria-pressed='true'] {
+    color: var(--color-green-deep);
+    border-bottom-color: var(--color-green);
+    font-weight: 600;
+  }
+  .tl-headcell {
+    height: 26px;
+    padding: 3px 6px;
+    border-bottom: 1px solid var(--color-rule-soft);
+    line-height: 1.2;
+  }
+  .tl-namerow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    height: 26px;
+    padding: 0 6px;
+    border-bottom: 1px solid var(--color-rule-soft);
+  }
+  .tl-init {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #9e9e9e;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 6.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tl-bandrow {
+    position: relative;
+    height: 26px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  }
+  .tl-bar {
+    position: absolute;
+    top: 5px;
+    height: 16px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    cursor: default;
+  }
+  .tl-bar__due {
+    font-family: var(--font-body);
+    font-size: 6.5px;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 6px;
+  }
+  .ph-pivot {
+    border: 1px solid var(--color-green);
+    background: none;
+    color: var(--color-green-deep);
+    border-radius: 4px;
+    padding: 2.5px 8px;
+    font-family: var(--font-body);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+  .ph-pivot[aria-pressed='true'] {
+    background: var(--color-green);
+    color: #fff;
+  }
+  .ph-bar {
+    position: relative;
+    display: block;
+    width: 100%;
+    background: #3ee08f;
+    border-radius: 2px 2px 0 0;
+    transition: height 0.25s ease;
+  }
+  .ph-bar__n {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-body);
+    font-size: 7px;
+    font-weight: 600;
+    color: #fff;
+  }
+</style>
+
 <script>
   function ariaFor(c) {
     return (c.dataset.name || '') + ', ' + (c.dataset.desc || '') + ', grade ' + (c.dataset.grade || '');
@@ -877,6 +1215,51 @@ const qFams = [
   }
   wirePvcCharts();
   document.addEventListener('astro:after-swap', wirePvcCharts);
+
+  // The lifecycle timeline: year tabs swap cohorts.
+  function wireTimelines() {
+    document.querySelectorAll('[data-tl]').forEach((tl) => {
+      if (tl.dataset.wired) return;
+      tl.dataset.wired = '1';
+      tl.querySelectorAll('[data-tl-tab]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const y = tab.dataset.tlTab;
+          tl.querySelectorAll('[data-tl-tab]').forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+          tl.querySelectorAll('[data-tl-year]').forEach((g) => (g.hidden = g.dataset.tlYear !== y));
+        });
+      });
+    });
+  }
+  wireTimelines();
+  document.addEventListener('astro:after-swap', wireTimelines);
+
+  // The cohort histogram: pivot chips re-pivot the same marking; clicking the
+  // active pivot returns to the mark distribution.
+  function wireHistograms() {
+    document.querySelectorAll('[data-ph]').forEach((ph) => {
+      if (ph.dataset.wired) return;
+      ph.dataset.wired = '1';
+      const SUBS = {
+        marks: 'Distribution of marks for all students',
+        criterion: 'Average mark per question, as a percentage',
+        students: "Each student's total, as a percentage",
+        classes: 'Class averages across the cohort',
+      };
+      const show = (key) => {
+        ph.querySelectorAll('[data-ph-view]').forEach((g) => (g.hidden = g.dataset.phView !== key));
+        ph.querySelectorAll('[data-ph-pivot]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.phPivot === key)));
+        const sub = ph.querySelector('[data-ph-sub]');
+        if (sub) sub.textContent = SUBS[key];
+      };
+      ph.querySelectorAll('[data-ph-pivot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          show(btn.getAttribute('aria-pressed') === 'true' ? 'marks' : btn.dataset.phPivot);
+        });
+      });
+    });
+  }
+  wireHistograms();
+  document.addEventListener('astro:after-swap', wireHistograms);
 
   // The live link: when the visitor re-marks Sarah in MarkingDemo, the same
   // event ReportFlow consumes also updates her Discovery panel, her row on the
