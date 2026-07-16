@@ -2,6 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 
+// Each persona carries a conversation card: the sentence this person can now
+// say because the evidence exists and can be spoken about. Everyday words,
+// the benefit plain, no hero.
 const personas = [
   {
     id: 'students',
@@ -11,6 +14,12 @@ const personas = [
     highlight: 'The gap has a name',
     photo: '/photos/who-its-for/frame1-ava.webp',
     photoAlt: 'Ava and a friend working something out together at a laptop',
+    say: {
+      lines: [
+        { who: 'Ava', line: `Log scales is what cost me. It's all in Question 3.` },
+        { who: 'Her friend', line: `Mine was anti-differentiation. Swap? You explain yours, I'll explain mine.` },
+      ],
+    },
     quote: {
       text: 'Maths land is crying out for the ability to use evidence to inform students about their strengths and weaknesses. This is precisely what a quantitative subject like Methods needs.',
       attr: 'Maths teacher | 2025 pilot',
@@ -29,6 +38,12 @@ const personas = [
     highlight: 'the reporting work is done when the marking is',
     photo: '/photos/who-its-for/frame2-teacher.webp',
     photoAlt: 'Ava explaining her thinking while her teacher listens',
+    say: {
+      lines: [
+        { who: 'Ava', line: `I set the anti-differentiation up the way you showed us.` },
+        { who: 'Her teacher', line: `And it shows. That question caught most of the class. Talk me through how you held it.` },
+      ],
+    },
     quote: {
       text: 'The sciences will work and think in the ways you’re building this. You’re making our lives easier by creating this as a way of capturing and storing and visualising what we are already trying to do.',
       attr: 'Science teacher | 2025 pilot',
@@ -43,6 +58,14 @@ const personas = [
     highlight: 'the QCAA sheet is generated for you',
     photo: '/photos/who-its-for/frame3-faculty.webp',
     photoAlt: 'Her teacher talking with the head of faculty in the staff room',
+    say: {
+      // In this photograph the teacher (who opens) sits on the right.
+      flip: true,
+      lines: [
+        { who: 'Her teacher', line: `Anti-differentiation is low in every class, and it's the same two questions.` },
+        { who: 'Head of maths', line: `Then we reteach it next week, every class, before the external.` },
+      ],
+    },
     cta: { label: 'See the platform', href: '/platform' },
   },
   {
@@ -53,6 +76,12 @@ const personas = [
     highlight: 'the judgements her teachers actually made',
     photo: '/photos/who-its-for/frame4-principal.webp',
     photoAlt: 'The head of faculty talking with the principal at a meeting table',
+    say: {
+      lines: [
+        { who: 'Head of maths', line: `Calculus dips every Term 2, three years running. Here's the marking.` },
+        { who: 'Principal', line: `Take the tutoring block. Show me this chart again in Term 3.` },
+      ],
+    },
     cta: { label: 'See the platform', href: '/platform' },
   },
   {
@@ -63,6 +92,12 @@ const personas = [
     highlight: 'It used to be invisible.',
     photo: '/photos/who-its-for/frame5-home.webp',
     photoAlt: 'Ava and her mum talking at the kitchen table in the evening',
+    say: {
+      lines: [
+        { who: 'Ava', line: `It's log scales that cost me. These three questions, see?` },
+        { who: 'Her mum', line: `I haven't done these in twenty years. Teach me the first one.` },
+      ],
+    },
     cta: { label: 'Book a demo', href: '/contact' },
   },
 ];
@@ -123,13 +158,27 @@ const marked = personas.map((p) => {
             </a>
           </div>
           <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-            <img
-              src={p.photo}
-              alt={p.photoAlt}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : undefined}
-              class="mx-auto aspect-[4/5] w-full max-w-md rounded-xl object-cover shadow-sm"
-            />
+            <div class="relative mx-auto w-full max-w-md">
+              <img
+                src={p.photo}
+                alt={p.photoAlt}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                class="aspect-[4/5] w-full rounded-xl object-cover shadow-sm"
+              />
+              {p.say && (
+                <>
+                  <div class={`wif-say wif-say--a ${p.say.flip ? 'wif-say--flip' : ''} absolute top-4 z-10 max-w-[70%] rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:top-[10%] sm:max-w-[62%] ${p.say.flip ? 'right-3 sm:-right-4' : 'left-3 sm:-left-5'}`}>
+                    <p class="font-mono text-[9px]  tracking-[0.14em] text-ink-mute">{p.say.lines[0].who}</p>
+                    <p class="mt-1 text-[13px] leading-relaxed text-ink">“{p.say.lines[0].line}”</p>
+                  </div>
+                  <div class={`wif-say wif-say--b ${p.say.flip ? 'wif-say--flip' : ''} absolute -bottom-6 z-10 max-w-[70%] rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:max-w-[62%] ${p.say.flip ? 'left-3 sm:-left-5' : 'right-3 sm:-right-4'}`}>
+                    <p class="font-mono text-[9px]  tracking-[0.14em] text-ink-mute">{p.say.lines[1].who}</p>
+                    <p class="mt-1 text-[13px] leading-relaxed text-ink">“{p.say.lines[1].line}”</p>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -138,3 +187,32 @@ const marked = personas.map((p) => {
 
   <CtaBand heading="See it for your school" />
 </BaseLayout>
+
+<style>
+  /* Each speaker's card gets a small tail toward them, matching the hero's
+     dialogue grammar: the opener sits high with its tail down, the reply
+     sits low with its tail up. */
+  .wif-say::before {
+    content: '';
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    background: var(--color-paper);
+    transform: rotate(45deg);
+  }
+  .wif-say--a::before {
+    left: 34px;
+    bottom: -6px;
+    border-right: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .wif-say--b::before {
+    right: 34px;
+    top: -6px;
+    border-left: 1px solid var(--color-rule);
+    border-top: 1px solid var(--color-rule);
+  }
+  /* Flipped photos: the opener sits right, the reply left. */
+  .wif-say--a.wif-say--flip::before { left: auto; right: 34px; }
+  .wif-say--b.wif-say--flip::before { right: auto; left: 34px; }
+</style>
