@@ -1502,7 +1502,9 @@ const qFams = [
         if (desc) desc.textContent = DS_STEMS[k](band[k].label);
       });
     });
-    document.querySelectorAll('[data-ds-comment]').forEach((el) => (el.textContent = dsComment(d.pct)));
+    if (typeof d.comment === 'string' && d.comment.trim()) {
+      document.querySelectorAll('[data-ds-comment]').forEach((el) => (el.textContent = '\u201C' + d.comment.trim() + '\u201D'));
+    }
     document.querySelectorAll('[data-ds-focus]').forEach((el) => (el.textContent = 'Next focus | ' + NAMES[lift]));
 
     // Discovery cohort chart (scene 14): the mapped descriptors' "my" bars
@@ -1545,17 +1547,10 @@ const qFams = [
         if (tag) tag.textContent = band[k].label;
       });
     });
-    const best = Math.max(scores.ka / 9, scores.od / 8, scores.tf / 8);
-    const strong = keys.filter((k) => scores[k] / BANDS[k].max === best).map((k) => NAMES[k]);
-    document.querySelectorAll('[data-pv-comment]').forEach((el) => {
-      el.innerHTML =
-        strong.length === keys.length
-          ? 'Working at <span class="font-semibold text-ink">' + band.ka.label.toLowerCase() +
-            '</span> across all three criteria. <span class="font-semibold text-ink">Next lift</span> is ' + NAMES[lift] + '.'
-          : '<span class="font-semibold text-ink">Strong</span> in ' +
-            (strong.length > 1 ? strong.join(' and ') : strong[0]) +
-            '. <span class="font-semibold text-ink">Next lift</span> is ' + NAMES[lift] + '.';
-    });
+    // The parent reads the teacher's own words, exactly as written upstream.
+    if (typeof d.comment === 'string' && d.comment.trim()) {
+      document.querySelectorAll('[data-pv-comment]').forEach((el) => (el.textContent = '\u201C' + d.comment.trim() + '\u201D'));
+    }
     document.querySelectorAll('[data-pv-ask]').forEach((el) => (el.textContent = ASKS[lift]));
   });
 
@@ -1610,13 +1605,10 @@ const qFams = [
           : '“We start with recall and clear method, and build from there.”';
     document.querySelectorAll('[data-dsq-comment]').forEach((el) => (el.textContent = dsqComment));
 
-    // Perspective (scene 11)
-    document.querySelectorAll('[data-pvq-comment]').forEach((el) => {
-      el.innerHTML = full
-        ? '<span class="font-semibold text-ink">Fluent</span> across the whole paper. The reasoning justified every decision.'
-        : '<span class="font-semibold text-ink">Next lift</span> is ' + FAMQ[lift].label +
-          '. The named questions are on his Discovery page.';
-    });
+    // Perspective (scene 11): the teacher's own words, exactly as written.
+    if (typeof d.comment === 'string' && d.comment.trim()) {
+      document.querySelectorAll('[data-pvq-comment]').forEach((el) => (el.textContent = '\u201C' + d.comment.trim() + '\u201D'));
+    }
     document.querySelectorAll('[data-pvq-ask]').forEach((el) => {
       el.textContent = full ? 'Something to ask tonight: which question was he proudest of cracking?' : ASKS_Q[lift];
     });

@@ -310,13 +310,10 @@ const openDefault = 'KA';
       </div>
     </div>
     <div class="md-comment">
-      <p class="md-comment__label">Teacher's comment</p>
-      <p data-comment>
-        An excellent effort, Sarah. You handle cultural assumptions and values with real discernment, positioning your
-        reader with care. Language is the next lift, reaching for the more precise word.
-      </p>
+      <p class="md-comment__label">Teacher's comment | yours to write</p>
+      <textarea data-comment rows="3" aria-label="Teacher's comment">An excellent effort, Sarah. You handle cultural assumptions and values with real discernment, positioning your reader with care. Language is the next lift, reaching for the more precise word.</textarea>
     </div>
-    <p class="md-result__foot">Every tick totals itself.</p>
+    <p class="md-result__foot">Every tick totals itself. The comment stays yours, and it travels with the mark.</p>
   </div>
 </div>
 
@@ -731,11 +728,24 @@ const openDefault = 'KA';
     letter-spacing: 0.1em;
     color: var(--color-ink-mute);
   }
-  .md-comment p[data-comment] {
+  .md-comment textarea[data-comment] {
+    display: block;
+    width: 100%;
     margin-top: 6px;
+    border: 0;
+    background: none;
+    resize: none;
+    font-family: var(--font-body);
     font-size: 13.5px;
     line-height: 1.55;
     color: var(--color-ink-soft);
+  }
+  .md-comment textarea[data-comment]:focus {
+    outline: none;
+    color: var(--color-ink);
+  }
+  .md-comment:focus-within {
+    border-color: var(--color-green);
   }
   .md-result__foot {
     margin-top: 12px;
@@ -754,15 +764,6 @@ const openDefault = 'KA';
     if (pct >= 50) return 'C';
     if (pct >= 25) return 'D';
     return 'E';
-  }
-  function commentFor(pct: number) {
-    if (pct >= 80)
-      return 'An excellent effort, Sarah. You handle cultural assumptions and values with real discernment, positioning your reader with care. Language is the next lift, reaching for the more precise word.';
-    if (pct >= 65)
-      return 'A strong piece, Sarah. Your control of perspective is clear. Push for sharper synthesis and it lifts again.';
-    if (pct >= 50)
-      return 'A solid attempt, Sarah. The ideas are there. Tighter organisation and more precise language will raise the mark.';
-    return 'A foundation to build on, Sarah. Next we work on developing perspectives and steadier structure.';
   }
   function wireMarking() {
     document.querySelectorAll('[data-md]').forEach((root) => {
@@ -813,12 +814,13 @@ const openDefault = 'KA';
         if (pEl) pEl.textContent = pct + '%';
         const gEl = root.querySelector('[data-grade]');
         if (gEl) gEl.textContent = gradeFor(pct);
-        const cEl = root.querySelector('[data-comment]');
-        if (cEl) cEl.textContent = commentFor(pct);
-        // Broadcast the result so the reporting sheet downstream can mirror it.
+        // The comment is the teacher's to write; the demo never generates it.
+        const cEl = root.querySelector('[data-comment]') as HTMLTextAreaElement | null;
+        // Broadcast the result so the reporting sheet and the parent's view
+        // downstream can mirror it, the written words included.
         window.dispatchEvent(
           new CustomEvent('rubric:mark', {
-            detail: { ka: scores.KA || 0, od: scores.OD || 0, tf: scores.TF || 0, total, pct, grade: gradeFor(pct) },
+            detail: { ka: scores.KA || 0, od: scores.OD || 0, tf: scores.TF || 0, total, pct, grade: gradeFor(pct), comment: cEl ? cEl.value : '' },
           })
         );
       };
@@ -924,6 +926,9 @@ const openDefault = 'KA';
           row.setAttribute('aria-pressed', 'true');
         }
       });
+      const commentEl = root.querySelector('[data-comment]');
+      commentEl?.addEventListener('input', recalc);
+
       recalc();
       syncMatrix();
     });

@@ -79,11 +79,8 @@ const ISMG = [
       <span class="qd-fam qd-fam--sf">Simple Familiar: <b data-qd-sf>36</b> / 36</span>
     </div>
     <div class="qd-comment">
-      <p class="qd-comment__label">Teacher's comment</p>
-      <p data-qd-comment>
-        A commanding exam, Oliver. Fluent from simple familiar through to complex unfamiliar, with reasoning that
-        justifies every decision.
-      </p>
+      <p class="qd-comment__label">Teacher's comment | yours to write</p>
+      <textarea data-qd-comment rows="2" aria-label="Teacher's comment">A commanding exam, Oliver. Fluent from simple familiar through to complex unfamiliar, with reasoning that justifies every decision.</textarea>
     </div>
   </div>
 
@@ -248,7 +245,21 @@ const ISMG = [
     letter-spacing: 0.1em;
     color: var(--color-ink-mute);
   }
-  .qd-comment p[data-qd-comment] {
+  .qd-comment textarea[data-qd-comment] {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: none;
+    resize: none;
+  }
+  .qd-comment:focus-within {
+    border-color: var(--color-green);
+  }
+  .qd-comment textarea[data-qd-comment]:focus {
+    outline: none;
+    color: var(--color-ink);
+  }
+  .qd-comment textarea[data-qd-comment] {
     margin-top: 6px;
     font-size: 13.5px;
     line-height: 1.55;
@@ -467,17 +478,6 @@ const ISMG = [
     for (let i = 0; i < TH.length; i++) if (pct >= TH[i]) return 15 - i;
     return 1;
   }
-  function qdCommentFor(pct: number) {
-    if (pct >= 93)
-      return 'A commanding exam, Oliver. Fluent from simple familiar through to complex unfamiliar, with reasoning that justifies every decision.';
-    if (pct >= 80)
-      return 'Strong, proficient work, Oliver. The complex unfamiliar questions are where the last marks live.';
-    if (pct >= 60)
-      return 'A thorough foundation, Oliver. Simple and complex familiar are secure; we build toward the unfamiliar from here.';
-    if (pct >= 40)
-      return 'Solid recall to build on, Oliver. Next we work on communicating method and making progress in familiar problems.';
-    return 'We start with recall and clear communication of method, Oliver, and build from there.';
-  }
   const qdFmt = (v: number) => (v % 1 ? v.toFixed(1) : String(v));
 
   function wireQuant() {
@@ -509,13 +509,15 @@ const ISMG = [
         set('[data-qd-sf]', qdFmt(fam.sf));
         set('[data-qd-cf]', qdFmt(fam.cf));
         set('[data-qd-cu]', qdFmt(fam.cu));
-        set('[data-qd-comment]', qdCommentFor(pct));
         root.querySelectorAll<HTMLElement>('[data-mk-row]').forEach((r) =>
           r.classList.toggle('is-on', Number(r.dataset.mkRow) === mark)
         );
-        window.dispatchEvent(new CustomEvent('rubric:mark-quant', { detail: { total, pct, mark, qs } }));
+        // The comment is the teacher's to write; it travels with the mark.
+        const cEl = root.querySelector('[data-qd-comment]') as HTMLTextAreaElement | null;
+        window.dispatchEvent(new CustomEvent('rubric:mark-quant', { detail: { total, pct, mark, qs, comment: cEl ? cEl.value : '' } }));
       };
       sliders.forEach((s) => s.addEventListener('input', recalc));
+      root.querySelector('[data-qd-comment]')?.addEventListener('input', recalc);
     });
   }
   wireQuant();
