@@ -5,7 +5,6 @@ import { VIEWS } from '../consts';
 import granularityRaw from '../svg/granularity-tree.svg?raw';
 import ReportingLifecycle from '../components/ReportingLifecycle.astro';
 import ScreenFrame from '../components/ScreenFrame.astro';
-import SceneFrame from '../components/SceneFrame.astro';
 import FAQ from '../components/FAQ.astro';
 
 const granularityTree = granularityRaw.replace(/<\?xml[\s\S]*?\?>/, '');
@@ -118,36 +117,6 @@ const isToken = (v: string) => v.startsWith('{{');
     </div>
   </section>
 
-  <!-- See it -->
-  <section class="container-rb py-20 md:py-28">
-    <div class="rb-reveal max-w-2xl">
-      <h2 class="h-section">
-        See the screens your school would use.
-      </h2>
-      <p class="mt-6 body-lead">
-        The same evidence, shown to each person in their own view. Here is what a teacher, a head of faculty and a
-        student actually work with.
-      </p>
-    </div>
-    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-      <div>
-        <SceneFrame label="Studio" scene={0} />
-        <p class="mt-3 text-[14px] text-ink-soft"><span class="font-semibold text-ink">Teachers</span> mark a class, criterion by criterion.</p>
-      </div>
-      <div>
-        <SceneFrame label="Publisher" scene={4} />
-        <p class="mt-3 text-[14px] text-ink-soft"><span class="font-semibold text-ink">Heads of Faculty</span> read the cohort on a heat map.</p>
-      </div>
-      <div>
-        <SceneFrame label="Discovery" scene={2} />
-        <p class="mt-3 text-[14px] text-ink-soft"><span class="font-semibold text-ink">Students</span> see their own evidence.</p>
-      </div>
-    </div>
-    <div class="mt-8">
-      <a href="/platform" class="link-arrow">See the real screens on the platform <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
   <!-- The depth: granularity figure -->
   <section class="border-b border-rule">
     <div class="container-rb grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -162,8 +131,11 @@ const isToken = (v: string) => v.startsWith('{{');
           hard question reads as a hard question.
         </p>
         <p class="mt-5 max-w-md font-display text-[18px] font-semibold leading-[1.5] text-ink">
-          As one Head of Maths put it: if you can't label it, you can't work on it.
+          As one Head of Maths put it: <mark class="mark-key">if you can't label it, you can't work on it</mark>.
         </p>
+        <div class="mt-7">
+          <a href="/insights" class="link-arrow">Read the essay: On Teacher Judgement and Its Worth <span class="arr" aria-hidden="true">→</span></a>
+        </div>
       </div>
       <figure class="rb-figure mx-auto w-full max-w-[520px]">
         <Fragment set:html={granularityTree} />
@@ -181,6 +153,8 @@ const isToken = (v: string) => v.startsWith('{{');
         Reporting season, honestly
       </h2>
       <p class="mt-6 body-lead">
+        Depth like that has to respect a teacher's time, so we redesigned the whole flow around it: one click
+        carries the judgement all the way through to reporting. <mark class="mark-key">Marking is reporting.</mark>
         The reporting a senior school runs is around forty steps across six systems. rubric+ collapses the parts it
         can and leaves the rest with you and QCAA. Here it is, phase by phase, the way it actually happens.
       </p>
@@ -193,11 +167,25 @@ const isToken = (v: string) => v.startsWith('{{');
     </div>
   </section>
 
-  <!-- Six views teaser -->
+  <!-- Six views: the human handoff -->
   <section class="container-rb py-20 md:py-28">
-    <h2 class="rb-reveal max-w-2xl h-section">
-      Everyone reads the same evidence, at the depth their role needs
-    </h2>
+    <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div class="rb-reveal">
+        <h2 class="max-w-2xl h-section">
+          Everyone reads the same evidence, at the depth their role needs
+        </h2>
+        <p class="mt-6 max-w-xl body-lead">
+          One assessment reaches the teacher, the head of faculty, the leader, the student and the parent, and each
+          gets something they can act on.
+        </p>
+      </div>
+      <img
+        src="/photos/who-its-for/frame2-teacher.webp"
+        alt="Ava explaining her thinking while her teacher listens"
+        loading="lazy"
+        class="mx-auto aspect-[4/5] w-full max-w-[300px] rounded-xl object-cover shadow-sm"
+      />
+    </div>
     <div class="rb-reveal mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         VIEWS.map((v, i) => (
@@ -210,6 +198,10 @@ const isToken = (v: string) => v.startsWith('{{');
           </div>
         ))
       }
+    </div>
+    <div class="mt-10 flex flex-wrap items-center gap-6">
+      <a href="/who-its-for" class="btn">Who it's for</a>
+      <a href="/platform" class="link-arrow">See the real screens on the platform <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
 

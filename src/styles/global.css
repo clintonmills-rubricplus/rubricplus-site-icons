@@ -128,6 +128,20 @@
   .eyebrow--mute { color: var(--color-ink-mute); }
   .eyebrow--bright { color: var(--color-green); }
 
+  /* Marked line: the one load-bearing phrase in a body paragraph, marked in
+     place the way a teacher marks the line that matters. One per panel, never
+     more; the copy stays whole and the mark does the calling out. */
+  .mark-key {
+    background: var(--color-green-soft);
+    color: var(--color-ink);
+    font-weight: 500;
+    padding: 0.08em 0.3em;
+    margin-inline: -0.04em;
+    border-radius: 0.35em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
   /* Caption: bylines, attributions, figure captions, footnotes */
   .caption {
     font-family: var(--font-body);
