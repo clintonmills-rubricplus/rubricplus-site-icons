@@ -30,11 +30,18 @@ const criteria = [
 <div class="cd vt-card" data-cd>
   <div class="flex items-center justify-between gap-2">
     <p class="font-body text-[15px] font-medium text-ink">Create Assessment</p>
-    <span class="vt-chip">English (ENG) (2025) | Year 12</span>
+    <span class="vt-chip">Year 12</span>
   </div>
   <p class="mt-1 font-body text-[9.5px] text-ink-mute">The syllabus and its rubrics are already loaded. Pick the task and the rest arrives.</p>
 
   <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <label class="cd-field sm:col-span-2">
+      <span>Subject | syllabus</span>
+      <select>
+        <option selected>English (ENG) (2025)</option>
+        <option>English (ENG) (2019)</option>
+      </select>
+    </label>
     <label class="cd-field sm:col-span-2">
       <span>Assessment task</span>
       <select data-cd-task>

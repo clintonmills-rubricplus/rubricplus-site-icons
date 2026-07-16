@@ -46,13 +46,13 @@ const questions = [
     </div>
     <button type="button" class="cfp-file mt-3" data-cfp-file>
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
-      11 MAM FEA4 2025.pdf <span class="text-ink-mute">| 1.2 MB | try it</span>
+      11 MAM FEA 2025.pdf <span class="text-ink-mute">| 1.2 MB | try it</span>
     </button>
   </div>
 
   <!-- Stage: processing -->
   <div data-cfp-stage="steps" hidden>
-    <p class="mt-4 font-body text-[10.5px] font-medium text-ink">Reading 11 MAM FEA4 2025.pdf</p>
+    <p class="mt-4 font-body text-[10.5px] font-medium text-ink">Reading 11 MAM FEA 2025.pdf</p>
     <div class="mt-2">
       {
         steps.map((st, i) => (
@@ -68,7 +68,7 @@ const questions = [
   <!-- Stage: drafted -->
   <div data-cfp-stage="done" hidden>
     <div class="cfp-done mt-4">
-      <p class="font-body text-[11px] font-semibold text-green-deep">✓ 11 MAM FEA4 2025 drafted | Paper 1 | 12 questions | 60 marks</p>
+      <p class="font-body text-[11px] font-semibold text-green-deep">✓ 11 MAM FEA 2025 drafted | Paper 1 | 12 questions | 60 marks</p>
       <p class="mt-1 font-body text-[10px] text-ink-soft">Every question carries its marks and the syllabus topic it tests. It is the exam you mark Oliver on, just below.</p>
     </div>
     <div class="mt-3 grid grid-cols-[28px_minmax(0,1fr)_44px_34px] gap-x-2 border-b border-rule pb-1 font-body text-[8px] font-semibold text-ink-mute">
@@ -228,7 +228,7 @@ const questions = [
       file.addEventListener('click', run);
       file.setAttribute('draggable', 'true');
       file.addEventListener('dragstart', (e) => {
-        (e as DragEvent).dataTransfer?.setData('text/plain', '11 MAM FEA4 2025.pdf');
+        (e as DragEvent).dataTransfer?.setData('text/plain', '11 MAM FEA 2025.pdf');
       });
       root.querySelector('[data-cfp-again]')?.addEventListener('click', () => stage('drop'));
     });
