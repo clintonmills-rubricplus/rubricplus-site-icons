@@ -193,7 +193,7 @@ const marked = views.map((v) => {
             {v.name === 'Studio' ? (
               <div class="flex flex-col gap-5">
                 <SceneFrame label="Studio | by descriptor" scene={0} />
-                <SceneFrame label="Studio | by question" scene={8} />
+                <SceneFrame label="Studio | by question" scene={13} />
               </div>
             ) : realShot[v.name] ? (
               <ScreenFrame view={v.name} who={v.who} caption={v.caption} src={realShot[v.name]} zoomable />
