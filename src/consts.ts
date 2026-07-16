@@ -21,12 +21,12 @@ export const NAV = [
 
 // The six views onto one body of evidence, mapped to their module logos.
 export const VIEWS = [
-  { key: 'studio', name: 'Studio', who: 'Teachers', logo: '/brand/logos/studio.png', blurb: 'Mark a class, review it, verify it.' },
-  { key: 'publisher', name: 'Publisher', who: 'Heads of Faculty', logo: '/brand/logos/publisher.png', blurb: 'Run the assessment lifecycle and publish.' },
-  { key: 'intelligence', name: 'Intelligence', who: 'Leaders', logo: '/brand/logos/intelligence.png', blurb: 'See across cohorts, subjects and years.' },
-  { key: 'discovery', name: 'Discovery', who: 'Students', logo: '/brand/logos/discovery.png', blurb: 'Read your own evidence, criterion by criterion.' },
-  { key: 'journey', name: 'Journey', who: 'Senior students', logo: '/brand/logos/journey.png', blurb: 'Track growth and set ATAR targets.' },
-  { key: 'perspective', name: 'Perspective', who: 'Parents', logo: '/brand/logos/perspective.png', blurb: 'See what the teacher saw.' },
+  { key: 'studio', name: 'Studio', who: 'Teachers', logo: '/brand/module-logos/trimmed/studio.png', blurb: 'Mark a class, review it, verify it.' },
+  { key: 'publisher', name: 'Publisher', who: 'Heads of Faculty', logo: '/brand/module-logos/trimmed/publisher.png', blurb: 'Run the assessment lifecycle and publish.' },
+  { key: 'intelligence', name: 'Intelligence', who: 'Leaders', logo: '/brand/module-logos/trimmed/intelligence.png', blurb: 'See across cohorts, subjects and years.' },
+  { key: 'discovery', name: 'Discovery', who: 'Students', logo: '/brand/module-logos/trimmed/discovery.png', blurb: 'Read your own evidence, criterion by criterion.' },
+  { key: 'journey', name: 'Journey', who: 'Senior students', logo: '/brand/module-logos/trimmed/journey.png', blurb: 'Track growth and set ATAR targets.' },
+  { key: 'perspective', name: 'Perspective', who: 'Parents', logo: '/brand/module-logos/trimmed/perspective.png', blurb: 'See what the teacher saw.' },
 ];
 
 export const PERSONAS = [
