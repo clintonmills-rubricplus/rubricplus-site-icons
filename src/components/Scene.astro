@@ -8,10 +8,10 @@ const lvc = (v: number) => ['', 'lv1', 'lv2', 'lv3', 'lv4'][v];
 
 // Scene 0 — the marking screen (Knowledge application), Sarah, discerning ticked
 const kaRows = [
-  { t: 'subtle and complex creation of perspectives in an imaginative text', on: true, r: '8.0–9.0' },
+  { t: 'subtle and complex creation of perspectives in an imaginative text', on: true, r: '8.0 – 9.0' },
   { t: 'discerning manipulation of the ways cultural assumptions and values underpin texts', on: true, r: '' },
   { t: 'discerning use of aesthetic features and stylistic devices', on: true, r: '' },
-  { t: 'effective creation of perspectives and representations', on: false, r: '6.0–7.0' },
+  { t: 'effective creation of perspectives and representations', on: false, r: '6.0 – 7.0' },
   { t: 'effective manipulation of cultural assumptions and values', on: false, r: '' },
   { t: 'appropriate use of aesthetic features and stylistic devices', on: false, r: '5.0' },
 ];
@@ -420,7 +420,7 @@ const qFams = [
   index === 9 && (
     <div class="flex h-full flex-col text-ink">
       <div>
-        <p class="font-body text-[12.5px] font-bold">Class Performance Heat Map By Question</p>
+        <p class="font-body text-[12.5px] font-bold">Student Performance Heat Map By Question</p>
         <p class="mt-1 font-mono text-[8px] leading-tight text-ink-mute">
           Cell colour | the score against the question maximum
         </p>
@@ -467,7 +467,7 @@ const qFams = [
   index === 10 && (
     <div class="flex h-full flex-col text-ink">
       <div>
-        <p class="font-body text-[12.5px] font-bold">Subject Heat Map By Class | By Question</p>
+        <p class="font-body text-[12.5px] font-bold">Subject Performance Heat Map By Class | By Question</p>
         <p class="mt-1 font-mono text-[8px] leading-tight text-ink-mute">
           Cell colour | class average against the question maximum
         </p>

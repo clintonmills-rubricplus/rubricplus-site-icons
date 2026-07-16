@@ -265,9 +265,7 @@
     padding: 7px 13px;
     background: var(--color-paper);
     box-shadow: var(--shadow-xs);
-    transition: border-color var(--time-quick) var(--ease-out), color var(--time-quick) var(--ease-out), transform var(--time-quick) var(--ease-out);
   }
-  .trust-mark:hover { border-color: color-mix(in srgb, var(--color-green) 55%, var(--color-rule)); color: var(--color-ink); transform: translateY(-1px); }
 
   /* Elevated product shot: soft warm depth plus a hairline ring so it reads as glass */
   .rb-shot {
@@ -557,16 +555,18 @@
   .rf-btns { display: flex; align-items: center; gap: 10px; }
   .rf-act {
     font-family: var(--font-display); font-weight: 600; font-size: 13px; color: #fff;
-    background: #2f9c8e; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer;
+    background: var(--color-green-deep); border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer;
     transition: background 0.15s, opacity 0.15s, transform 0.12s;
   }
-  .rf-act:hover { background: #277f74; transform: translateY(-1px); }
+  .rf-act:hover { background: #187f4a; transform: translateY(-1px); }
   .rf-act:disabled { background: var(--color-rule); color: var(--color-ink-mute); cursor: default; transform: none; }
   .rf-act.is-done { background: var(--color-green-soft); color: var(--color-green-deep); }
   .rf-reset {
     font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
     color: var(--color-ink-mute); background: none; border: 0; cursor: pointer; text-decoration: underline;
+    transition: color 0.15s;
   }
+  .rf-reset:hover { color: var(--color-ink); }
   .rf-payoff { font-size: 15px; line-height: 1.5; color: var(--color-ink-soft); }
   .rf-payoff b { color: var(--color-ink); font-weight: 600; }
 

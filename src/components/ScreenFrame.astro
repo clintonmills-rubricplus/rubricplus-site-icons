@@ -8,19 +8,15 @@ interface Props {
   eager?: boolean;
 }
 const { view, who, caption, src, zoomable = false, eager = false } = Astro.props;
-const alt = `rubric+ ${view}: ${caption}`;
+const alt = `rubric+ ${view} screenshot`;
 
 // Intrinsic sizes for the screenshots in public/screens, so the layout never
 // shifts while they load. Add a line here when a new screenshot is dropped.
 const DIMS: Record<string, { w: number; h: number }> = {
-  '/screens/class-review.png': { w: 1600, h: 497 },
-  '/screens/criteria-map.png': { w: 1600, h: 613 },
-  '/screens/evidence-record.png': { w: 1600, h: 705 },
-  '/screens/heatmap.png': { w: 1600, h: 788 },
-  '/screens/lost-marks.png': { w: 1600, h: 482 },
-  '/screens/marking.png': { w: 1600, h: 838 },
-  '/screens/review-cards.png': { w: 1600, h: 838 },
-  '/screens/rubric-standards.png': { w: 1600, h: 844 },
+  '/screens/real/studio-marking.png': { w: 1400, h: 528 },
+  '/screens/real/publisher-analytics.png': { w: 1400, h: 573 },
+  '/screens/real/journey-results.png': { w: 1400, h: 1013 },
+  '/screens/real/intelligence-timeline.png': { w: 1400, h: 973 },
 };
 const dims = src ? DIMS[src] : undefined;
 // .webp siblings come from `node scripts/optimize-images.mjs`.

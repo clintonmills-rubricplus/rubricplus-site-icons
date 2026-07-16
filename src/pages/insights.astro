@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../consts';
 
 const essayUrl = 'https://www.rubricplus.com/post/on-teacher-judgement-and-its-worth-1';
@@ -37,7 +38,7 @@ const introUrl = 'https://www.rubricplus.com/post/introducing-rubric';
         On Teacher Judgement and Its Worth
       </h2>
       <p class="mt-6 max-w-2xl font-display text-[clamp(18px,2vw,24px)] font-medium leading-[1.4] text-white/85">
-        “The worth of a teacher's judgement is that the student is known. And known means this: you matter enough that
+        “The worth of a teacher’s judgement is that the student is known. And known means this: you matter enough that
         someone who matters noticed the specific thing you did.”
       </p>
       <p class="caption caption--light mt-8">Clinton Mills | 6 min read</p>
@@ -69,4 +70,6 @@ const introUrl = 'https://www.rubricplus.com/post/introducing-rubric';
       Posts link to the current site until the writing is migrated across
     </p>
   </section>
+
+  <CtaBand heading="See the thinking at work." />
 </BaseLayout>

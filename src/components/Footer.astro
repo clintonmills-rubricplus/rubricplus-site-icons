@@ -1,12 +1,12 @@
 ---
 import { SITE } from '../consts';
-const year = 2026;
+const year = new Date().getFullYear();
 ---
 
 <footer class="mt-24 border-t border-rule bg-paper">
   <div class="container-rb grid grid-cols-1 gap-10 py-16 md:grid-cols-12">
     <div class="md:col-span-5">
-      <img src="/brand/rubric-plus-logo.png" alt="rubric+" class="block h-7 w-auto" />
+      <img src="/brand/rubric-plus-logo.png" alt="rubric+" width="120" height="26" class="block h-7 w-auto" />
       <p class="mt-5 max-w-xs text-[14px] leading-relaxed text-ink-mute">{SITE.blurb}</p>
       <p class="caption mt-4">
         Assessment evidence for Australian schools
@@ -18,11 +18,8 @@ const year = 2026;
       <ul class="footer-list">
         <li><a href="/how-it-works">How it works</a></li>
         <li><a href="/platform">The platform</a></li>
+        <li><a href="/who-its-for">Who it's for</a></li>
         <li><a href="/security">Security</a></li>
-      </ul>
-      <p class="footer-h mt-8">Who it's for</p>
-      <ul class="footer-list">
-        <li><a href="/who-its-for">Teachers, leaders, students, parents</a></li>
       </ul>
     </div>
 

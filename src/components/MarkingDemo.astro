@@ -350,7 +350,12 @@ const openDefault = 'KA';
     border-radius: 999px;
     cursor: pointer;
   }
-  .md-style__btns button.is-active {
+  .md-style__btns button:hover {
+    color: var(--color-ink);
+    background: var(--color-paper-warm);
+  }
+  .md-style__btns button.is-active,
+  .md-style__btns button.is-active:hover {
     background: var(--color-ink);
     color: #fff;
   }
