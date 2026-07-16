@@ -29,11 +29,11 @@
   <line x1="790" y1="100" x2="790" y2="380" stroke="#f0f0f0"></line>
 
   <g>
-    <text x="225" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">UNIT 1 | YEAR 11</text>
-    <text x="410" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">UNIT 2 | YEAR 11</text>
-    <text x="580" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">UNIT 3 | YEAR 12</text>
-    <text x="725" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">UNIT 4</text>
-    <text x="836" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">EXTERNAL</text>
+    <text x="225" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">Unit 1 | Year 11</text>
+    <text x="410" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">Unit 2 | Year 11</text>
+    <text x="580" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">Unit 3 | Year 12</text>
+    <text x="725" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">Unit 4</text>
+    <text x="836" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">External</text>
   </g>
 
 
@@ -72,7 +72,7 @@
   <g transform="translate(560, 221)">
     <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
     <line x1="0" y1="-10" x2="0" y2="-22" stroke="#7a7a7a" stroke-width="1"></line>
-    <text x="0" y="-58" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" fill="#1f9a5a" letter-spacing="0.6">↑ FIRST LIFT</text>
+    <text x="0" y="-58" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" fill="#1f9a5a" letter-spacing="0.6">↑ First lift</text>
     <text x="0" y="-44" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#111">IA2 exam | 74%</text>
     <text x="0" y="-30" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">named: derivatives of sin(x)</text>
   </g>
@@ -90,15 +90,15 @@
 
   <g transform="translate(845, 158)">
     <circle cx="0" cy="0" r="9" fill="#3ccb86" stroke="#1f9a5a" stroke-width="2"></circle>
-    <line x1="0" y1="-12" x2="0" y2="-26" stroke="#1f9a5a" stroke-width="1"></line>
-    <text x="0" y="-34" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#1f9a5a">92%</text>
-    <text x="-8" y="-50" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">External exam</text>
+    <line x1="0" y1="-12" x2="0" y2="-44" stroke="#1f9a5a" stroke-width="1"></line>
+    <text x="8" y="-52" text-anchor="end" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#1f9a5a">92%</text>
+    <text x="8" y="-68" text-anchor="end" font-family="Poppins, sans-serif" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">External exam</text>
   </g>
 
 
   <line x1="0" y1="395" x2="880" y2="395" stroke="#e6e6e6"></line>
   <g transform="translate(0, 415)">
-    <text x="0" y="0" font-family="Poppins, sans-serif" font-size="9.5" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">THE STUDENT COULD NAME</text>
+    <text x="0" y="0" font-family="Poppins, sans-serif" font-size="9.5" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">The student could name</text>
     <text x="0" y="20" font-family="Poppins, sans-serif" font-size="12" fill="#3a3a3a">the exact questions that cost marks  |  the sub-topic still to lift  |  the practice that closed the gap</text>
   </g>
 </svg>

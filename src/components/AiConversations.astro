@@ -6,14 +6,14 @@
 // and the role is the lens: the assistant reads only what your role already
 // sees. Scripted for this page (no model behind it).
 const atoms = [
-  { name: 'Cultural Assumptions', level: 'Effective' },
-  { name: 'Stylistic Devices', level: 'Suitable' },
+  { name: 'Cultural assumptions', level: 'Effective' },
+  { name: 'Stylistic devices', level: 'Suitable' },
   { name: 'Concept', level: 'Discerning' },
-  { name: 'Aesthetic Features', level: 'Effective' },
-  { name: 'Audience & Purpose', level: 'Effective' },
-  { name: 'Textual Features', level: 'Suitable' },
-  { name: 'Synthesis of Texts', level: 'Effective' },
-  { name: 'Critical Perspective', level: 'Discerning' },
+  { name: 'Aesthetic features', level: 'Effective' },
+  { name: 'Audience & purpose', level: 'Effective' },
+  { name: 'Textual features', level: 'Suitable' },
+  { name: 'Synthesis of texts', level: 'Effective' },
+  { name: 'Critical perspective', level: 'Discerning' },
 ];
 
 const roles = [
@@ -27,8 +27,8 @@ const roles = [
       {
         q: null,
         tag: 'Suggestion',
-        a: 'Stylistic Devices is your one Suitable. The comparative essay in Unit 3 is where Effective tends to first show. Try a 40-minute timed practice.',
-        from: ['Stylistic Devices', 'Cultural Assumptions'],
+        a: 'Stylistic devices is your one Suitable. The comparative essay in Unit 3 is where Effective tends to first show. Try a 40-minute timed practice.',
+        from: ['Stylistic devices', 'Cultural assumptions'],
       },
     ],
   },
@@ -39,18 +39,18 @@ const roles = [
     placeholder: 'Ask about your class, e.g. who moved on cultural assumptions?',
     threads: [
       {
-        q: 'Who moved on Cultural Assumptions since IA1?',
+        q: 'Who moved on Cultural assumptions since IA1?',
         keys: ['cultural', 'moved', 'ia1'],
         tag: 'Pattern',
         a: 'Four students lifted a level since IA1. Two held at Suitable across both tasks, and in both cases the descriptor evidence points at paragraph-level cohesion. The judgements are yours; this is your own marking, read back.',
-        from: ['Cultural Assumptions', 'Textual Features'],
+        from: ['Cultural assumptions', 'Textual features'],
       },
       {
         q: 'What should Tuesday’s lesson lean on?',
         keys: ['lesson', 'tuesday', 'teach', 'focus'],
         tag: 'Pattern',
-        a: 'Stylistic Devices carries the most Suitables in this class, and the same students sit at Effective for Audience & Purpose, so the gap is technique, and the audience awareness to build on is already there.',
-        from: ['Stylistic Devices', 'Audience & Purpose'],
+        a: 'Stylistic devices carries the most Suitables in this class, and the same students sit at Effective for Audience & purpose, so the gap is technique, and the audience awareness to build on is already there.',
+        from: ['Stylistic devices', 'Audience & purpose'],
       },
     ],
   },
@@ -65,14 +65,14 @@ const roles = [
         keys: ['11a', 'concept', 'cohort', 'class'],
         tag: 'Anomaly',
         a: '11A’s Concept distribution sits 1.7 below the cohort norm. Four students are at Adequate where the historical median for this task is Effective. Worth a moderation conversation before publish.',
-        from: ['Concept', 'Critical Perspective'],
+        from: ['Concept', 'Critical perspective'],
       },
       {
         q: 'Where are marks being lost across Year 11?',
         keys: ['lost', 'marks', 'year'],
         tag: 'Anomaly',
-        a: 'Synthesis of Texts costs the most across Year 11 this term: strong openings, thin weaving of the second text. Three classes show the same shape, so it reads as a teaching opportunity, and one class does not, which reads as practice worth sharing.',
-        from: ['Synthesis of Texts', 'Aesthetic Features'],
+        a: 'Synthesis of texts costs the most across Year 11 this term: strong openings, thin weaving of the second text. Three classes show the same shape, so it reads as a teaching opportunity, and one class does not, which reads as practice worth sharing.',
+        from: ['Synthesis of texts', 'Aesthetic features'],
       },
     ],
   },
@@ -86,15 +86,15 @@ const roles = [
         q: 'Did the Term 1 alignment workshop move anything?',
         keys: ['workshop', 'term', 'alignment', 'moved'],
         tag: 'Trend',
-        a: 'Stylistic Devices at Effective is up 18% across the senior English cohort since the Term 1 alignment workshop. Concept lift remains flat, which suggests the next workshop has its subject.',
-        from: ['Stylistic Devices', 'Concept'],
+        a: 'Stylistic devices at Effective is up 18% across the senior English cohort since the Term 1 alignment workshop. Concept lift remains flat, which suggests the next workshop has its subject.',
+        from: ['Stylistic devices', 'Concept'],
       },
       {
         q: 'Which faculty shows the strongest growth this year?',
         keys: ['faculty', 'growth', 'strongest', 'school'],
         tag: 'Trend',
         a: 'English leads on descriptor-level growth this year, and the shape matters more than the rank: the growth concentrates exactly where its faculty ran targeted moderation. The evidence points at the practice, and the practice travels.',
-        from: ['Critical Perspective', 'Synthesis of Texts'],
+        from: ['Critical perspective', 'Synthesis of texts'],
       },
     ],
   },
@@ -133,14 +133,14 @@ const roles = [
       {
         roles.map((r, i) => (
           <div class="mt-4" data-aic-panel={r.key} hidden={i !== 0} data-role-name={r.who}>
-            <p class="font-mono text-[9px]  tracking-[0.12em] text-ink-mute">{r.who.toUpperCase()} | {r.view.toUpperCase()}</p>
+            <p class="font-mono text-[9px]  tracking-[0.12em] text-ink-mute">{r.who} | {r.view}</p>
             {r.pushed && <p class="caption mt-2">{r.intro}</p>}
             <div class="mt-3 flex flex-col gap-3" data-aic-thread>
               {r.threads
                 .filter((t) => r.pushed)
                 .map((t) => (
                   <div class="aic-reply">
-                    <p class="font-mono text-[8px]  tracking-[0.12em] text-ink-mute">{r.view.toUpperCase()} | {t.tag.toUpperCase()}</p>
+                    <p class="font-mono text-[8px]  tracking-[0.12em] text-ink-mute">{r.view} | {t.tag}</p>
                     <p class="aic-hand mt-1.5">“{t.a}”</p>
                     <p class="mt-2 flex flex-wrap items-center gap-1 font-mono text-[8px] text-ink-mute">
                       Drawn from
@@ -208,11 +208,11 @@ const roles = [
 
       const reply = (panel, role, t) => {
         const thread = panel.querySelector('[data-aic-thread]');
-        const view = role.view.toUpperCase();
+        const view = role.view;
         const el = document.createElement('div');
         el.innerHTML =
           (t.q ? `<p class="aic-ask">“${esc(t.q)}”</p>` : '') +
-          `<div class="aic-reply"><p class="font-mono text-[8px]  tracking-[0.12em] text-ink-mute">${view} | ${esc((t.tag || 'Reply').toUpperCase())}</p>` +
+          `<div class="aic-reply"><p class="font-mono text-[8px]  tracking-[0.12em] text-ink-mute">${view} | ${esc(t.tag || 'Reply')}</p>` +
           `<p class="aic-hand mt-1.5">“${esc(t.a)}”</p>` +
           `<p class="mt-2 flex flex-wrap items-center gap-1 font-mono text-[8px] text-ink-mute">Drawn from ${(t.from || [])
             .map((f) => `<span class="aic-atom">${esc(f)}</span>`)
@@ -361,7 +361,6 @@ const roles = [
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 0.06em;
-    text-transform: uppercase;
     padding: 2px 8px;
     border-radius: 999px;
   }

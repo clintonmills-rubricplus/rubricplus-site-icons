@@ -5,15 +5,15 @@
 
   
   <text x="0" y="14" class="v-eyebrow v-eyebrow--green">One descriptor. Three years. Eleven assessments.</text>
-  <text x="0" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#111" letter-spacing="-0.3">Cultural Assumptions. A Year 10 student through senior school.</text>
+  <text x="0" y="38" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" fill="#111" letter-spacing="-0.3">Cultural assumptions. A Year 10 student through senior school.</text>
   <text x="0" y="58" font-family="Poppins, sans-serif" font-size="12" fill="#7a7a7a">English | QCAA syllabus | one student, every piece of assessment they sat against this descriptor.</text>
 
   
   <g>
-    <text x="115" y="135" text-anchor="end" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1">DISCERNING</text>
-    <text x="115" y="205" text-anchor="end" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1">EFFECTIVE</text>
-    <text x="115" y="275" text-anchor="end" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#7a7a7a" letter-spacing="1">SUITABLE</text>
-    <text x="115" y="345" text-anchor="end" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#7a7a7a" letter-spacing="1">ADEQUATE</text>
+    <text x="115" y="135" text-anchor="end" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1">Discerning</text>
+    <text x="115" y="205" text-anchor="end" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1">Effective</text>
+    <text x="115" y="275" text-anchor="end" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#7a7a7a" letter-spacing="1">Suitable</text>
+    <text x="115" y="345" text-anchor="end" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#7a7a7a" letter-spacing="1">Adequate</text>
     <line x1="125" y1="120" x2="125" y2="360" stroke="#e6e6e6"></line>
   </g>
 
@@ -28,9 +28,9 @@
   <line x1="625" y1="100" x2="625" y2="380" stroke="#f0f0f0"></line>
 
   <g>
-    <text x="262" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">YEAR 10  |  3 ASSESSMENTS</text>
-    <text x="505" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">YEAR 11  |  4 ASSESSMENTS</text>
-    <text x="748" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">YEAR 12  |  4 ASSESSMENTS</text>
+    <text x="262" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">Year 10  |  3 assessments</text>
+    <text x="505" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">Year 11  |  4 assessments</text>
+    <text x="748" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">Year 12  |  4 assessments</text>
   </g>
 
   
@@ -68,7 +68,7 @@
     <line x1="0" y1="-10" x2="0" y2="-22" stroke="#7a7a7a" stroke-width="1"></line>
     <text x="0" y="-30" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="10" fill="#111">Comparative essay</text>
     <text x="0" y="-44" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">Y11 | Term 3</text>
-    <text x="0" y="-58" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" fill="#1f9a5a" letter-spacing="0.6">↑ FIRST LIFT</text>
+    <text x="0" y="-58" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" fill="#1f9a5a" letter-spacing="0.6">↑ First lift</text>
   </g>
   <g transform="translate(540, 200)">
     <circle cx="0" cy="0" r="7" fill="#fff" stroke="#3ccb86" stroke-width="2"></circle>
@@ -89,15 +89,15 @@
   </g>
   <g transform="translate(850, 130)">
     <circle cx="0" cy="0" r="9" fill="#3ccb86" stroke="#1f9a5a" stroke-width="2"></circle>
-    <line x1="0" y1="-12" x2="0" y2="-26" stroke="#1f9a5a" stroke-width="1"></line>
-    <text x="0" y="-34" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" fill="#1f9a5a">Discerning</text>
-    <text x="0" y="-48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">External exam | Y12 T4</text>
+    <line x1="0" y1="-12" x2="0" y2="-44" stroke="#1f9a5a" stroke-width="1"></line>
+    <text x="8" y="-52" text-anchor="end" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" fill="#1f9a5a">Discerning</text>
+    <text x="8" y="-66" text-anchor="end" font-family="Poppins, sans-serif" font-size="8.5" fill="#7a7a7a" letter-spacing="0.6">External exam | Y12 T4</text>
   </g>
 
   
   <line x1="0" y1="395" x2="880" y2="395" stroke="#e6e6e6"></line>
   <g transform="translate(0, 415)">
-    <text x="0" y="0" font-family="Poppins, sans-serif" font-size="9.5" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">THE STUDENT CAN NAME</text>
+    <text x="0" y="0" font-family="Poppins, sans-serif" font-size="9.5" font-weight="500" fill="#1f9a5a" letter-spacing="1.4">The student can name</text>
     <text x="0" y="20" font-family="Poppins, sans-serif" font-size="12" fill="#3a3a3a">the assessment that lifted them  |  the descriptor still to lift  |  the practice the evidence says will close the gap</text>
   </g>
 </svg>

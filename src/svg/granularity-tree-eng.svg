@@ -52,7 +52,7 @@
     <path d="M 0,334 C 25,334 25,540 40,540" class="v-rule"></path>
 
 
-    <text x="0" y="74" font-family="Montserrat, sans-serif" font-weight="600" font-size="10.5" fill="#1f9a5a" letter-spacing="0.8">KNOWLEDGE APPLICATION</text>
+    <text x="0" y="74" font-family="Montserrat, sans-serif" font-weight="600" font-size="10.5" fill="#1f9a5a" letter-spacing="0.8">Knowledge application</text>
     <circle cx="60" cy="120" r="20" fill="#e8f9f0" stroke="#3ccb86" stroke-width="2"></circle>
     <text x="60" y="126" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#1f9a5a">8</text>
 
@@ -83,7 +83,7 @@
     </g>
 
 
-    <text x="0" y="288" font-family="Montserrat, sans-serif" font-weight="600" font-size="10.5" fill="#1f9a5a" letter-spacing="0.8">ORGANISATION &amp; DEVELOPMENT</text>
+    <text x="0" y="288" font-family="Montserrat, sans-serif" font-weight="600" font-size="10.5" fill="#1f9a5a" letter-spacing="0.8">Organisation &amp; development</text>
     <circle cx="60" cy="334" r="20" fill="#e8f9f0" stroke="#3ccb86" stroke-width="2"></circle>
     <text x="60" y="340" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#1f9a5a">7</text>
 
@@ -114,7 +114,7 @@
     </g>
 
 
-    <text x="0" y="494" font-family="Montserrat, sans-serif" font-weight="600" font-size="10.5" fill="#1f9a5a" letter-spacing="0.8">TEXTUAL FEATURES</text>
+    <text x="0" y="494" font-family="Montserrat, sans-serif" font-weight="600" font-size="10.5" fill="#1f9a5a" letter-spacing="0.8">Textual features</text>
     <circle cx="60" cy="540" r="20" fill="#e8f9f0" stroke="#3ccb86" stroke-width="2"></circle>
     <text x="60" y="546" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="700" font-size="13" fill="#1f9a5a">6</text>
 
