@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import EvidenceScrolly from '../components/EvidenceScrolly.astro';
+import CreateDemo from '../components/CreateDemo.astro';
+import CreateFromPdfDemo from '../components/CreateFromPdfDemo.astro';
 import MarkingDemo from '../components/MarkingDemo.astro';
 import QuantDemo from '../components/QuantDemo.astro';
 import ReportFlow from '../components/ReportFlow.astro';
@@ -38,9 +40,9 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
     </div>
   </section>
 
-  <!-- Act 1: the teacher marks (interactive, two subjects) -->
+  <!-- Act 1: the teacher creates (interactive, two subjects) -->
   <section class="container-rb pb-8 pt-12 md:pb-12 md:pt-16">
-    <div class="mode-toggle" role="group" aria-label="Choose a subject to mark">
+    <div class="mode-toggle" role="group" aria-label="Choose a subject">
       <button type="button" class="mode-btn" data-mode-btn="qual" aria-pressed="true">
         Senior English | by descriptor
       </button>
@@ -50,20 +52,70 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
     </div>
 
     <div class="mt-8 max-w-2xl" data-mode-qual>
+      <p class="eyebrow">Publisher | the teacher creates</p>
+      <h2 class="mt-3 h-sub">Create Sarah's assessment yourself</h2>
+      <p class="mt-5 body-std">
+        Pick the task and the rubric arrives with it, straight from the pre-loaded QCAA syllabus. Set the dates,
+        save, and the assessment exists with its whole lifecycle scheduled.
+      </p>
+    </div>
+    <div class="mt-8 max-w-2xl" data-mode-quant hidden>
+      <p class="eyebrow">Publisher | the teacher creates</p>
+      <h2 class="mt-3 h-sub">Create Oliver's exam from the PDF</h2>
+      <p class="mt-5 body-std">
+        Drop the exam in and rubric+ reads it: papers, sections, questions, marks, and the syllabus topic behind
+        every question. Nothing to type, and it lands ready to mark.
+      </p>
+    </div>
+
+    <div class="mt-8" data-mode-qual>
+      <div class="demo-frame">
+        <div class="scrolly-chrome">
+          <span class="scrolly-dot"></span>
+          <span class="scrolly-dot"></span>
+          <span class="scrolly-dot"></span>
+          <span class="scrolly-chrome__title">rubric+ Publisher | Create</span>
+        </div>
+        <div class="vt-appbar"></div>
+        <div class="demo-frame__canvas">
+          <CreateDemo />
+        </div>
+      </div>
+    </div>
+    <div class="mt-8" data-mode-quant hidden>
+      <div class="demo-frame">
+        <div class="scrolly-chrome">
+          <span class="scrolly-dot"></span>
+          <span class="scrolly-dot"></span>
+          <span class="scrolly-dot"></span>
+          <span class="scrolly-chrome__title">rubric+ Publisher | Create</span>
+        </div>
+        <div class="vt-appbar"></div>
+        <div class="demo-frame__canvas">
+          <CreateFromPdfDemo />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 2: the teacher marks (interactive, two subjects) -->
+  <section class="container-rb border-t border-rule pb-8 pt-12 md:pb-12 md:pt-16">
+    <div class="max-w-2xl" data-mode-qual>
       <p class="eyebrow">Studio | the teacher marks</p>
       <h2 class="mt-3 h-sub">Mark Sarah's essay yourself</h2>
       <p class="mt-5 body-std">
-        Tick the level that fits on each criterion, the way Ms Smith would. The mark and the grade build themselves
-        as you go. Change any level and the result below recalculates.
+        The ISMG you just created, ready to mark. Tick the level that fits on each criterion, the way Ms Smith
+        would. The mark and the grade build themselves as you go. Change any level and the result below
+        recalculates.
       </p>
     </div>
     <div class="mt-8 max-w-2xl" data-mode-quant hidden>
       <p class="eyebrow">Studio | the teacher marks</p>
       <h2 class="mt-3 h-sub">Mark Oliver's Methods exam yourself</h2>
       <p class="mt-5 body-std">
-        Every question opens at full marks. Drag down the ones where Oliver lost them, the way a marker actually
-        works. The familiarity mix totals itself, and the matching descriptor on the curriculum rubric lights up as
-        the mark moves.
+        The exam you just dropped in, ready to mark. Every question opens at full marks. Drag down the ones where
+        Oliver lost them, the way a marker actually works. The familiarity mix totals itself, and the matching
+        descriptor on the curriculum rubric lights up as the mark moves.
       </p>
     </div>
 

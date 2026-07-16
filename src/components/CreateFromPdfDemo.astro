@@ -1,0 +1,238 @@
+---
+// Create Oliver's exam from the PDF, the way the platform truthfully does
+// it: drop the paper in, and rubric+ reads it — sections, questions, marks,
+// and the syllabus topic behind every question. The steps name what happens,
+// never how. The drafted paper is the exact exam the visitor marks with the
+// sliders in the next section (Paper 1, Q1–12, 60 marks).
+const steps = [
+  'Saving your PDF to rubric+',
+  'Reading the assessment paper',
+  'Identifying papers, sections and questions',
+  'Extracting marks and structure',
+  'Mapping each question to your syllabus topics',
+  'Drafting the assessment in the builder',
+];
+const questions = [
+  { n: 1, marks: 3, topic: 'Anti-derivatives', fam: 'SF' },
+  { n: 2, marks: 3, topic: 'Exponential derivatives', fam: 'SF' },
+  { n: 3, marks: 4, topic: 'Chain rule', fam: 'SF' },
+  { n: 4, marks: 4, topic: 'Trigonometric derivatives', fam: 'SF' },
+  { n: 5, marks: 4, topic: 'Second derivative test', fam: 'SF' },
+  { n: 6, marks: 5, topic: 'Product rule', fam: 'SF' },
+  { n: 7, marks: 6, topic: 'Expected value', fam: 'SF' },
+  { n: 8, marks: 7, topic: 'Binomial distribution', fam: 'SF' },
+  { n: 9, marks: 5, topic: 'Quotient rule', fam: 'CF' },
+  { n: 10, marks: 7, topic: 'Equations with base e', fam: 'CF' },
+  { n: 11, marks: 5, topic: 'Combinations of rules', fam: 'CU' },
+  { n: 12, marks: 7, topic: 'Exponential modelling', fam: 'CU' },
+];
+---
+
+<div class="cfp vt-card" data-cfp>
+  <div class="flex items-center justify-between gap-2">
+    <p class="font-body text-[15px] font-medium text-ink">Create Assessment from PDF</p>
+    <span class="vt-chip">Mathematical Methods (MAM) (2025) | Year 11</span>
+  </div>
+  <p class="mt-1 font-body text-[9.5px] text-ink-mute">Drop the exam in and rubric+ reads it. Nothing to type.</p>
+
+  <!-- Stage: drop -->
+  <div data-cfp-stage="drop">
+    <div class="cfp-zone mt-4" data-cfp-zone role="button" tabindex="0" aria-label="Drop the exam PDF">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2e9e52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><rect x="4" y="17" width="16" height="4" rx="1.5" />
+      </svg>
+      <p class="mt-2 font-body text-[11px] font-medium text-ink">Drop the exam here, or click to use ours</p>
+      <p class="font-body text-[8.5px] text-ink-mute">PDF files only</p>
+    </div>
+    <button type="button" class="cfp-file mt-3" data-cfp-file>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      11 MAM FEA4 2025.pdf <span class="text-ink-mute">| 1.2 MB | try it</span>
+    </button>
+  </div>
+
+  <!-- Stage: processing -->
+  <div data-cfp-stage="steps" hidden>
+    <p class="mt-4 font-body text-[10.5px] font-medium text-ink">Reading 11 MAM FEA4 2025.pdf</p>
+    <div class="mt-2">
+      {
+        steps.map((st, i) => (
+          <div class="flex items-center gap-2.5 py-1.5" data-cfp-step={i}>
+            <span class="cfp-dot" aria-hidden="true" />
+            <span class="font-body text-[10.5px] text-ink-mute">{st}</span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Stage: drafted -->
+  <div data-cfp-stage="done" hidden>
+    <div class="cfp-done mt-4">
+      <p class="font-body text-[11px] font-semibold text-green-deep">✓ 11 MAM FEA4 2025 drafted | Paper 1 | 12 questions | 60 marks</p>
+      <p class="mt-1 font-body text-[10px] text-ink-soft">Every question carries its marks and the syllabus topic it tests. It is the exam you mark Oliver on, just below.</p>
+    </div>
+    <div class="mt-3 grid grid-cols-[28px_minmax(0,1fr)_44px_34px] gap-x-2 border-b border-rule pb-1 font-body text-[8px] font-semibold text-ink-mute">
+      <span>Q</span><span>Syllabus topic</span><span class="text-right">Marks</span><span class="text-right">Type</span>
+    </div>
+    {
+      questions.map((q) => (
+        <div class="grid grid-cols-[28px_minmax(0,1fr)_44px_34px] items-center gap-x-2 border-b border-rule-soft py-[3px] font-body text-[9.5px] text-ink-soft">
+          <span class="font-medium text-ink">Q{q.n}</span>
+          <span class="truncate">{q.topic}</span>
+          <span class="text-right">{q.marks}</span>
+          <span class={`cfp-fam cfp-fam--${q.fam.toLowerCase()} text-right`}>{q.fam}</span>
+        </div>
+      ))
+    }
+    <div class="mt-3 flex items-center gap-3">
+      <span class="font-body text-[9px] text-ink-mute">One pass. In the platform this is about two minutes.</span>
+      <button type="button" class="cfp-again" data-cfp-again>Run it again</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cfp {
+    max-width: 720px;
+  }
+  .cfp-zone {
+    border: 2px dashed #bdbdbd;
+    border-radius: 12px;
+    padding: 26px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .cfp-zone:hover,
+  .cfp-zone.is-over {
+    border-color: var(--color-green);
+    background: color-mix(in srgb, var(--color-green) 6%, #fff);
+  }
+  .cfp-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 9.5px;
+    color: var(--color-ink);
+    padding: 5px 12px;
+    cursor: grab;
+    box-shadow: var(--shadow-xs);
+  }
+  .cfp-file:hover {
+    border-color: var(--color-green);
+  }
+  .cfp-dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #cfcfcf;
+  }
+  [data-cfp-step].is-doing .cfp-dot {
+    border-color: var(--color-green);
+    border-top-color: transparent;
+    animation: cfp-spin 0.8s linear infinite;
+  }
+  [data-cfp-step].is-done .cfp-dot {
+    border-color: var(--color-green);
+    background: var(--color-green);
+  }
+  [data-cfp-step].is-doing > span:last-child,
+  [data-cfp-step].is-done > span:last-child {
+    color: var(--color-ink);
+  }
+  @keyframes cfp-spin {
+    to { transform: rotate(360deg); }
+  }
+  .cfp-done {
+    border: 1px solid color-mix(in srgb, var(--color-green) 45%, var(--color-rule));
+    border-radius: 8px;
+    background: var(--color-green-soft);
+    padding: 10px 14px;
+  }
+  .cfp-fam {
+    font-size: 8px;
+    font-weight: 700;
+  }
+  .cfp-fam--sf { color: #2f6b43; }
+  .cfp-fam--cf { color: var(--color-green-deep); }
+  .cfp-fam--cu { color: #9a6a14; }
+  .cfp-again {
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: none;
+    font-family: var(--font-body);
+    font-size: 9px;
+    color: var(--color-ink-soft);
+    padding: 3px 10px;
+    cursor: pointer;
+  }
+  .cfp-again:hover {
+    border-color: var(--color-green);
+    color: var(--color-ink);
+  }
+</style>
+
+<script>
+  function wireCreatePdf() {
+    document.querySelectorAll('[data-cfp]').forEach((root) => {
+      if ((root as HTMLElement).dataset.wired) return;
+      (root as HTMLElement).dataset.wired = '1';
+      const stage = (k: string) =>
+        root.querySelectorAll('[data-cfp-stage]').forEach((s) => ((s as HTMLElement).hidden = (s as HTMLElement).dataset.cfpStage !== k));
+      const stepEls = [...root.querySelectorAll('[data-cfp-step]')];
+      let timer: ReturnType<typeof setInterval> | null = null;
+
+      const run = () => {
+        stage('steps');
+        stepEls.forEach((el) => el.classList.remove('is-doing', 'is-done'));
+        let i = 0;
+        stepEls[0].classList.add('is-doing');
+        timer = setInterval(() => {
+          stepEls[i].classList.remove('is-doing');
+          stepEls[i].classList.add('is-done');
+          i++;
+          if (i >= stepEls.length) {
+            if (timer) clearInterval(timer);
+            timer = null;
+            setTimeout(() => stage('done'), 500);
+            return;
+          }
+          stepEls[i].classList.add('is-doing');
+        }, 850);
+      };
+
+      const zone = root.querySelector('[data-cfp-zone]') as HTMLElement;
+      zone.addEventListener('click', run);
+      zone.addEventListener('keydown', (e) => {
+        if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
+          e.preventDefault();
+          run();
+        }
+      });
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        zone.classList.add('is-over');
+      });
+      zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('is-over');
+        run();
+      });
+      const file = root.querySelector('[data-cfp-file]') as HTMLElement;
+      file.addEventListener('click', run);
+      file.setAttribute('draggable', 'true');
+      file.addEventListener('dragstart', (e) => {
+        (e as DragEvent).dataTransfer?.setData('text/plain', '11 MAM FEA4 2025.pdf');
+      });
+      root.querySelector('[data-cfp-again]')?.addEventListener('click', () => stage('drop'));
+    });
+  }
+  wireCreatePdf();
+  document.addEventListener('astro:after-swap', wireCreatePdf);
+</script>

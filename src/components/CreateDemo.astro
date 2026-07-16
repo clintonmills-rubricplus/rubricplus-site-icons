@@ -1,0 +1,235 @@
+---
+// Create Sarah's assessment, the way the platform truthfully does it: pick
+// the task, and the rubric arrives with it from the pre-loaded QCAA
+// syllabus. The ISMG this form produces is the exact one the visitor marks
+// Sarah on in the next section (KA 9, OD 8, TF 8 — 25 marks).
+const tasks = [
+  {
+    key: 'ia1',
+    name: 'IA1 | Examination — analytical written response',
+    tech: 'Examination',
+  },
+  {
+    key: 'ia2',
+    name: 'IA2 | Imaginative written response',
+    tech: 'Written response',
+  },
+  {
+    key: 'ia3',
+    name: 'IA3 | Examination — imaginative written response',
+    tech: 'Examination',
+  },
+];
+const criteria = [
+  ['Knowledge application', 9],
+  ['Organisation and development', 8],
+  ['Textual features', 8],
+];
+---
+
+<div class="cd vt-card" data-cd>
+  <div class="flex items-center justify-between gap-2">
+    <p class="font-body text-[15px] font-medium text-ink">Create Assessment</p>
+    <span class="vt-chip">English (ENG) (2025) | Year 12</span>
+  </div>
+  <p class="mt-1 font-body text-[9.5px] text-ink-mute">The syllabus and its rubrics are already loaded. Pick the task and the rest arrives.</p>
+
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    <label class="cd-field sm:col-span-2">
+      <span>Assessment task</span>
+      <select data-cd-task>
+        <option value="">Choose the task…</option>
+        {tasks.map((t) => <option value={t.key}>{t.name}</option>)}
+      </select>
+    </label>
+
+    <div class="cd-rubric sm:col-span-2" data-cd-rubric hidden>
+      <p class="font-body text-[9px] text-ink-mute">Rubric | pre-loaded from the QCAA syllabus</p>
+      {
+        criteria.map(([name, max]) => (
+          <div class="mt-1.5 flex items-center justify-between gap-2 border-b border-rule-soft pb-1.5">
+            <span class="font-body text-[10.5px] text-ink">{name}</span>
+            <span class="font-body text-[10px] text-ink-mute">{max} marks</span>
+          </div>
+        ))
+      }
+      <div class="mt-1.5 flex items-center justify-between gap-2">
+        <span class="font-body text-[10.5px] font-semibold text-ink">Total</span>
+        <span class="font-body text-[10px] font-semibold text-ink">25 marks</span>
+      </div>
+    </div>
+
+    <label class="cd-field" data-cd-after hidden>
+      <span>Technique</span>
+      <input type="text" data-cd-tech value="" readonly />
+    </label>
+    <label class="cd-field" data-cd-after hidden>
+      <span>Marks</span>
+      <input type="text" value="25" readonly />
+    </label>
+
+    <label class="cd-field" data-cd-after hidden>
+      <span>Open date</span>
+      <input type="text" value="13/07/2026" />
+    </label>
+    <label class="cd-field" data-cd-after hidden>
+      <span>Due date</span>
+      <input type="text" value="14/08/2026" />
+    </label>
+    <label class="cd-field" data-cd-after hidden>
+      <span>Marking due</span>
+      <input type="text" value="28/08/2026" />
+    </label>
+    <label class="cd-field" data-cd-after hidden>
+      <span>Publish date</span>
+      <input type="text" value="04/09/2026" />
+    </label>
+
+    <label class="cd-switchrow sm:col-span-2" data-cd-after hidden>
+      <input type="checkbox" checked data-cd-vary />
+      <span class="cd-switch" aria-hidden="true"></span>
+      <span class="font-body text-[10.5px] text-ink-soft">Enable marker to vary a section score, within the band</span>
+    </label>
+  </div>
+
+  <div class="mt-4 flex items-center gap-3" data-cd-after hidden>
+    <button type="button" class="cd-save" data-cd-save>Save assessment</button>
+    <span class="font-body text-[9px] text-ink-mute">In the platform this whole form is about two minutes.</span>
+  </div>
+
+  <div class="cd-done mt-4" data-cd-done hidden>
+    <p class="font-body text-[11px] font-semibold text-green-deep">✓ 12 ENG IA2 2026 exists</p>
+    <p class="mt-1 font-body text-[10px] text-ink-soft">
+      The whole lifecycle is scheduled, and the ISMG is ready. It is the one you mark Sarah on, just below.
+    </p>
+  </div>
+</div>
+
+<style>
+  .cd {
+    max-width: 720px;
+  }
+  .cd-field {
+    display: block;
+  }
+  .cd-field span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 8.5px;
+    color: var(--color-ink-mute);
+    margin-bottom: 3px;
+  }
+  .cd-field select,
+  .cd-field input {
+    width: 100%;
+    border: 1px solid #bdbdbd;
+    border-radius: 6px;
+    background: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 11px;
+    color: var(--color-ink);
+    padding: 7px 10px;
+  }
+  .cd-field select:focus,
+  .cd-field input:focus {
+    outline: none;
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 1px var(--color-green);
+  }
+  .cd-rubric {
+    border: 1px solid var(--color-rule);
+    border-radius: 8px;
+    background: var(--color-paper-warm);
+    padding: 10px 12px;
+  }
+  .cd-switchrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .cd-switchrow input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cd-switch {
+    flex: none;
+    width: 30px;
+    height: 16px;
+    border-radius: 999px;
+    background: #bdbdbd;
+    position: relative;
+    transition: background 0.15s;
+  }
+  .cd-switch::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    transition: left 0.15s;
+  }
+  .cd-switchrow input:checked + .cd-switch {
+    background: var(--color-green);
+  }
+  .cd-switchrow input:checked + .cd-switch::after {
+    left: 16px;
+  }
+  .cd-save {
+    border: 0;
+    border-radius: 6px;
+    background: var(--color-green);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  .cd-save:hover {
+    background: var(--color-green-deep);
+  }
+  .cd-done {
+    border: 1px solid color-mix(in srgb, var(--color-green) 45%, var(--color-rule));
+    border-radius: 8px;
+    background: var(--color-green-soft);
+    padding: 10px 14px;
+  }
+</style>
+
+<script>
+  const TECH: Record<string, string> = {
+    ia1: 'Examination',
+    ia2: 'Written response',
+    ia3: 'Examination',
+  };
+  function wireCreate() {
+    document.querySelectorAll('[data-cd]').forEach((root) => {
+      if ((root as HTMLElement).dataset.wired) return;
+      (root as HTMLElement).dataset.wired = '1';
+      const task = root.querySelector('[data-cd-task]') as HTMLSelectElement;
+      const rubric = root.querySelector('[data-cd-rubric]') as HTMLElement;
+      const after = root.querySelectorAll('[data-cd-after]');
+      const tech = root.querySelector('[data-cd-tech]') as HTMLInputElement;
+      const done = root.querySelector('[data-cd-done]') as HTMLElement;
+      task.addEventListener('change', () => {
+        const on = Boolean(task.value);
+        rubric.hidden = !on;
+        after.forEach((el) => ((el as HTMLElement).hidden = !on));
+        done.hidden = true;
+        if (on && tech) tech.value = TECH[task.value] || 'Written response';
+      });
+      root.querySelector('[data-cd-save]')?.addEventListener('click', () => {
+        done.hidden = false;
+        done.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    });
+  }
+  wireCreate();
+  document.addEventListener('astro:after-swap', wireCreate);
+</script>
