@@ -1,0 +1,222 @@
+---
+// Journey, made interactive: drag any subject score and the estimated ATAR
+// band, the margin to target and every status chip recalculate on the spot —
+// because every mark a teacher gives feeds the estimate.
+// Targets and the status bands mirror the real Journey screen; the estimate
+// itself is illustrative (the platform estimates from prior-year state data).
+const subjects = [
+  { key: 'acc', name: 'Accounting', score: 100, target: 97 },
+  { key: 'eng', name: 'English', score: 95, target: 92 },
+  { key: 'leg', name: 'Legal Studies', score: 100, target: 97 },
+  { key: 'eco', name: 'Economics', score: 97, target: 95 },
+  { key: 'sor', name: 'Study of Religion', score: 100, target: 98 },
+  { key: 'mam', name: 'Mathematical Methods', score: 88, target: 90 },
+];
+---
+
+<div class="jd overflow-hidden rounded-xl border border-rule bg-paper" data-jd data-atar-target="97.15">
+  <div class="flex items-center gap-2 border-b border-rule bg-paper-warm px-4 py-2.5">
+    <span class="h-2.5 w-2.5 rounded-full bg-[#ec6a5e]/70"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-[#f4bf4f]/70"></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-[#61c454]/70"></span>
+    <span class="mx-auto inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper px-3 py-1 font-mono text-[10px]  tracking-wider text-ink-mute">
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" class="text-green-deep">
+        <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+        <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+      </svg>
+      rubric+ Journey
+    </span>
+    <span class="w-[42px]"></span>
+  </div>
+
+  <div class="p-5">
+    <div class="flex items-baseline justify-between gap-2">
+      <p class="font-body text-[13px] font-bold text-ink">Sarah | Year 12</p>
+      <span class="font-mono text-[8px]  tracking-wider text-ink-mute">Estimated ATAR attained</span>
+    </div>
+
+    <div class="mt-3 flex flex-wrap items-center gap-3">
+      <p class="font-display text-[34px] font-extrabold leading-none tracking-[-0.02em] text-ink" style="font-variant-numeric: tabular-nums">
+        <span data-jd-est>95–98</span>
+      </p>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="jd-chip">ATAR target 97.15</span>
+        <span class="jd-chip is-behind" data-jd-margin>To make up | 0.7</span>
+      </div>
+    </div>
+
+    <div class="mt-5 flex flex-col gap-2.5">
+      {
+        subjects.map((s) => (
+          <div class="jd-row group/jd relative" data-jd-row data-target={s.target}>
+            <div class="flex items-center gap-2">
+              <span class="w-[96px] flex-none truncate text-[11px] text-ink-soft sm:w-[118px]">{s.name}</span>
+              <span class="relative min-w-0 flex-1">
+                <input type="range" min="50" max="100" step="1" value={s.score} aria-label={`${s.name} score, target ${s.target}`} />
+                <span class="jd-tick" style={`left:${((s.target - 50) / 50) * 100}%`} aria-hidden="true" />
+              </span>
+              <b class="w-7 flex-none text-right font-mono text-[11px] font-bold text-ink" data-jd-val style="font-variant-numeric: tabular-nums">{s.score}</b>
+              <span class="jd-status hidden w-[86px] flex-none sm:block" data-jd-status>On track</span>
+            </div>
+            <div class="pointer-events-none absolute bottom-full left-[40%] z-10 mb-1 hidden -translate-x-1/2 rounded-md bg-ink px-2.5 py-1.5 group-hover/jd:block">
+              <p class="whitespace-nowrap font-mono text-[7.5px] text-white/80">
+                Score <b class="text-white" data-jd-tip-score>{s.score}</b> | Target {s.target}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[7.5px] text-ink-soft">
+      <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] bg-[#3ccb86]"></span>Above and beyond</span>
+      <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] bg-[#c9c9c9]"></span>On track</span>
+      <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] bg-[#f0c250]"></span>Needs focus</span>
+      <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] bg-[#e8776a]"></span>Needs attention</span>
+      <span class="flex items-center gap-1.5"><span class="inline-block h-3 w-[2px] rounded bg-ink"></span>Target</span>
+    </div>
+
+    <p class="mt-4 border-t border-rule pt-3 text-[12px] leading-relaxed text-ink-soft">
+      Drag a subject and watch the estimate move. Every mark a teacher gives feeds the calculation.
+    </p>
+    <p class="mt-2 font-mono text-[8px]  tracking-wider text-ink-mute">
+      Illustrative | the platform estimates from prior-year state results data
+    </p>
+  </div>
+</div>
+
+<style>
+  .jd-chip {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-ink-soft);
+    background: var(--color-rule-soft);
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .jd-chip.is-good {
+    background: var(--color-green-soft);
+    border-color: transparent;
+    color: var(--color-green-deep);
+  }
+  .jd-chip.is-behind {
+    background: #faf3df;
+    border-color: transparent;
+    color: #a97a1f;
+  }
+  .jd-status {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-mute);
+    text-align: left;
+  }
+  .jd-tick {
+    position: absolute;
+    top: 50%;
+    width: 2px;
+    height: 12px;
+    transform: translate(-1px, -50%);
+    border-radius: 2px;
+    background: var(--color-ink);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .jd input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background:
+      linear-gradient(var(--jd-fill, #c9c9c9), var(--jd-fill, #c9c9c9)) no-repeat 0 0 / var(--jd-pct, 50%) 100%,
+      var(--color-rule-soft);
+    outline-offset: 3px;
+    cursor: pointer;
+  }
+  .jd input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--jd-fill, #c9c9c9);
+    border: 2px solid var(--color-paper);
+    box-shadow: 0 0 0 1px var(--color-rule);
+  }
+  .jd input[type='range']::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--jd-fill, #c9c9c9);
+    border: 2px solid var(--color-paper);
+    box-shadow: 0 0 0 1px var(--color-rule);
+  }
+</style>
+
+<script>
+  function wireJourney() {
+    document.querySelectorAll('[data-jd]').forEach((root) => {
+      if ((root as HTMLElement).dataset.wired) return;
+      (root as HTMLElement).dataset.wired = '1';
+      const atarTarget = Number((root as HTMLElement).dataset.atarTarget || 97.15);
+
+      const statusFor = (d: number) =>
+        d >= 3
+          ? { name: 'Above and beyond', colour: '#3ccb86' }
+          : d >= -3
+            ? { name: 'On track', colour: '#c9c9c9' }
+            : d >= -8
+              ? { name: 'Needs focus', colour: '#f0c250' }
+              : { name: 'Needs attention', colour: '#e8776a' };
+
+      const rows = [...root.querySelectorAll('[data-jd-row]')];
+
+      const paintRow = (row: Element) => {
+        const input = row.querySelector('input[type="range"]') as HTMLInputElement;
+        const target = Number((row as HTMLElement).dataset.target);
+        const score = Number(input.value);
+        const s = statusFor(score - target);
+        input.style.setProperty('--jd-pct', `${((score - 50) / 50) * 100}%`);
+        input.style.setProperty('--jd-fill', s.colour);
+        const val = row.querySelector('[data-jd-val]');
+        if (val) val.textContent = String(score);
+        const st = row.querySelector('[data-jd-status]') as HTMLElement | null;
+        if (st) {
+          st.textContent = s.name;
+          st.style.color = s.colour === '#c9c9c9' ? 'var(--color-ink-mute)' : s.colour;
+        }
+        const tip = row.querySelector('[data-jd-tip-score]');
+        if (tip) tip.textContent = String(score);
+        return score;
+      };
+
+      const recalc = () => {
+        const scores = rows.map(paintRow);
+        const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+        const lo = Math.min(99, Math.max(30, Math.round(avg) - 2));
+        const hi = Math.min(99.95, Math.round(avg) + 1);
+        const est = root.querySelector('[data-jd-est]');
+        if (est) est.textContent = `${lo}–${hi === 99.95 ? '99.95' : hi}`;
+        const mid = (lo + (hi === 99.95 ? 99.95 : hi)) / 2;
+        const diff = mid - atarTarget;
+        const margin = root.querySelector('[data-jd-margin]') as HTMLElement | null;
+        if (margin) {
+          margin.textContent = diff >= 0 ? `Marks in hand | +${diff.toFixed(1)}` : `To make up | ${Math.abs(diff).toFixed(1)}`;
+          margin.classList.toggle('is-good', diff >= 0);
+          margin.classList.toggle('is-behind', diff < 0);
+        }
+      };
+
+      rows.forEach((row) => {
+        const input = row.querySelector('input[type="range"]');
+        input?.addEventListener('input', recalc);
+      });
+      recalc();
+    });
+  }
+  wireJourney();
+  document.addEventListener('astro:after-swap', wireJourney);
+</script>

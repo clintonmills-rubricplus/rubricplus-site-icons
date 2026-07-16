@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ScreenFrame from '../components/ScreenFrame.astro';
 import SceneFrame from '../components/SceneFrame.astro';
+import JourneyDemo from '../components/JourneyDemo.astro';
 import aiRaw from '../svg/ai-context.svg?raw';
 
 const aiContext = aiRaw
@@ -170,6 +171,8 @@ const marked = views.map((v) => {
                 <SceneFrame label="Studio | by descriptor" scene={0} />
                 <SceneFrame label="Studio | by question" scene={13} />
               </div>
+            ) : v.name === 'Journey' ? (
+              <JourneyDemo />
             ) : realShot[v.name] ? (
               <ScreenFrame view={v.name} who={v.who} caption={v.shotCaption || v.caption} src={realShot[v.name]} zoomable />
             ) : (
