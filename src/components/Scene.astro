@@ -67,6 +67,21 @@ const subjects = [
   { name: 'Science', val: '+1%', dist: [20, 34, 30, 12, 4] },
 ];
 const distBands = ['A', 'B', 'C', 'D', 'E'];
+// Scene 14: Performance vs. Cohort (Discovery) — Sarah's score beside the course
+// average and the top score, per descriptor strand, plain-English names from the
+// ISMG (the same nine as the landing page's granularity tree). Values are /3.0.
+const pvc = [
+  { name: 'Creation of perspectives', my: 2.7, avg: 2.1, max: 3.0 },
+  { name: 'Cultural assumptions', my: 2.8, avg: 2.0, max: 3.0 },
+  { name: 'Aesthetic features', my: 2.3, avg: 2.0, max: 2.7 },
+  { name: 'Patterns & conventions', my: 2.7, avg: 2.2, max: 3.0 },
+  { name: 'Selection & synthesis', my: 2.7, avg: 2.1, max: 3.0 },
+  { name: 'Organisation & sequencing', my: 2.3, avg: 2.0, max: 2.7 },
+  { name: 'Language choices', my: 2.0, avg: 2.1, max: 2.7 },
+  { name: 'Grammar & structures', my: 1.7, avg: 2.0, max: 2.7 },
+  { name: 'Written features', my: 2.0, avg: 1.9, max: 2.7 },
+];
+
 // Levels are judgements, so the growth line is a staircase: hold the level,
 // rise at the assessment that lifted it, every dot ON a band line (24/65/106/150).
 const arcPts = '12,150 116,150 116,106 220,106 220,65 292,65 292,24';
@@ -600,6 +615,53 @@ const qFams = [
         ))}
       </div>
       <p class="mt-auto pt-3 font-mono text-[8.5px]  tracking-wider text-ink-mute">One slider per question, the total builds itself</p>
+    </div>
+  )
+}
+
+{
+  index === 14 && (
+    <div class="flex h-full flex-col">
+      <div class="flex items-baseline justify-between gap-2">
+        <p class="font-body text-[13px] font-bold text-ink">Sarah | English</p>
+        <span class="font-mono text-[8px]  tracking-wider text-ink-mute">Performance vs. Cohort</span>
+      </div>
+      <p class="mt-1 font-mono text-[8px] text-ink-mute">My score, the course average and the top score, per descriptor</p>
+      <div class="relative mt-5" style="height:130px">
+        {[0, 33.3, 66.6].map((t) => (
+          <div class="absolute inset-x-0 border-t border-rule-soft" style={`top:${t}%`} />
+        ))}
+        <div class="absolute inset-0 flex items-end gap-[9px]">
+          {pvc.map((d) => (
+            <div class="group/pvc relative flex h-full flex-1 items-end justify-center gap-[2px]">
+              <div class="w-[6px] rounded-t-[2px] bg-green-deep" style={`height:${Math.round((d.my / 3) * 100)}%`} />
+              <div class="w-[6px] rounded-t-[2px] bg-[#c9c9c9]" style={`height:${Math.round((d.avg / 3) * 100)}%`} />
+              <div class="w-[6px] rounded-t-[2px] bg-[#f0c250]" style={`height:${Math.round((d.max / 3) * 100)}%`} />
+              <div class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden w-max -translate-x-1/2 rounded-md bg-ink px-2.5 py-1.5 text-left group-hover/pvc:block">
+                <p class="font-body text-[9px] font-semibold leading-tight text-white">{d.name}</p>
+                <p class="mt-0.5 font-mono text-[7.5px] text-white/75">
+                  My {d.my.toFixed(1)} | Course {d.avg.toFixed(1)} | Max {d.max.toFixed(1)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="flex gap-[9px] border-t border-rule pt-1" style="height:56px">
+        {pvc.map((d) => (
+          <div class="relative flex-1">
+            <span class="absolute right-1/2 top-0 origin-top-right -rotate-[34deg] whitespace-nowrap font-mono text-[6.8px] text-ink-mute">
+              {d.name}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="flex items-center justify-center gap-4 font-mono text-[7.5px] text-ink-soft">
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] bg-green-deep" />My Score</span>
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] bg-[#c9c9c9]" />Course Average</span>
+        <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-[2px] bg-[#f0c250]" />Max Score</span>
+      </div>
+      <p class="mt-auto pt-3 font-mono text-[8.5px]  tracking-wider text-ink-mute">Hover a descriptor for the numbers</p>
     </div>
   )
 }
