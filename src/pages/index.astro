@@ -4,7 +4,6 @@ import CtaBand from '../components/CtaBand.astro';
 import { VIEWS } from '../consts';
 import granularityRaw from '../svg/granularity-tree.svg?raw';
 import ReportingLifecycle from '../components/ReportingLifecycle.astro';
-import ScreenFrame from '../components/ScreenFrame.astro';
 import FAQ from '../components/FAQ.astro';
 
 const granularityTree = granularityRaw.replace(/<\?xml[\s\S]*?\?>/, '');
@@ -56,17 +55,18 @@ const isToken = (v: string) => v.startsWith('{{');
       </div>
       <div class="relative lg:pl-2">
         <div class="aura -inset-8 sm:-inset-12"></div>
-        <div class="rb-shot relative z-10">
-          <ScreenFrame
-            view="Studio"
-            who="Teachers"
-            caption="Marking against the descriptors, criterion by criterion."
-            src="/screens/marking.png"
-            eager
+        <!-- The hero is the relationship; the chips are the same judgement arriving
+             with each person. People carry the frame, the product stays behind them. -->
+        <figure class="rb-shot relative z-10 mx-auto max-w-[430px]">
+          <img
+            src="/photos/who-its-for/frame2-teacher.webp"
+            alt="Ava explaining her thinking while her teacher listens"
+            fetchpriority="high"
+            class="aspect-[4/5] w-full rounded-2xl object-cover shadow-[var(--shadow-lg)]"
           />
-        </div>
+        </figure>
         <div
-          class="absolute bottom-16 -left-4 z-20 hidden rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:block"
+          class="absolute -left-2 top-10 z-20 hidden rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:block"
         >
           <p class="font-mono text-[9px]  tracking-[0.14em] text-ink-mute">Verified by the teacher</p>
           <p class="mt-1.5 flex items-center gap-2 font-display text-[13px] font-bold text-ink">
@@ -75,6 +75,18 @@ const isToken = (v: string) => v.startsWith('{{');
             </span>
             Cultural assumptions | A
           </p>
+        </div>
+        <div
+          class="absolute bottom-20 -left-4 z-20 hidden rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:block"
+        >
+          <p class="font-mono text-[9px]  tracking-[0.14em] text-ink-mute">The student sees</p>
+          <p class="mt-1.5 font-display text-[13px] font-bold text-ink">Next focus | textual features</p>
+        </div>
+        <div
+          class="absolute -right-2 top-1/2 z-20 hidden rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] md:block"
+        >
+          <p class="font-mono text-[9px]  tracking-[0.14em] text-ink-mute">Home sees</p>
+          <p class="mt-1.5 font-display text-[13px] font-bold text-ink">Something to ask tonight</p>
         </div>
       </div>
     </div>
@@ -180,8 +192,8 @@ const isToken = (v: string) => v.startsWith('{{');
         </p>
       </div>
       <img
-        src="/photos/who-its-for/frame2-teacher.webp"
-        alt="Ava explaining her thinking while her teacher listens"
+        src="/photos/who-its-for/frame5-home.webp"
+        alt="Ava and her mum talking at the kitchen table in the evening"
         loading="lazy"
         class="mx-auto aspect-[4/5] w-full max-w-[300px] rounded-xl object-cover shadow-sm"
       />
