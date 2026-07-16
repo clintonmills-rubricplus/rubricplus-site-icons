@@ -3,10 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { VIEWS } from '../consts';
 import granularityRaw from '../svg/granularity-tree.svg?raw';
+import granularityEngRaw from '../svg/granularity-tree-eng.svg?raw';
 import ReportingLifecycle from '../components/ReportingLifecycle.astro';
 import FAQ from '../components/FAQ.astro';
 
 const granularityTree = granularityRaw.replace(/<\?xml[\s\S]*?\?>/, '');
+const granularityTreeEng = granularityEngRaw.replace(/<\?xml[\s\S]*?\?>/, '');
 
 // Three curriculums, one body of evidence. Figures sourced from the build
 // workspace on 13 Jul 2026: built and QA-clean, NOT yet confirmed live in the
@@ -60,12 +62,12 @@ const isToken = (v: string) => v.startsWith('{{');
              carry the frame, the product stays behind them. -->
         <div class="relative z-20 mb-4 flex justify-center">
           <div class="inline-flex gap-0.5 rounded-full border border-rule bg-paper p-1 shadow-sm" role="group" aria-label="Choose a subject">
-            <button type="button" class="hero-pill is-active" data-hero-subject="eng" aria-pressed="true">English</button>
-            <button type="button" class="hero-pill" data-hero-subject="math" aria-pressed="false">Maths</button>
+            <button type="button" class="hero-pill is-active" data-subject-btn="eng" aria-pressed="true">English</button>
+            <button type="button" class="hero-pill" data-subject-btn="math" aria-pressed="false">Maths</button>
           </div>
         </div>
 
-        <div class="relative" data-hero-panel="eng">
+        <div class="relative" data-subject-panel="eng">
           <figure class="rb-shot relative z-10 mx-auto max-w-[430px]">
             <img
               src="/photos/who-its-for/frame2-teacher.webp"
@@ -97,7 +99,7 @@ const isToken = (v: string) => v.startsWith('{{');
           </div>
         </div>
 
-        <div class="relative" data-hero-panel="math" hidden>
+        <div class="relative" data-subject-panel="math" hidden>
           <figure class="rb-shot relative z-10 mx-auto max-w-[430px]">
             <img
               src="/photos/who-its-for/frame5-home.webp"
@@ -171,10 +173,20 @@ const isToken = (v: string) => v.startsWith('{{');
   <section class="border-b border-rule">
     <div class="container-rb grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <div class="rb-reveal">
+        <div class="mb-5 inline-flex gap-0.5 rounded-full border border-rule bg-paper p-1 shadow-sm" role="group" aria-label="Choose a subject">
+          <button type="button" class="hero-pill is-active" data-subject-btn="eng" aria-pressed="true">English</button>
+          <button type="button" class="hero-pill" data-subject-btn="math" aria-pressed="false">Maths</button>
+        </div>
         <h2 class="h-section">
           The ability to name the thing is everything
         </h2>
-        <p class="mt-6 max-w-md body-lead">
+        <p class="mt-6 max-w-md body-lead" data-subject-panel="eng">
+          In one Year 12 English essay, a grade and a comment reach the report, and rubric+ keeps every judgement
+          behind them, criterion by criterion and descriptor by descriptor. A student whose language sat at
+          effective can see the exact descriptor, take it to a teacher, a tutor or the next draft, and see how the
+          class went, so a hard criterion reads as a hard criterion.
+        </p>
+        <p class="mt-6 max-w-md body-lead" data-subject-panel="math" hidden>
           In one Year 12 Methods exam, a grade and a total reach the report, and rubric+ keeps every judgement behind
           them, question by question and skill by skill. A student who gets question 7 wrong can see that it tested
           anti-differentiation, take it to a teacher, a tutor or their own revision, and see how the class went, so a
@@ -187,12 +199,20 @@ const isToken = (v: string) => v.startsWith('{{');
           <a href="/insights" class="link-arrow">Read the essay: On Teacher Judgement and Its Worth <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="rb-figure mx-auto w-full max-w-[520px]">
-        <Fragment set:html={granularityTree} />
-        <figcaption class="caption mt-5">
-          One assessment, shown at the depth rubric+ keeps it
-        </figcaption>
-      </figure>
+      <div class="mx-auto w-full max-w-[520px]">
+        <figure class="rb-figure w-full" data-subject-panel="eng">
+          <Fragment set:html={granularityTreeEng} />
+          <figcaption class="caption mt-5">
+            One essay, shown at the depth rubric+ keeps it
+          </figcaption>
+        </figure>
+        <figure class="rb-figure w-full" data-subject-panel="math" hidden>
+          <Fragment set:html={granularityTree} />
+          <figcaption class="caption mt-5">
+            One exam, shown at the depth rubric+ keeps it
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -381,26 +401,26 @@ const isToken = (v: string) => v.startsWith('{{');
 </style>
 
 <script>
-  function wireHeroSubject() {
-    document.querySelectorAll('[data-hero-root]').forEach((root) => {
-      if ((root as HTMLElement).dataset.wired) return;
-      (root as HTMLElement).dataset.wired = '1';
-      const btns = root.querySelectorAll('[data-hero-subject]');
-      btns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = (btn as HTMLElement).dataset.heroSubject;
-          root.querySelectorAll('[data-hero-panel]').forEach((p) => {
-            (p as HTMLElement).hidden = (p as HTMLElement).dataset.heroPanel !== key;
-          });
-          btns.forEach((b) => {
-            const on = b === btn;
-            b.classList.toggle('is-active', on);
-            b.setAttribute('aria-pressed', on ? 'true' : 'false');
-          });
-        });
+  // One subject, threaded through the page: any English/Maths pill drives
+  // every subject panel (hero cards, the depth story, the depth tree).
+  function wireSubjectToggle() {
+    if (document.documentElement.dataset.subjectWired) return;
+    document.documentElement.dataset.subjectWired = '1';
+    const set = (key: string) => {
+      document.querySelectorAll('[data-subject-panel]').forEach((p) => {
+        (p as HTMLElement).hidden = (p as HTMLElement).dataset.subjectPanel !== key;
       });
+      document.querySelectorAll('[data-subject-btn]').forEach((b) => {
+        const on = (b as HTMLElement).dataset.subjectBtn === key;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+    document.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('[data-subject-btn]');
+      if (btn) set((btn as HTMLElement).dataset.subjectBtn as string);
     });
   }
-  wireHeroSubject();
-  document.addEventListener('astro:after-swap', wireHeroSubject);
+  wireSubjectToggle();
+  document.addEventListener('astro:after-swap', wireSubjectToggle);
 </script>
