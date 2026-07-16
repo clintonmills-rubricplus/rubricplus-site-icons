@@ -21,6 +21,7 @@ const roles = [
     key: 'student',
     who: 'Student',
     view: 'Discovery',
+    speaker: 'Her assistant, in Discovery',
     pushed: true,
     intro: 'The student does not prompt. Her insight arrives considered, drawn from her own atoms.',
     threads: [
@@ -36,6 +37,7 @@ const roles = [
     key: 'teacher',
     who: 'Teacher',
     view: 'Studio',
+    speaker: "The teacher's assistant, in Studio",
     placeholder: 'Ask about your class, e.g. who moved on cultural assumptions?',
     threads: [
       {
@@ -58,6 +60,7 @@ const roles = [
     key: 'hof',
     who: 'Head of Faculty',
     view: 'Publisher',
+    speaker: "The head of faculty's assistant, in Publisher",
     placeholder: 'Ask across the subject, e.g. how does 11A sit against the cohort?',
     threads: [
       {
@@ -80,6 +83,7 @@ const roles = [
     key: 'director',
     who: 'Director T&L',
     view: 'Intelligence',
+    speaker: "The director's assistant, in Intelligence",
     placeholder: 'Ask across the school, e.g. did the alignment workshop move anything?',
     threads: [
       {
@@ -139,8 +143,8 @@ const roles = [
               {r.threads
                 .filter((t) => r.pushed)
                 .map((t) => (
-                  <div class="aic-reply">
-                    <p class="font-mono text-[8px]  tracking-[0.12em] text-ink-mute">{r.view} | {t.tag}</p>
+                  <div class="aic-say aic-say--reply">
+                    <p class="font-mono text-[9px]  tracking-[0.12em] text-ink-mute">{r.speaker} | {t.tag}</p>
                     <p class="aic-hand mt-1.5">“{t.a}”</p>
                     <p class="mt-2 flex flex-wrap items-center gap-1 font-mono text-[8px] text-ink-mute">
                       Drawn from
@@ -181,7 +185,7 @@ const roles = [
     Same evidence | four roles | each reply traceable to the atoms it was drawn from
   </p>
   <p class="mt-2 font-mono text-[8px]  tracking-wider text-ink-mute">
-    Illustrative | scripted for this page. No model training, transient sessions, and the teacher’s judgement remains the authoritative record.
+    Scripted here, live evidence there. No model training, transient sessions, and the teacher’s judgement stays the authoritative record.
   </p>
 </div>
 
@@ -208,15 +212,19 @@ const roles = [
 
       const reply = (panel, role, t) => {
         const thread = panel.querySelector('[data-aic-thread]');
-        const view = role.view;
         const el = document.createElement('div');
         el.innerHTML =
-          (t.q ? `<p class="aic-ask">“${esc(t.q)}”</p>` : '') +
-          `<div class="aic-reply"><p class="font-mono text-[8px]  tracking-[0.12em] text-ink-mute">${view} | ${esc(t.tag || 'Reply')}</p>` +
+          (t.q
+            ? `<div class="aic-say aic-say--ask"><p class="font-mono text-[9px]  tracking-[0.12em] text-ink-mute">The ${esc(role.who.toLowerCase())} asks</p><p class="aic-hand mt-1.5">“${esc(t.q)}”</p></div>`
+            : '') +
+          `<div class="aic-say aic-say--reply"><p class="font-mono text-[9px]  tracking-[0.12em] text-ink-mute">${esc(role.speaker)} | ${esc(t.tag || 'Reply')}</p>` +
           `<p class="aic-hand mt-1.5">“${esc(t.a)}”</p>` +
-          `<p class="mt-2 flex flex-wrap items-center gap-1 font-mono text-[8px] text-ink-mute">Drawn from ${(t.from || [])
-            .map((f) => `<span class="aic-atom">${esc(f)}</span>`)
-            .join('')}</p></div>`;
+          ((t.from || []).length
+            ? `<p class="mt-2 flex flex-wrap items-center gap-1 font-mono text-[8px] text-ink-mute">Drawn from ${(t.from || [])
+                .map((f) => `<span class="aic-atom">${esc(f)}</span>`)
+                .join('')}</p>`
+            : '') +
+          `</div>`;
         [...el.children].forEach((c) => thread.appendChild(c));
       };
 
@@ -250,7 +258,7 @@ const roles = [
               ask({
                 q,
                 tag: 'Reply',
-                a: `In the product this reads your live evidence. On this page the ${role.who.toLowerCase()}’s assistant carries ${role.threads.length} worked conversations — try one of the suggestions below, or book a demo and ask it for real.`,
+                a: `When this lands in your school it reads the live evidence. On this page the ${role.who.toLowerCase()}’s assistant carries ${role.threads.length} worked conversations. Try a suggestion below, or book a demo and ask it for real.`,
                 from: [],
               });
             }
@@ -284,26 +292,40 @@ const roles = [
     border-color: var(--color-ink);
     color: #fff;
   }
-  .aic-reply {
-    border: 1px solid color-mix(in srgb, var(--color-green) 45%, var(--color-rule));
+  /* The conversation cards, same grammar as Who it's for: the assistant
+     speaks from the left with its tail up-left, the person asks from the
+     right with its tail up-right. */
+  .aic-say {
+    position: relative;
+    border: 1px solid var(--color-rule);
     border-radius: 12px;
     background: var(--color-paper);
     padding: 12px 16px;
+    box-shadow: var(--shadow-md);
+    max-width: 92%;
   }
+  .aic-say::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    width: 11px;
+    height: 11px;
+    background: var(--color-paper);
+    border-left: 1px solid var(--color-rule);
+    border-top: 1px solid var(--color-rule);
+    transform: rotate(45deg);
+  }
+  .aic-say--reply::before { left: 26px; }
+  .aic-say--ask {
+    margin-left: auto;
+    max-width: 80%;
+    background: var(--color-paper-warm);
+  }
+  .aic-say--ask::before { right: 26px; background: var(--color-paper-warm); }
   .aic-hand {
     font-family: var(--font-body);
     font-size: 13px;
     line-height: 1.6;
-    color: var(--color-ink);
-  }
-  .aic-ask {
-    align-self: flex-end;
-    max-width: 85%;
-    margin-left: auto;
-    border-radius: 12px 12px 3px 12px;
-    background: var(--color-rule-soft);
-    padding: 8px 12px;
-    font-size: 12.5px;
     color: var(--color-ink);
   }
   .aic-atom {
