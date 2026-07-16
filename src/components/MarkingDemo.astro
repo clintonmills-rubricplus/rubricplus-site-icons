@@ -273,7 +273,7 @@ const openDefault = 'KA';
                   <Fragment>
                     {c.bands.map((band) => (
                       <button type="button" class="md-mcell" data-mcell={`${c.key}-${band.grade}-${di}`} aria-pressed="false">
-                        {band.descs[di]}
+                        <span class="md-mcell__in">{band.descs[di]}</span>
                       </button>
                     ))}
                     {di === 0 && (
@@ -284,7 +284,7 @@ const openDefault = 'KA';
                         data-mcell={`${c.key}-Z-0`}
                         aria-pressed="false"
                       >
-                        The student response does not match any of the descriptors above.
+                        <span class="md-mcell__in">The student response does not match any of the descriptors above.</span>
                       </button>
                     )}
                   </Fragment>
@@ -394,22 +394,28 @@ const openDefault = 'KA';
   .md-mcell {
     border: 0;
     border-top: 1px solid var(--color-rule-soft);
-    border-radius: 10px;
     background: none;
     text-align: left;
-    padding: 12px;
+    padding: 9px 5px;
     font-size: 11.5px;
     line-height: 1.4;
     color: var(--color-ink-soft);
     cursor: pointer;
+  }
+  .md-mcell__in {
+    display: block;
+    padding: 9px 10px;
+    border-radius: 10px;
     transition: background 0.1s;
   }
-  .md-mcell:hover {
+  .md-mcell:hover .md-mcell__in {
     background: var(--color-paper-warm);
   }
   .md-mcell.is-on {
-    background: var(--color-green-soft);
     color: var(--color-ink);
+  }
+  .md-mcell.is-on .md-mcell__in {
+    background: var(--color-green-soft);
   }
   .md-mcell--none {
     font-size: 11px;
