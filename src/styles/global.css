@@ -332,6 +332,20 @@
     pointer-events: none;
   }
   .scene.is-active { opacity: 1; transform: none; pointer-events: auto; }
+
+  /* Performance-vs-cohort chart (scenes 14/15): legend entries tick a score
+     on and off the chart; the low bar's tooltip nudges until the first real
+     hover so the interaction announces itself. */
+  .pvc-leg { cursor: pointer; transition: opacity 0.2s ease; }
+  .pvc-leg:hover { color: var(--color-ink); }
+  .pvc-leg.is-off { opacity: 0.35; }
+  .pvc-off { display: none; }
+  .pvc-nudge { animation: pvc-nudge 2.4s ease-in-out infinite; }
+  @keyframes pvc-nudge {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -5px); }
+  }
+
   .scene-chip {
     font-family: var(--font-mono);
     font-size: 10px;
