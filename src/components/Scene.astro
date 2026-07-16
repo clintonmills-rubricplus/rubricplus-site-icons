@@ -179,26 +179,35 @@ const phViews = [
   {
     key: 'criterion',
     label: 'Criterion',
-    sub: 'Average mark per question, as a percentage',
+    sub: 'Average mark per topic, as a percentage',
     max: 100,
     bars: [
-      { x: 'Q1', v: 92 }, { x: 'Q2', v: 84 }, { x: 'Q3', v: 88 }, { x: 'Q4', v: 79 },
-      { x: 'Q5', v: 83 }, { x: 'Q6', v: 76 }, { x: 'Q7', v: 71 }, { x: 'Q8', v: 82 },
-      { x: 'Q9', v: 74 }, { x: 'Q10', v: 78 }, { x: 'Q11', v: 62 }, { x: 'Q12', v: 68 },
+      { x: 'Log scales', v: 72, name: 'Logarithmic scales' },
+      { x: 'Log laws', v: 84, name: 'Logarithmic laws' },
+      { x: 'Calc exp', v: 81, name: 'Calculus of exponentials' },
+      { x: 'Calc log', v: 74, name: 'Calculus of logarithms' },
+      { x: 'Anti-diff', v: 49, name: 'Anti-differentiation' },
+      { x: 'Asymptotes', v: 88, name: 'Asymptotes & translations' },
+      { x: 'Trig deriv', v: 63, name: 'Trigonometric derivatives' },
+      { x: 'Fund calc', v: 78, name: 'Fundamental calculus' },
+      { x: 'Integration', v: 55, name: 'Integration' },
     ],
   },
   {
     key: 'students',
     label: 'Students',
-    sub: 'Each student\'s total, as a percentage',
-    max: 100,
-    bars: [
-      { x: 'OT', v: 96, name: 'Oliver Tran' }, { x: 'AN', v: 88, name: 'Ada Nwosu' },
-      { x: 'AO', v: 84, name: 'Amara Okafor' }, { x: 'IM', v: 76, name: 'Isla McKinnon' },
-      { x: 'HW', v: 73, name: 'Hannah Whitfield' }, { x: 'JP', v: 66, name: 'Jonas Park' },
-      { x: 'FL', v: 64, name: 'Freya Lindqvist' }, { x: 'MC', v: 58, name: 'Marco Costa' },
-      { x: 'SW', v: 56, name: 'Sam Whitehouse' }, { x: 'LB', v: 47, name: 'Lena Bright' },
-      { x: 'TK', v: 42, name: 'Theo Kass' }, { x: 'RD', v: 38, name: 'Ruth Diaz' },
+    sub: 'The assessment list, every student',
+    list: [
+      { name: 'Tran, Oliver', pct: 96, mark: '58 / 60', grade: 'A' },
+      { name: 'Nwosu, Ada', pct: 88, mark: '53 / 60', grade: 'A' },
+      { name: 'Okafor, Amara', pct: 84, mark: '50 / 60', grade: 'A' },
+      { name: 'McKinnon, Isla', pct: 76, mark: '46 / 60', grade: 'B' },
+      { name: 'Whitfield, Hannah', pct: 73, mark: '44 / 60', grade: 'B' },
+      { name: 'Park, Jonas', pct: 66, mark: '40 / 60', grade: 'B' },
+      { name: 'Lindqvist, Freya', pct: 64, mark: '38 / 60', grade: 'C' },
+      { name: 'Costa, Marco', pct: 58, mark: '35 / 60', grade: 'C' },
+      { name: 'Whitehouse, Sam', pct: 56, mark: '34 / 60', grade: 'C' },
+      { name: 'Bright, Lena', pct: 47, mark: '28 / 60', grade: 'D' },
     ],
   },
   {
@@ -963,7 +972,7 @@ const qFams = [
         {[0, 33.3, 66.6, 100].map((t) => (
           <div class="absolute inset-x-0 border-t border-rule-soft" style={`top:${t}%`} />
         ))}
-        {phViews.map((v, vi) => (
+        {phViews.filter((v) => v.bars).map((v, vi) => (
           <div class="absolute inset-0 flex items-end gap-[6px]" data-ph-view={v.key} hidden={vi !== 0}>
             {v.bars.map((b) => (
               <span class="group/ph relative flex h-full flex-1 items-end">
@@ -972,17 +981,32 @@ const qFams = [
                 </span>
                 <span class="vt-tip pointer-events-none absolute bottom-full left-1/2 z-10 mb-1 hidden w-max -translate-x-1/2 text-left group-hover/ph:block">
                   <span class="vt-tip__name block font-body">{b.name || b.x}</span>
-                  <span class="block font-body text-[9px] font-bold text-ink">{v.key === 'marks' ? `${b.v} student${b.v === 1 ? '' : 's'}` : `${b.v}%`}</span>
+                  <span class="block font-body text-[9px] font-bold text-ink">{v.key === 'marks' ? `${b.v} student${b.v === 1 ? '' : 's'} at ${b.x}` : `${b.v}%`}</span>
                 </span>
               </span>
             ))}
           </div>
         ))}
+        {phViews.filter((v) => v.list).map((v) => (
+          <div class="absolute inset-0 overflow-hidden" data-ph-view={v.key} hidden>
+            <div class="grid grid-cols-[minmax(0,1fr)_44px_52px_30px] border-b border-rule-soft pb-0.5 font-body text-[7px] font-semibold text-ink-mute">
+              <span>Student</span><span class="text-right">%</span><span class="text-right">Mark</span><span class="text-right">Grade</span>
+            </div>
+            {v.list.map((r) => (
+              <div class="grid grid-cols-[minmax(0,1fr)_44px_52px_30px] items-center border-b border-rule-soft py-[1.5px] font-body text-[8px] text-ink-soft">
+                <span class="truncate font-medium text-ink">{r.name}</span>
+                <span class="text-right">{r.pct}%</span>
+                <span class="text-right">{r.mark}</span>
+                <span class="text-right font-semibold text-green-deep">{r.grade}</span>
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
-      {phViews.map((v, vi) => (
+      {phViews.filter((v) => v.bars).map((v, vi) => (
         <div class="mt-1 flex gap-[6px]" data-ph-view={v.key} hidden={vi !== 0}>
           {v.bars.map((b) => (
-            <span class="flex-1 text-center font-body text-[7px] text-ink-mute">{b.x}</span>
+            <span class="flex-1 truncate text-center font-body text-[6.5px] text-ink-mute">{b.x}</span>
           ))}
         </div>
       ))}
@@ -1241,8 +1265,8 @@ const qFams = [
       ph.dataset.wired = '1';
       const SUBS = {
         marks: 'Distribution of marks for all students',
-        criterion: 'Average mark per question, as a percentage',
-        students: "Each student's total, as a percentage",
+        criterion: 'Average mark per topic, as a percentage',
+        students: 'The assessment list, every student',
         classes: 'Class averages across the cohort',
       };
       const show = (key) => {
