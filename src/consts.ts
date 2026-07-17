@@ -23,9 +23,9 @@ export const NAV = [
 // Each blurb names the depth that role actually reads, in plain terms.
 export const VIEWS = [
   { key: 'studio', name: 'Studio', who: 'Teachers', logo: '/brand/module-logos/trimmed/studio.png', blurb: 'Mark a class, review it, verify it. The whole class on one heat map, every descriptor of every student.' },
-  { key: 'publisher', name: 'Publisher', who: 'Heads of Faculty and Coordinators', logo: '/brand/module-logos/trimmed/publisher.png', blurb: 'Every class in the subject, criterion by criterion, run from creation through to the QCAA sheet.' },
+  { key: 'publisher', name: 'Publisher', who: 'Heads of Faculty and Coordinators', logo: '/brand/module-logos/trimmed/publisher.png', blurb: 'Every class in the subject, by descriptor and by question, run from creation through to the QCAA sheet.' },
   { key: 'intelligence', name: 'Intelligence', who: 'Leaders', logo: '/brand/module-logos/trimmed/intelligence.png', blurb: 'Cohorts, subjects and years side by side, and every figure still traces to a descriptor a teacher marked.' },
   { key: 'discovery', name: 'Discovery', who: 'Students', logo: '/brand/module-logos/trimmed/discovery.png', blurb: 'Your own result beside the course average, descriptor by descriptor, with the next thing to work on named.' },
   { key: 'journey', name: 'Journey', who: 'Senior students', logo: '/brand/module-logos/trimmed/journey.png', blurb: 'Every mark rolls up to a live ATAR estimate, with the gap to your target shown in marks.' },
-  { key: 'perspective', name: 'Perspective', who: 'Parents', logo: '/brand/module-logos/trimmed/perspective.png', blurb: "The criteria the teacher marked and the comment they wrote, word for word, in plain terms." },
+  { key: 'perspective', name: 'Perspective', who: 'Parents', logo: '/brand/module-logos/trimmed/perspective.png', blurb: "The descriptors the teacher marked and the comment they wrote, word for word, in plain terms." },
 ];
