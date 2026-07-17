@@ -333,7 +333,8 @@
      language, because there it is clearly illustration.
      ============================================================ */
   .scrolly-stage,
-  .demo-frame__canvas {
+  .demo-frame__canvas,
+  .view-flip__shot {
     --font-display: Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-body: Roboto, 'Helvetica Neue', Arial, sans-serif;
     --font-mono: Roboto, 'Helvetica Neue', Arial, sans-serif;

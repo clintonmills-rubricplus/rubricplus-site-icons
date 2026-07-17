@@ -5,6 +5,7 @@ import { VIEWS } from '../consts';
 import granularityRaw from '../svg/granularity-tree.svg?raw';
 import granularityEngRaw from '../svg/granularity-tree-eng.svg?raw';
 import ReportingLifecycle from '../components/ReportingLifecycle.astro';
+import Scene from '../components/Scene.astro';
 import FAQ from '../components/FAQ.astro';
 
 const granularityTree = granularityRaw.replace(/<\?xml[\s\S]*?\?>/, '');
@@ -259,11 +260,61 @@ const isToken = (v: string) => v.startsWith('{{');
     <div class="rb-reveal mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         VIEWS.map((v, i) => (
-          <div data-rise={(i % 3) + 1} class="card-rb card-accent flex flex-col gap-5">
-            <img src={v.logo} alt={`rubric+ ${v.name}`} class="block h-7 w-auto self-start" loading="lazy" />
-            <div>
-              <p class="eyebrow eyebrow--mute">{v.who}</p>
-              <p class="mt-2 body-card">{v.blurb}</p>
+          <div data-rise={(i % 3) + 1} class="view-flip" data-view-flip>
+            <div class="view-flip__inner">
+              <div class="view-flip__face card-rb card-accent flex flex-col gap-5">
+                <img src={v.logo} alt={`rubric+ ${v.name}`} class="block h-7 w-auto self-start" loading="lazy" />
+                <div>
+                  <p class="eyebrow eyebrow--mute">{v.who}</p>
+                  <p class="mt-2 body-card">{v.blurb}</p>
+                </div>
+                <button type="button" data-flip-hint aria-pressed="false" class="link-arrow mt-auto self-start">
+                  See the screen <span class="arr" aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div class="view-flip__face view-flip__back flex flex-col overflow-hidden rounded-xl border border-rule bg-paper shadow-[var(--shadow-xs)]" inert>
+                <div class="flex items-center gap-2 border-b border-rule bg-paper-warm px-3 py-2">
+                  <span class="h-2 w-2 rounded-full bg-[#ec6a5e]/70" />
+                  <span class="h-2 w-2 rounded-full bg-[#f4bf4f]/70" />
+                  <span class="h-2 w-2 rounded-full bg-[#61c454]/70" />
+                  <span class="mx-auto inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-ink-mute">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" class="text-green-deep">
+                      <rect x="5" y="11" width="14" height="9" rx="2" />
+                      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                    rubric+ {v.name}
+                  </span>
+                  <span class="w-[26px]" />
+                </div>
+                {v.shot ? (
+                  <span class="view-flip__shot">
+                    <picture>
+                      <source srcset={v.shot.replace(/\.png$/, '.webp')} type="image/webp" />
+                      <img src={v.shot} alt={`The rubric+ ${v.name} screen`} loading="lazy" decoding="async" />
+                    </picture>
+                  </span>
+                ) : (
+                  <span class="view-flip__shot" aria-hidden="true">
+                    <span class="view-flip__scenebox">
+                      <span class="scene-vtcanvas">
+                        <span class="vt-appbar" />
+                        <span class="vt-page">
+                          <span class="vt-card">
+                            <Scene index={v.scene} />
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                )}
+                <span class="flex items-baseline gap-2 border-t border-rule px-4 py-3">
+                  <span class="font-body text-[13px] font-bold text-ink">{v.who}</span>
+                  <span class="text-[13px] leading-snug text-ink-soft">{v.line}</span>
+                  <button type="button" data-flip-hint aria-pressed="true" class="link-arrow ml-auto shrink-0 self-center text-[12px]">
+                    Back <span class="arr" aria-hidden="true">→</span>
+                  </button>
+                </span>
+              </div>
             </div>
           </div>
         ))
@@ -403,6 +454,86 @@ const isToken = (v: string) => v.startsWith('{{');
     background: #faf3df;
     color: #a97a1f;
   }
+  /* Six views flip: the front is the promise, the back is the screen it
+     points at. Both faces share one grid cell, so the card always stands
+     at the taller face's height and nothing reflows on flip. */
+  .view-flip {
+    perspective: 1100px;
+    cursor: pointer;
+  }
+  .view-flip__inner {
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .view-flip.is-flipped .view-flip__inner {
+    transform: rotateY(180deg);
+  }
+  .view-flip__face {
+    grid-area: 1 / 1;
+    transform: rotateY(0deg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .view-flip__back {
+    transform: rotateY(180deg);
+  }
+  .view-flip__shot {
+    display: block;
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #ededed;
+    container-type: size;
+  }
+  .view-flip__shot picture,
+  .view-flip__shot img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+  /* The living scenes render at a 640×360 design size, then scale to cover
+     the shot window like the screenshots do: fill the larger dimension,
+     crop the overflow, anchored top-left. */
+  .view-flip__scenebox {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 640px;
+    height: 360px;
+    padding: 28px;
+    box-sizing: border-box;
+    transform-origin: top left;
+    transform: scale(max(calc(100cqw / 640px), calc(100cqh / 360px)));
+    pointer-events: none;
+  }
+  .view-flip__scenebox .scene-vtcanvas,
+  .view-flip__scenebox .vt-page,
+  .view-flip__scenebox .vt-card {
+    display: block;
+  }
+  .view-flip__scenebox .scene-vtcanvas {
+    display: flex;
+  }
+  .view-flip button[data-flip-hint]:focus-visible {
+    outline: 2px solid var(--color-green-deep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .view-flip__inner {
+      transition: none;
+    }
+  }
 </style>
 
 <script>
@@ -428,4 +559,35 @@ const isToken = (v: string) => v.startsWith('{{');
   }
   wireSubjectToggle();
   document.addEventListener('astro:after-swap', wireSubjectToggle);
+
+  // The six-views tiles flip between the promise and the screen. The whole
+  // card is clickable; the hint buttons carry keyboard focus and state, and
+  // the hidden face goes inert so focus can never land inside it.
+  function wireViewFlips() {
+    if (document.documentElement.dataset.viewFlipsWired) return;
+    document.documentElement.dataset.viewFlipsWired = '1';
+    const toggle = (card: HTMLElement, viaButton: boolean) => {
+      const on = card.classList.toggle('is-flipped');
+      card.querySelectorAll<HTMLElement>('.view-flip__face').forEach((face) => {
+        const isBack = face.classList.contains('view-flip__back');
+        if (isBack === on) face.removeAttribute('inert');
+        else face.setAttribute('inert', '');
+      });
+      card.querySelectorAll('button[data-flip-hint]').forEach((b) => {
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (viaButton) {
+        const next = card.querySelector<HTMLButtonElement>(
+          on ? '.view-flip__back button[data-flip-hint]' : '.view-flip__face:not(.view-flip__back) button[data-flip-hint]'
+        );
+        next?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('click', (e) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('[data-view-flip]');
+      if (card) toggle(card, !!(e.target as HTMLElement).closest('button[data-flip-hint]'));
+    });
+  }
+  wireViewFlips();
+  document.addEventListener('astro:after-swap', wireViewFlips);
 </script>
