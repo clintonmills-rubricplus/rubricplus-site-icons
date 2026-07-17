@@ -286,27 +286,18 @@ const isToken = (v: string) => v.startsWith('{{');
                   </span>
                   <span class="w-[26px]" />
                 </div>
-                {v.shot ? (
-                  <span class="view-flip__shot">
-                    <picture>
-                      <source srcset={v.shot.replace(/\.png$/, '.webp')} type="image/webp" />
-                      <img src={v.shot} alt={`The rubric+ ${v.name} screen`} loading="lazy" decoding="async" />
-                    </picture>
-                  </span>
-                ) : (
-                  <span class="view-flip__shot" aria-hidden="true">
-                    <span class="view-flip__scenebox">
-                      <span class="scene-vtcanvas">
-                        <span class="vt-appbar" />
-                        <span class="vt-page">
-                          <span class="vt-card">
-                            <Scene index={v.scene} />
-                          </span>
+                <span class="view-flip__shot" aria-hidden="true">
+                  <span class="view-flip__scenebox">
+                    <span class="scene-vtcanvas">
+                      <span class="vt-appbar" />
+                      <span class="vt-page">
+                        <span class="vt-card">
+                          <Scene index={v.scene} />
                         </span>
                       </span>
                     </span>
                   </span>
-                )}
+                </span>
                 <span class="flex items-baseline gap-2 border-t border-rule px-4 py-3">
                   <span class="font-body text-[13px] font-bold text-ink">{v.who}</span>
                   <span class="text-[13px] leading-snug text-ink-soft">{v.line}</span>
@@ -490,19 +481,9 @@ const isToken = (v: string) => v.startsWith('{{');
     background: #ededed;
     container-type: size;
   }
-  .view-flip__shot picture,
-  .view-flip__shot img {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: left top;
-  }
   /* The living scenes render at a 640×360 design size, then scale to cover
-     the shot window like the screenshots do: fill the larger dimension,
-     crop the overflow, anchored top-left. */
+     the shot window: fill the larger dimension, crop the overflow,
+     anchored top-left. */
   .view-flip__scenebox {
     display: block;
     position: absolute;
