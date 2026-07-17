@@ -13,11 +13,11 @@ const personas = [
     body: `See every subject at a glance, colour-coded, then go descriptor by descriptor. The gap has a name, so you can take it to a friend, a teacher, a tutor, or work on it yourself. Track growth over the terms, set ATAR targets, and find what to study next, prioritised by impact.`,
     highlight: 'The gap has a name',
     photo: '/photos/who-its-for/frame1-ava.webp',
-    photoAlt: 'Ava and a friend working something out together at a laptop',
+    photoAlt: 'Ava and a friend working something out together in the library',
     say: {
       lines: [
-        { who: 'Ava', line: `Log scales is what cost me. It's all in Question 3.` },
-        { who: 'Her friend', line: `Mine was anti-differentiation. Swap? You explain yours, I'll explain mine.` },
+        { who: 'Ava', line: `Question 10, logarithmic functions, seven marks. At least it's got a name now.`, mark: 'logarithmic functions' },
+        { who: 'Her friend', line: `Mine's anti-differentiation. Swap? Yours for mine.`, mark: 'anti-differentiation' },
       ],
     },
     quote: {
@@ -36,12 +36,13 @@ const personas = [
     title: 'Marking that is faster, and thinking that stays yours',
     body: `Two questions matter about any new tool: does it leave you with more or less work, and does it touch your thinking? For marking, it is nine clicks and a comment, save and next, and the reporting work is done when the marking is. The thinking, the decisions, the judgement and the value you assigned: all of it is kept. The marking gets faster, and the way you know your students stays yours: she explains her thinking, and you have the time to listen.`,
     highlight: 'the reporting work is done when the marking is',
+    highlight2: 'you have the time to listen.',
     photo: '/photos/who-its-for/frame2-teacher.webp',
     photoAlt: 'Ava explaining her thinking while her teacher listens',
     say: {
       lines: [
-        { who: 'Ava', line: `I set the anti-differentiation up the way you showed us.` },
-        { who: 'Her teacher', line: `And it shows. That question caught most of the class. Talk me through how you held it.` },
+        { who: 'Ava', line: `I set the anti-differentiation up the way you showed us, chain rule first.`, mark: 'anti-differentiation' },
+        { who: 'Her teacher', line: `And it held. Half the class dropped it at the chain rule. Talk me through your second step.`, mark: 'chain rule' },
       ],
     },
     quote: {
@@ -62,8 +63,8 @@ const personas = [
       // In this photograph the teacher (who opens) sits on the right.
       flip: true,
       lines: [
-        { who: 'Her teacher', line: `Anti-differentiation is low in every class, and it's the same two questions.` },
-        { who: 'Head of maths', line: `Then we reteach it next week, every class, before the external.` },
+        { who: 'Her teacher', line: `Same two questions, every class. Look, four and seven.`, mark: 'four and seven' },
+        { who: 'Head of maths', line: `Then that's on the teaching, and it's fixable. Trig derivatives go back on the board next week, before the external.`, mark: 'Trig derivatives' },
       ],
     },
     cta: { label: 'See the platform', href: '/platform' },
@@ -75,11 +76,13 @@ const personas = [
     body: `When a head of faculty makes the case for a class, a subject or a student, the conversation starts from the judgements her teachers actually made. See across departments, year levels and cohorts, name what you are looking at, and act on it.`,
     highlight: 'the judgements her teachers actually made',
     photo: '/photos/who-its-for/frame4-principal.webp',
-    photoAlt: 'The head of faculty talking with the principal at a meeting table',
+    photoAlt: 'The head of maths showing the principal the marking on an iPad in the courtyard',
     say: {
+      // The wide courtyard shot carries faces higher, so the opener card rides higher too.
+      high: true,
       lines: [
-        { who: 'Head of maths', line: `Calculus dips every Term 2, three years running. Here's the marking.` },
-        { who: 'Principal', line: `Take the tutoring block. Show me this chart again in Term 3.` },
+        { who: 'Head of maths', line: `Same concern as the last mock, and it's foundational: the unit circle wobbles in Year 11, and the whole of Year 12 trig lands on it.`, mark: 'the unit circle' },
+        { who: 'Principal', line: `Then it gets a masterclass before the external. Every Methods class, and I'll cover the release time.` },
       ],
     },
     cta: { label: 'See the platform', href: '/platform' },
@@ -94,8 +97,8 @@ const personas = [
     photoAlt: 'Ava and her mum talking at the kitchen table in the evening',
     say: {
       lines: [
-        { who: 'Ava', line: `It's log scales that cost me. These three questions, see?` },
-        { who: 'Her mum', line: `I haven't done these in twenty years. Teach me the first one.` },
+        { who: 'Ava', line: `These three, see? All logarithmic functions. That's where it went.`, mark: 'logarithmic functions' },
+        { who: 'Her mum', line: `It's been twenty years. Teach me the first one.` },
       ],
     },
     cta: { label: 'Book a demo', href: '/contact' },
@@ -103,13 +106,29 @@ const personas = [
 ];
 
 // Split each body around its marked phrase so the template can wrap it in <mark>.
+// Dialogue lines get the same treatment: the named thing is the point of
+// difference, so the name itself carries the highlight in every conversation.
+const splitSay = (l: { who: string; line: string; mark?: string }) => {
+  const at = l.mark ? l.line.indexOf(l.mark) : -1;
+  return {
+    ...l,
+    pre: at >= 0 ? l.line.slice(0, at) : l.line,
+    mk: at >= 0 ? l.mark : null,
+    post: at >= 0 && l.mark ? l.line.slice(at + l.mark.length) : '',
+  };
+};
 const marked = personas.map((p) => {
   const at = p.highlight ? p.body.indexOf(p.highlight) : -1;
+  const rest = at >= 0 ? p.body.slice(at + p.highlight.length) : '';
+  const at2 = at >= 0 && p.highlight2 ? rest.indexOf(p.highlight2) : -1;
   return {
     ...p,
+    say: p.say ? { ...p.say, lines: p.say.lines.map(splitSay) } : undefined,
     bodyPre: at >= 0 ? p.body.slice(0, at) : p.body,
     bodyMark: at >= 0 ? p.highlight : null,
-    bodyPost: at >= 0 ? p.body.slice(at + p.highlight.length) : '',
+    bodyMid: at2 >= 0 ? rest.slice(0, at2) : rest,
+    bodyMark2: at2 >= 0 ? p.highlight2 : null,
+    bodyPost: at2 >= 0 && p.highlight2 ? rest.slice(at2 + p.highlight2.length) : '',
   };
 });
 ---
@@ -139,7 +158,7 @@ const marked = personas.map((p) => {
             <p class="eyebrow">{p.who}</p>
             <h2 class="mt-3 h-sub">{p.title}</h2>
             <p class="mt-5 max-w-2xl body-std">
-              {p.bodyPre}{p.bodyMark && <mark class="mark-key">{p.bodyMark}</mark>}{p.bodyPost}
+              {p.bodyPre}{p.bodyMark && <mark class="mark-key">{p.bodyMark}</mark>}{p.bodyMid}{p.bodyMark2 && <mark class="mark-key">{p.bodyMark2}</mark>}{p.bodyPost}
             </p>
             {p.quote && (
               <blockquote class="mt-6 max-w-xl border-l-[3px] border-green pl-6">
@@ -168,13 +187,13 @@ const marked = personas.map((p) => {
               />
               {p.say && (
                 <>
-                  <div class={`wif-say wif-say--a ${p.say.flip ? 'wif-say--flip' : ''} absolute top-4 z-10 max-w-[70%] rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:top-[10%] sm:max-w-[62%] ${p.say.flip ? 'right-3 sm:-right-4' : 'left-3 sm:-left-5'}`}>
-                    <p class="font-mono text-[9px]  tracking-[0.14em] text-ink-mute">{p.say.lines[0].who}</p>
-                    <p class="mt-1 text-[13px] leading-relaxed text-ink">“{p.say.lines[0].line}”</p>
+                  <div class={`wif-say wif-say--a ${p.say.flip ? 'wif-say--flip' : ''} absolute ${p.say.high ? 'top-1 sm:top-[2%]' : 'top-4 sm:top-[10%]'} z-10 max-w-[70%] rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:max-w-[62%] ${p.say.flip ? 'right-3 sm:-right-4' : 'left-3 sm:-left-5'}`}>
+                    <p class="font-mono text-[9px]  tracking-[0.14em] text-green-deep">{p.say.lines[0].who}</p>
+                    <p class="mt-1 text-[13px] leading-relaxed text-ink">“{p.say.lines[0].pre}{p.say.lines[0].mk && <mark class="mark-key">{p.say.lines[0].mk}</mark>}{p.say.lines[0].post}”</p>
                   </div>
                   <div class={`wif-say wif-say--b ${p.say.flip ? 'wif-say--flip' : ''} absolute -bottom-6 z-10 max-w-[70%] rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:max-w-[62%] ${p.say.flip ? 'left-3 sm:-left-5' : 'right-3 sm:-right-4'}`}>
-                    <p class="font-mono text-[9px]  tracking-[0.14em] text-ink-mute">{p.say.lines[1].who}</p>
-                    <p class="mt-1 text-[13px] leading-relaxed text-ink">“{p.say.lines[1].line}”</p>
+                    <p class="font-mono text-[9px]  tracking-[0.14em] text-green-deep">{p.say.lines[1].who}</p>
+                    <p class="mt-1 text-[13px] leading-relaxed text-ink">“{p.say.lines[1].pre}{p.say.lines[1].mk && <mark class="mark-key">{p.say.lines[1].mk}</mark>}{p.say.lines[1].post}”</p>
                   </div>
                 </>
               )}
