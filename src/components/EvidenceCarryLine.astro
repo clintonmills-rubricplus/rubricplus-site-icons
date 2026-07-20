@@ -1,0 +1,214 @@
+---
+import MarkTick from './MarkTick.astro';
+
+interface Props {
+  step?: number;
+  dynamic?: boolean;
+  compact?: boolean;
+  student?: string;
+}
+
+const { step = 0, dynamic = false, compact = false, student = 'Sarah' } = Astro.props;
+const safeStep = Math.max(0, Math.min(4, step));
+const position = `${safeStep * 25}%`;
+const stops = [
+  student,
+  `${student}’s class`,
+  `${student}’s cohort`,
+  `${student}’s subjects`,
+  `${student}’s family`,
+];
+---
+
+<div
+  class:list={['evidence-carry', compact && 'evidence-carry--compact']}
+  data-evidence-carry={dynamic ? '' : undefined}
+  style={`--carry-position: ${position}`}
+  role="img"
+  aria-label={`${stops[safeStep]}. The same marked result is at stop ${safeStep + 1} of 5`}
+>
+  <span class="evidence-carry__rail" aria-hidden="true">
+    <span class="evidence-carry__segments">
+      {[0, 1, 2, 3].map((index) => (
+        <span
+          class:list={['evidence-carry__segment', index < safeStep && 'is-read']}
+          data-carry-segment={index}
+        ></span>
+      ))}
+    </span>
+    <span class="evidence-carry__stations">
+      {[0, 1, 2, 3, 4].map((index) => (
+        <span
+          class:list={[
+            'evidence-carry__station',
+            index < safeStep && 'is-read',
+            index === safeStep && 'is-current',
+          ]}
+          data-carry-station={index}
+        ></span>
+      ))}
+    </span>
+    <span class="evidence-carry__point">
+      <span class="evidence-carry__cell">
+        <span class="evidence-carry__cell-rule"></span>
+        <MarkTick size={9} stroke="var(--color-green-deep)" strokeWidth={22} />
+      </span>
+    </span>
+  </span>
+  <span class="evidence-carry__labels" aria-hidden="true">
+    {stops.map((label, index) => (
+      <span
+        class:list={[
+          'evidence-carry__label',
+          index < safeStep && 'is-read',
+          index === safeStep && 'is-current',
+        ]}
+        data-carry-label={index}
+      >
+        {label}
+      </span>
+    ))}
+  </span>
+</div>
+
+<style>
+  .evidence-carry {
+    position: relative;
+    height: 47px;
+    margin-inline: 9px;
+    --carry-position: 0%;
+  }
+  .evidence-carry__rail {
+    position: absolute;
+    inset: 0 10%;
+  }
+  .evidence-carry__segments,
+  .evidence-carry__stations {
+    position: absolute;
+    inset: 0;
+    display: flex;
+  }
+  .evidence-carry__segments {
+    top: 14px;
+    height: 7px;
+  }
+  .evidence-carry__segment {
+    position: relative;
+    width: 25%;
+    border-top: 1.5px solid var(--color-rule);
+    border-radius: 50%;
+    transform-origin: center;
+    transition: border-color var(--time-standard) var(--ease-out);
+  }
+  .evidence-carry__segment::after {
+    content: '';
+    position: absolute;
+    inset: 1px 7% auto 4%;
+    border-top: 1px solid color-mix(in srgb, var(--color-green) 28%, transparent);
+    border-radius: 50%;
+  }
+  .evidence-carry__segment:nth-child(1) { transform: rotate(-0.45deg) translateY(1px); }
+  .evidence-carry__segment:nth-child(2) { transform: rotate(0.65deg) translateY(-0.5px); }
+  .evidence-carry__segment:nth-child(3) { transform: rotate(-0.7deg) translateY(0.7px); }
+  .evidence-carry__segment:nth-child(4) { transform: rotate(0.4deg); }
+  .evidence-carry__segment.is-read { border-color: var(--color-green); }
+  .evidence-carry__stations {
+    top: 11px;
+    justify-content: space-between;
+  }
+  .evidence-carry__station {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--color-rule);
+    border-radius: 45% 55% 48% 52%;
+    background: var(--color-paper);
+    transform: rotate(-7deg);
+    transition:
+      border-color var(--time-standard) var(--ease-out),
+      background var(--time-standard) var(--ease-out),
+      transform var(--time-standard) var(--ease-spring);
+  }
+  .evidence-carry__station:nth-child(even) { transform: rotate(8deg); }
+  .evidence-carry__station.is-read {
+    border-color: var(--color-green);
+    background: var(--color-green-soft);
+  }
+  .evidence-carry__station.is-current {
+    border-color: var(--color-green-deep);
+    transform: rotate(0deg) scale(1.15);
+  }
+  .evidence-carry__point {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    left: var(--carry-position);
+    transform: translate(-50%, -50%);
+    transition: left var(--time-slow) var(--ease-out);
+  }
+  .evidence-carry__cell {
+    position: relative;
+    display: grid;
+    width: 32px;
+    height: 23px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--color-green-deep);
+    border-left: 3px solid var(--color-green);
+    border-radius: 5px 4px 6px 4px;
+    background: var(--color-paper);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--color-ink) 10%, transparent);
+    transform: rotate(-1.5deg);
+    transition:
+      transform var(--time-standard) var(--ease-spring),
+      box-shadow var(--time-standard) var(--ease-out);
+  }
+  .evidence-carry__cell-rule {
+    position: absolute;
+    inset: 5px 4px auto 5px;
+    border-top: 1px solid var(--color-rule);
+    transform: rotate(1.5deg);
+  }
+  .evidence-carry.is-held .evidence-carry__cell {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-green) 15%, transparent);
+    transform: rotate(0deg) scale(1.08);
+  }
+  .evidence-carry__labels {
+    position: absolute;
+    inset: 29px 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .evidence-carry__label {
+    font-family: var(--font-display);
+    font-size: 8.5px;
+    font-weight: 550;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--color-ink-mute);
+    transition:
+      color var(--time-standard) var(--ease-out),
+      font-weight var(--time-standard) var(--ease-out);
+  }
+  .evidence-carry__label.is-read { color: var(--color-green-deep); }
+  .evidence-carry__label.is-current {
+    font-weight: 750;
+    color: var(--color-ink);
+  }
+  .evidence-carry--compact {
+    height: 45px;
+    margin-inline: 7px;
+  }
+  .evidence-carry--compact .evidence-carry__label {
+    font-size: 7.5px;
+    letter-spacing: -0.01em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .evidence-carry__segment,
+    .evidence-carry__station,
+    .evidence-carry__point,
+    .evidence-carry__cell,
+    .evidence-carry__label { transition: none; }
+  }
+</style>

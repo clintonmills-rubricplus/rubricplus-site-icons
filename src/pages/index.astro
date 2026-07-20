@@ -7,6 +7,7 @@ import granularityEngRaw from '../svg/granularity-tree-eng.svg?raw';
 import ReportingLifecycle from '../components/ReportingLifecycle.astro';
 import Scene from '../components/Scene.astro';
 import FAQ from '../components/FAQ.astro';
+import MarkTick from '../components/MarkTick.astro';
 
 const granularityTree = granularityRaw.replace(/<\?xml[\s\S]*?\?>/, '');
 const granularityTreeEng = granularityEngRaw.replace(/<\?xml[\s\S]*?\?>/, '');
@@ -35,7 +36,7 @@ const isToken = (v: string) => v.startsWith('{{');
     <div class="container-rb relative grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
       <div class="rise-group">
         <h1 data-rise class="h-hero">
-          Everyone who can help a student sees what the teacher saw
+          Evidence of learning, captured the moment it's made
         </h1>
         <p data-rise="2" class="mt-6 max-w-xl lede lede--split">
           rubric+ keeps the marking teachers already do, at the depth they do it: every descriptor and every
@@ -56,8 +57,9 @@ const isToken = (v: string) => v.startsWith('{{');
           </div>
         </div>
       </div>
-      <div class="relative lg:pl-2" data-hero-root>
+      <div class="relative lg:-translate-y-10 lg:pl-2" data-hero-root>
         <div class="aura -inset-8 sm:-inset-12"></div>
+        <button type="button" class="idle-hint idle-hint--fixed" data-idle-hint="hero">↓ There's more below</button>
         <!-- The hero is the relationship, chosen by subject. Each panel: one photo,
              one positive, one named gap, and a dialogue card that speaks. People
              carry the frame, the product stays behind them. -->
@@ -81,7 +83,7 @@ const isToken = (v: string) => v.startsWith('{{');
             <p class="font-mono text-[9px]  tracking-[0.14em] text-green-deep">Marked by the teacher</p>
             <p class="mt-1.5 flex items-center gap-2 font-display text-[13px] font-bold text-ink">
               <span class="inline-flex h-4 w-4 items-center justify-center rounded-md bg-green-soft">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1f9a5a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
+                <MarkTick size={9} stroke="#1f9a5a" strokeWidth={22} />
               </span>
               Cultural assumptions | <span class="hero-lvl hero-lvl--good">Discerning</span>
             </p>
@@ -89,13 +91,13 @@ const isToken = (v: string) => v.startsWith('{{');
           <div class="absolute bottom-16 -left-4 z-20 hidden rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] sm:block">
             <p class="font-mono text-[9px]  tracking-[0.14em] text-green-deep">The student sees</p>
             <p class="mt-1.5 flex items-center gap-2 font-display text-[13px] font-bold text-ink">
-              Next focus | textual features <span class="hero-lvl hero-lvl--mid">Suitable</span>
+              Next focus | cohesion <span class="hero-lvl hero-lvl--mid">Suitable</span>
             </p>
           </div>
           <div class="hero-say hero-say--up absolute -right-3 top-[46%] z-20 hidden max-w-[215px] rounded-xl border border-rule bg-paper px-4 py-3 shadow-[var(--shadow-lg)] md:block">
             <p class="font-mono text-[9px]  tracking-[0.14em] text-green-deep">The teacher's comment</p>
             <p class="mt-1.5 text-[12.5px] leading-[1.5] text-ink-soft">
-              “You handle <mark class="mark-key">cultural assumptions</mark> with real discernment. Language is the next lift.”
+              “You handle <mark class="mark-key">cultural assumptions</mark> with real discernment. Logical progression of argument across the essay, sentence on sentence, is the next focus.”
             </p>
           </div>
         </div>
@@ -113,7 +115,7 @@ const isToken = (v: string) => v.startsWith('{{');
             <p class="font-mono text-[9px]  tracking-[0.14em] text-green-deep">Marked by the teacher</p>
             <p class="mt-1.5 flex items-center gap-2 font-display text-[13px] font-bold text-ink">
               <span class="inline-flex h-4 w-4 items-center justify-center rounded-md bg-green-soft">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1f9a5a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"></path></svg>
+                <MarkTick size={9} stroke="#1f9a5a" strokeWidth={22} />
               </span>
               Differentiation | <span class="hero-lvl hero-lvl--mid">3/5</span>
             </p>
@@ -571,4 +573,27 @@ const isToken = (v: string) => v.startsWith('{{');
   }
   wireViewFlips();
   document.addEventListener('astro:after-swap', wireViewFlips);
+
+  // The idle hint: if a visitor lands and sits still, a quiet chip suggests
+  // the page continues. First scroll or click anywhere retires it for good.
+  function wireHeroIdle() {
+    const chip = document.querySelector<HTMLButtonElement>('[data-idle-hint="hero"]');
+    if (!chip || chip.dataset.wired) return;
+    chip.dataset.wired = '1';
+    let retired = false;
+    const retire = () => {
+      retired = true;
+      chip.classList.remove('is-show');
+    };
+    setTimeout(() => {
+      if (!retired && window.scrollY < 80) chip.classList.add('is-show');
+    }, 2500);
+    window.addEventListener('scroll', retire, { once: true, passive: true });
+    chip.addEventListener('click', () => {
+      document.querySelector('section')?.nextElementSibling?.scrollIntoView({ behavior: 'smooth' });
+      retire();
+    });
+  }
+  wireHeroIdle();
+  document.addEventListener('astro:after-swap', wireHeroIdle);
 </script>

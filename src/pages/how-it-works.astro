@@ -8,6 +8,7 @@ import MarkingDemo from '../components/MarkingDemo.astro';
 import QuantDemo from '../components/QuantDemo.astro';
 import ReportFlow from '../components/ReportFlow.astro';
 import QuantReportFlow from '../components/QuantReportFlow.astro';
+import SchoolIcon from '../components/SchoolIcon.astro';
 import arcRaw from '../svg/descriptor-arc.svg?raw';
 import methodsArcRaw from '../svg/methods-arc.svg?raw';
 
@@ -41,7 +42,7 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
   </section>
 
   <!-- Act 1: the teacher creates (interactive, two subjects) -->
-  <section class="container-rb pb-8 pt-12 md:pb-12 md:pt-16">
+  <section id="create" class="container-rb scroll-mt-24 pb-8 pt-12 md:pb-12 md:pt-16">
     <div class="mode-toggle" role="group" aria-label="Choose a subject">
       <button type="button" class="mode-btn" data-mode-btn="qual" aria-pressed="true">
         Senior English | by descriptor
@@ -99,14 +100,14 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
   </section>
 
   <!-- Act 2: the teacher marks (interactive, two subjects) -->
-  <section class="container-rb border-t border-rule pb-8 pt-12 md:pb-12 md:pt-16">
+  <section id="mark" class="container-rb scroll-mt-24 border-t border-rule pb-8 pt-12 md:pb-12 md:pt-16">
     <div class="max-w-2xl" data-mode-qual>
       <p class="eyebrow">Studio | the teacher marks</p>
       <h2 class="mt-3 h-sub">Mark Sarah's essay yourself</h2>
       <p class="mt-5 body-std">
-        The ISMG you just created, ready to mark. Tick the descriptor that fits, line by line, the way Ms Smith
-        would. The mark and the grade build themselves as you go. Change any level and the result below
-        recalculates.
+        The ISMG you just created, ready for you and your teachers to mark. The criterion totals (the Section
+        Score) and the assessment score build themselves as you go. Change any descriptor and the results
+        recalculate.
       </p>
     </div>
     <div class="mt-8 max-w-2xl" data-mode-quant hidden>
@@ -119,7 +120,7 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
       </p>
     </div>
 
-    <div class="mt-8" data-mode-qual>
+    <div class="relative mt-8" data-mode-qual>
       <div class="demo-frame">
         <div class="scrolly-chrome">
           <span class="scrolly-dot"></span>
@@ -132,6 +133,7 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
           <MarkingDemo />
         </div>
       </div>
+      <button type="button" class="idle-hint idle-hint--sticky" data-idle-hint="marking">There's a second view: the Methods exam</button>
     </div>
     <div class="mt-8" data-mode-quant hidden>
       <div class="demo-frame">
@@ -150,7 +152,7 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
   </section>
 
   <!-- Marking is reporting: the lifecycle -->
-  <section class="container-rb border-t border-rule py-16 md:py-24">
+  <section id="reporting" class="container-rb scroll-mt-24 border-t border-rule py-16 md:py-24">
     <div class="rb-reveal max-w-2xl">
       <p class="eyebrow">Publisher | marking is reporting</p>
       <h2 class="mt-3 h-sub">When the marking is done, the reporting is done</h2>
@@ -246,41 +248,20 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
       <p class="rb-reveal mt-4 max-w-2xl body-std">
         Professional judgement stays central, and all of this stays yours: your tasks, your rubrics, your lifecycle.
       </p>
-      <!-- Icon language: rubric+ icons are drawn from the product's own primitives,
-           never stock metaphors. The tick = the judgement click. The matrix cell =
-           the rubric, one judgement placed. The staircase = growth as it is actually
-           judged, level by level. Extend this set from the same vocabulary. -->
+      <!-- The school vocabulary names the object or action before the claim. -->
       <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-        <div class="card-rb">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-green-soft text-green-deep" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
-              <path d="M8 12.5l3 3 5.5-6" />
-            </svg>
-          </span>
+        <div class="card-rb card-accent">
+          <SchoolIcon name="action-capture" size={52} />
           <h3 class="mt-4 h-card">Teacher autonomy</h3>
           <p class="mt-2 body-card">Teachers assess using the methods they already trust.</p>
         </div>
-        <div class="card-rb">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-green-soft text-green-deep" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.5" y="5" width="7.5" height="5.5" rx="2" />
-              <rect x="13.5" y="5" width="7.5" height="5.5" rx="2" />
-              <rect x="3.5" y="13.5" width="7.5" height="5.5" rx="2" />
-              <rect x="13.5" y="13.5" width="7.5" height="5.5" rx="2" fill="currentColor" stroke="none" opacity="0.25" />
-              <rect x="13.5" y="13.5" width="7.5" height="5.5" rx="2" />
-            </svg>
-          </span>
+        <div class="card-rb card-accent">
+          <SchoolIcon name="evidence-rubric" size={52} />
           <h3 class="mt-4 h-card">Assessment design</h3>
           <p class="mt-2 body-card">You design the assessment, and the rubric is ready when you are.</p>
         </div>
-        <div class="card-rb">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] bg-green-soft text-green-deep" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3.5 19.5h5v-5h5v-5h5" />
-              <circle cx="20" cy="7" r="2" fill="currentColor" stroke="none" />
-            </svg>
-          </span>
+        <div class="card-rb card-accent">
+          <SchoolIcon name="action-organise" size={52} />
           <h3 class="mt-4 h-card">Marking and reporting</h3>
           <p class="mt-2 body-card">
             The same essay, marked the same way. What happens next is where the time comes back.
@@ -370,4 +351,37 @@ const methodsArc = methodsArcRaw.replace(/<\?xml[\s\S]*?\?>/, '');
   document.querySelectorAll<HTMLElement>('[data-mode-btn]').forEach((b) =>
     b.addEventListener('click', () => setMode(b.dataset.modeBtn as string))
   );
+
+  // The idle hint on the essay demo: after a beat of stillness a chip
+  // offers the Methods exam. Clicking it performs the switch itself.
+  function wireMarkingIdle() {
+    const chip = document.querySelector<HTMLButtonElement>('[data-idle-hint="marking"]');
+    if (!chip || chip.dataset.wired) return;
+    chip.dataset.wired = '1';
+    let shown = false;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && !shown) {
+          setTimeout(() => {
+            if (!shown && e.target.isConnected && !e.target.parentElement?.hidden) {
+              shown = true;
+              chip.classList.add('is-show');
+            }
+          }, 2500);
+        }
+      });
+    }, { threshold: 0.15 });
+    io.observe(chip.parentElement as Element);
+    chip.addEventListener('click', () => {
+      chip.classList.remove('is-show');
+      setMode('quant');
+      // Land the visitor at the top of the Methods exam, heading first.
+      const intro = chip.closest('section')?.querySelector('[data-mode-quant]');
+      if (intro) {
+        const top = intro.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  }
+  wireMarkingIdle();
 </script>

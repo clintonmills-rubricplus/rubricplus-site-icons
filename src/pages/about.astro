@@ -44,26 +44,37 @@ const team = [
   </section>
 
   <section class="border-t border-rule bg-paper-warm">
-    <div class="rb-reveal container-rb max-w-2xl py-16 md:py-24">
-      <h2 class="h-sub">How it started</h2>
-      <p class="mt-6 body-std">
-        It started with one student and one problem. He kept his own spreadsheet of every physics concept he might
-        be tested on, marked red and green from memory, because nothing at school could show him. His literature
-        teacher asked why he couldn't build that with his teachers, across every subject, and he said it wasn't
-        possible. What if it was?
-      </p>
-      <p class="mt-5 body-std">
-        Years later, that sheet exists for every student, every subject and every skill, because everyone we asked
-        had the same problem: schools create an enormous amount of evidence of learning, and nothing was capturing
-        it. We started rubric+ on one principle: no student's learning is invisible, and every teacher's
-        professional knowledge reaches the people who can act on it.
-      </p>
-      <h2 class="mt-14 h-sub">How we build</h2>
-      <p class="mt-6 body-std">
-        The student learns, and the teacher learns about the student. Everything we make serves both. We build the way good
-        marking is done: considered, line by line. One of us taught, one of us builds platforms, and each has built
-        what the other couldn't.
-      </p>
+    <div class="rb-reveal container-rb grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.62fr)]">
+      <div class="max-w-2xl">
+        <h2 class="h-sub">How it started</h2>
+        <p class="mt-6 body-std">
+          It started with one student and one problem. He kept his own spreadsheet of every physics concept he might
+          be tested on, marked red and green from memory, because nothing at school could show him. His literature
+          teacher asked why he couldn't build that with his teachers, across every subject, and he said it wasn't
+          possible. What if it was?
+        </p>
+        <p class="mt-5 body-std">
+          Years later, that sheet exists for every student, every subject and every skill, because everyone we asked
+          had the same problem: schools create an enormous amount of evidence of learning, and nothing was capturing
+          it. We started rubric+ on one principle: <mark class="mark-key">no student's learning is invisible</mark>,
+          and every teacher's professional knowledge reaches the people who can act on it.
+        </p>
+        <h2 class="mt-14 h-sub">How we build</h2>
+        <p class="mt-6 body-std">
+          The student learns, and the teacher learns about the student. Everything we make serves both. We build the way good
+          marking is done: considered, line by line. One of us taught, one of us builds platforms, and each has built
+          what the other couldn't.
+        </p>
+      </div>
+      <figure class="mx-auto w-full max-w-[340px]">
+        <img
+          src="/photos/who-its-for/frame1-ava.webp"
+          alt="Ava alone at a desk, reading her own evidence"
+          loading="lazy"
+          class="aspect-[4/5] w-full rounded-2xl object-cover shadow-[var(--shadow-md)]"
+        />
+        <figcaption class="caption mt-4">The record every student kept wishing they had.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -72,11 +83,16 @@ const team = [
     <div class="mt-10 grid gap-6 sm:grid-cols-2">
       {
         team.map((m) => (
-          <div class="card-rb">
-            <p class="font-display h-card">{m.name}</p>
-            <p class="eyebrow mt-1">{m.role}</p>
-            <p class="mt-4 body-card">{m.bio}</p>
-          </div>
+          <article class="card-rb role-card">
+            <div class="role-card__initials" aria-hidden="true">
+              {m.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
+            </div>
+            <div>
+              <p class="font-display h-card">{m.name}</p>
+              <p class="eyebrow mt-1">{m.role}</p>
+              <p class="mt-4 body-card">{m.bio}</p>
+            </div>
+          </article>
         ))
       }
     </div>

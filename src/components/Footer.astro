@@ -1,15 +1,18 @@
 ---
 import { SITE } from '../consts';
+import EvidenceThreadBand from './EvidenceThreadBand.astro';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 border-t border-rule bg-paper">
+<footer class="border-t border-rule bg-paper">
+  <EvidenceThreadBand />
   <div class="container-rb grid grid-cols-1 gap-10 py-16 md:grid-cols-12">
     <div class="md:col-span-5">
       <img src="/brand/rubric-plus-logo.png" alt="rubric+" width="120" height="26" class="block h-7 w-auto" />
       <p class="mt-5 max-w-xs text-[14px] leading-relaxed text-ink-mute">
-        Assessment evidence for Australian schools.
+        Assessment evidence for Australian schools, kept at the depth teachers mark it.
       </p>
+      <p class="mt-5 max-w-sm caption">Paper, ink and rubric+ green outside the product. Product truth inside it.</p>
     </div>
 
     <div class="md:col-span-3">

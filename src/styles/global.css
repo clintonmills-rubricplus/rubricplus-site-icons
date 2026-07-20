@@ -183,6 +183,34 @@
   .btn .arr { transition: transform var(--time-standard) var(--ease-out); }
   .btn:hover .arr { transform: translateX(3px); }
 
+  /* Site wayfinding. The green edge is structural; the short active rule is
+     wayfinding, never a teacher tick. */
+  .site-header { position: sticky; }
+  .site-header__edge {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-green) 0 64%, var(--color-green-deep) 100%);
+  }
+  .site-nav-link { position: relative; padding-block: 7px; text-decoration: none; }
+  .site-nav-link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    left: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--color-green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--time-standard) var(--ease-out);
+  }
+  .site-nav-link:hover::after,
+  .site-nav-link.is-active::after { transform: scaleX(1); }
+
   /* Card */
   .card-rb {
     background: var(--color-paper);
@@ -197,6 +225,38 @@
     border-color: color-mix(in srgb, var(--color-green) 60%, var(--color-rule));
     box-shadow: var(--shadow-md);
     transform: translateY(-3px);
+  }
+
+  /* Identity card: school noun first, explanation second. Used where a
+     generic marketing tile would otherwise lose the school context. */
+  .identity-card {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .identity-card__icon {
+    color: var(--color-ink);
+    margin-top: -4px;
+  }
+  .role-card {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .role-card__initials {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid var(--color-rule);
+    border-radius: 50%;
+    background: var(--color-green-soft);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--color-green-deep);
   }
   /* A card that carries a green top-accent on hover, for the six-view grid */
   .card-accent { position: relative; overflow: hidden; }
@@ -423,13 +483,13 @@
   .scene.is-active { opacity: 1; transform: none; pointer-events: auto; }
 
   /* Performance-vs-cohort chart (scenes 14/15): legend entries tick a score
-     on and off the chart; the low bar's tooltip nudges until the first real
-     hover so the interaction announces itself. */
-  .pvc-leg { cursor: pointer; transition: opacity 0.2s ease; }
+     on and off the chart; the low bar's tooltip nudges twice to announce the
+     interaction, then rests. Motion contract: nothing loops forever. */
+  .pvc-leg { cursor: pointer; transition: opacity var(--time-standard) var(--ease-out); }
   .pvc-leg:hover { color: var(--color-ink); }
   .pvc-leg.is-off { opacity: 0.35; }
   .pvc-off { display: none; }
-  .pvc-nudge { animation: pvc-nudge 2.4s ease-in-out infinite; }
+  .pvc-nudge { animation: pvc-nudge 2.4s ease-in-out 2; }
   @keyframes pvc-nudge {
     0%, 100% { transform: translate(-50%, 0); }
     50% { transform: translate(-50%, -5px); }
@@ -466,7 +526,7 @@
     display: block;
     transform-origin: var(--focus, 50% 50%);
     transform: scale(1);
-    transition: transform 1.5s var(--ease-out);
+    transition: transform var(--time-slow) var(--ease-out);
     will-change: transform;
   }
   .scene.is-active .scene-shot img { transform: scale(var(--zoom, 1.7)); }
@@ -776,20 +836,31 @@
 .v-rule--mute { stroke: #d9d9d9; stroke-width: 1; fill: none; }
 .v-divider { stroke: var(--color-rule); stroke-width: 1; }
 
+/* ==========================================================================
+   The motion contract (ruled 19 Jul 2026)
+   Every animation is a sentence: trigger, action, hold.
+   Trigger: viewport entry or the visitor's own interaction, never "the file
+   loaded". Action: one idea per beat, on the shared tokens (160/220/600ms,
+   spring for arrivals, soft-out for settles). Hold: everything ends in a
+   settled state that still carries the meaning, and nothing loops forever.
+   A judgement tick draws once, at the moment the judgement is made, and is
+   never re-animated by later readers.
+   ========================================================================== */
+
 /* Figure framing + scroll reveal.
    Progressive enhancement: everything is visible by default; the hidden
    pre-reveal state only applies once BaseLayout's script has confirmed it is
    running by putting .rb-js on <html>. If JS ever fails, nothing disappears. */
-.rb-figure { transition: opacity 0.7s ease, transform 0.7s ease; }
+.rb-figure { transition: opacity var(--time-slow) var(--ease-out), transform var(--time-slow) var(--ease-out); }
 .rb-js .rb-figure { opacity: 0; transform: translateY(18px); }
 .rb-js .rb-figure.in-view { opacity: 1; transform: none; }
 .rb-figure svg { width: 100%; height: auto; display: block; }
-.rb-figure .v-rule { transition: opacity 1s ease 0.4s; }
+.rb-figure .v-rule { transition: opacity var(--time-slow) var(--ease-out) 0.22s; }
 .rb-js .rb-figure .v-rule { opacity: 0; }
 .rb-js .rb-figure.in-view .v-rule { opacity: 0.55; }
 
 /* Generic scroll reveal */
-.rb-reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+.rb-reveal { transition: opacity var(--time-slow) var(--ease-out), transform var(--time-slow) var(--ease-out); }
 .rb-js .rb-reveal { opacity: 0; transform: translateY(20px); }
 .rb-js .rb-reveal.in-view { opacity: 1; transform: none; }
 
@@ -840,12 +911,13 @@ summary::-webkit-details-marker { display: none; }
   pointer-events: none;
 }
 
-/* Section divider with a centred green tick */
-.rule-tick { display: flex; align-items: center; gap: 16px; }
-.rule-tick::before, .rule-tick::after { content: ""; height: 1px; flex: 1; background: var(--color-rule); }
-.rule-tick > span { width: 7px; height: 7px; border-radius: 2px; background: var(--color-green); flex: none; }
+/* Section divider with a centred green stop. Not a tick: a tick means a
+   teacher's judgement settled, and this is only punctuation between rules. */
+.rule-stop { display: flex; align-items: center; gap: 16px; }
+.rule-stop::before, .rule-stop::after { content: ""; height: 1px; flex: 1; background: var(--color-rule); }
+.rule-stop > span { width: 7px; height: 7px; border-radius: 2px; background: var(--color-green); flex: none; }
 
-/* Tick list: feature points led by a small green check */
+/* Tick list: feature points led by the canonical marking stroke (MarkTick) */
 .tick-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 13px; }
 .tick-list li { position: relative; padding-left: 32px; color: var(--color-ink-soft); line-height: 1.55; }
 .tick-list li::before {
@@ -854,8 +926,8 @@ summary::-webkit-details-marker { display: none; }
   width: 20px; height: 20px;
   border-radius: 6px;
   background-color: var(--color-green-soft);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f9a5a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");
-  background-size: 13px; background-repeat: no-repeat; background-position: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 205 139' fill='none' stroke='%231f9a5a' stroke-width='24' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 62 C21 72 35 90 49 107 C79 63 113 29 173 0'/%3E%3C/svg%3E");
+  background-size: 14px auto; background-repeat: no-repeat; background-position: center;
 }
 
 /* Inline text link with a nudging arrow */
@@ -907,3 +979,33 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .rb-reveal [data-rise], .rb-js .rb-reveal [data-rise] { opacity: 1; transform: none; transition: none; }
 }
+
+  /* Idle hint: a quiet chip that appears when a hidden second view might
+     otherwise be missed. Shown by page scripts after a beat of stillness. */
+  .idle-hint {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 30;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1;
+    padding: 9px 14px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+    pointer-events: none;
+  }
+  .idle-hint.is-show { opacity: 0.92; transform: none; pointer-events: auto; }
+  /* The hero's hint rides the viewport edge, so the fold can't hide it. */
+  .idle-hint--fixed { position: fixed; right: 18px; bottom: 18px; }
+  /* Inside a tall container the hint goes sticky: pinned to the viewport's
+     lower edge while any of the container is on screen. */
+  .idle-hint--sticky { position: sticky; display: block; width: max-content; margin: -44px 14px 14px auto; }
+  .idle-hint:focus-visible { outline: 2px solid var(--color-green-deep); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .idle-hint { transition: none; } }

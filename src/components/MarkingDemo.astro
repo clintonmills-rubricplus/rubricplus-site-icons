@@ -6,6 +6,8 @@ const criteria = [
     key: 'KA',
     name: 'Knowledge application',
     max: 9,
+    design: 'tick',
+    note: 'This design mirrors the ISMG your teachers already mark on paper.',
     bands: [
       {
         grade: 'A',
@@ -63,6 +65,8 @@ const criteria = [
     key: 'OD',
     name: 'Organisation and development',
     max: 8,
+    design: 'matrix',
+    note: 'This design is built for quick marking: the whole criterion on one screen.',
     bands: [
       {
         grade: 'A',
@@ -120,6 +124,8 @@ const criteria = [
     key: 'TF',
     name: 'Textual features',
     max: 8,
+    design: 'choice',
+    note: '',
     bands: [
       {
         grade: 'A',
@@ -177,22 +183,15 @@ const criteria = [
 
 // Default ticks reproduce Sarah's real marks: KA 8/9, OD 7/8, TF 6/8 -> 21/25.
 const defaults = new Set(['KA-A-0', 'KA-A-1', 'KA-B-2', 'OD-A-0', 'OD-A-1', 'OD-B-2', 'TF-B-0', 'TF-B-1', 'TF-B-2']);
-const openDefault = 'KA';
+const openDefaults = new Set(['KA', 'OD']);
 ---
 
 <div class="md" data-md>
-  <div class="md-style">
-    <div class="md-style__btns" role="group" aria-label="Marking style">
-      <button type="button" class="is-active" data-style="tick" aria-pressed="true">By the ISMG Design</button>
-      <button type="button" data-style="matrix" aria-pressed="false">By an ISMG Matrix</button>
-    </div>
-    <p class="md-style__hint">Two ways to mark, one judgement: tick the descriptors, or work on the matrix you already know.</p>
-  </div>
   <div class="md-grid">
     {
       criteria.map((c) => (
-        <section class={`md-crit${c.key === openDefault ? ' is-open' : ''}`} data-crit={c.key} data-max={c.max} data-chars={c.bands[0].descs.length}>
-          <button type="button" class="md-crit__head" data-toggle aria-expanded={c.key === openDefault ? 'true' : 'false'}>
+        <section class={`md-crit${openDefaults.has(c.key) ? ' is-open' : ''}${c.design === 'matrix' ? ' md-crit--matrix' : ''}`} data-crit={c.key} data-max={c.max} data-chars={c.bands[0].descs.length}>
+          <button type="button" class="md-crit__head" data-toggle aria-expanded={openDefaults.has(c.key) ? 'true' : 'false'}>
             <span class="md-crit__name">{c.name}</span>
             <span class="md-crit__right">
               <span class="md-secscore">
@@ -224,6 +223,16 @@ const openDefault = 'KA';
                 </span>
               </span>
             </div>
+            {c.note && <p class="md-designnote">{c.note}</p>}
+            {c.design === 'choice' && (
+              <div class="md-style" role="group" aria-label="Marking design">
+                <div class="md-style__btns">
+                  <button type="button" class="is-active" data-style-local="tick" aria-pressed="true">By the ISMG Design</button>
+                  <button type="button" data-style-local="matrix" aria-pressed="false">By an ISMG Matrix</button>
+                </div>
+                <p class="md-style__hint">Two ways to mark, one judgement: tick the descriptors, or work on the matrix you already know.</p>
+              </div>
+            )}
             <div class="md-subhead">
               <span>The student work has the following characteristics</span>
               <span>Range</span>
@@ -366,14 +375,20 @@ const openDefault = 'KA';
   .md-matrix {
     display: none;
   }
-  .md--matrix .md-matrix {
+  .md-crit--matrix .md-matrix {
     display: block;
     overflow-x: auto;
     padding-bottom: 4px;
   }
-  .md--matrix .md-rows,
-  .md--matrix .md-subhead {
+  .md-crit--matrix .md-rows,
+  .md-crit--matrix .md-subhead {
     display: none;
+  }
+  .md-designnote {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--color-ink-mute);
+    margin: 10px 0 2px;
   }
   .md-mgrid {
     display: grid;
@@ -904,12 +919,14 @@ const openDefault = 'KA';
           syncMatrix();
         });
       });
-      // marking-style toggle (tick list vs ISMG matrix)
-      root.querySelectorAll('[data-style]').forEach((btn) => {
+      // per-criterion design toggle: tick list vs ISMG matrix, same judgement.
+      root.querySelectorAll('[data-style-local]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const style = (btn as HTMLElement).dataset.style;
-          root.classList.toggle('md--matrix', style === 'matrix');
-          root.querySelectorAll('[data-style]').forEach((b) => {
+          const crit = btn.closest('.md-crit');
+          if (!crit) return;
+          const style = (btn as HTMLElement).dataset.styleLocal;
+          crit.classList.toggle('md-crit--matrix', style === 'matrix');
+          crit.querySelectorAll('[data-style-local]').forEach((b) => {
             const active = b === btn;
             b.classList.toggle('is-active', active);
             b.setAttribute('aria-pressed', active ? 'true' : 'false');

@@ -3,8 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ScreenFrame from '../components/ScreenFrame.astro';
 import SceneFrame from '../components/SceneFrame.astro';
+import Scene from '../components/Scene.astro';
 import JourneyDemo from '../components/JourneyDemo.astro';
 import AiConversations from '../components/AiConversations.astro';
+import ModuleSignature from '../components/ModuleSignature.astro';
+import LifecycleCardMark from '../components/LifecycleCardMark.astro';
 
 const sceneFor: Record<string, number> = {
   Studio: 0,
@@ -20,15 +23,72 @@ const realShot: Record<string, string> = {
   Studio: '/screens/real/studio-marking.png',
 };
 
-// The coordinator's day, birth to QCAA — rendered as the rail under Publisher.
-// Screens for steps 2/3/5/6 arrive with the capture round (see SITE-HANDOFF).
+// The coordinator's day, birth to QCAA — the wrap-up section at the bottom of
+// the page, recapping the run every view above was reading from. Each card
+// flips to the screen where that step happens (Scene 20–24, plus the marking
+// screen at Scene 0), and its door leads to the matching interactive on
+// /how-it-works, where a visitor does the whole job themselves.
 const publisherJourney = [
-  { name: 'Create', line: 'One form against the pre-loaded syllabus and rubric, and the whole lifecycle is scheduled at birth. Minutes, and it exists.' },
-  { name: 'Mark', line: 'The faculty marks on the ISMG matrix teachers know on paper, and a coordinator can mark anyone in the faculty, so cover and moderation need no workarounds.' },
-  { name: 'Review', line: 'The sheet fills itself as the marking lands, descriptor by descriptor, and problem records surface by name: no submission, no comment.' },
-  { name: 'Comments', line: 'Every comment for the class on one screen before anything goes home. Click a cell, fix it in place.' },
-  { name: 'Publish', line: 'Verify the class, preview exactly what the family will see, then the lock. After the lock there is one door back in, and it is named.' },
-  { name: 'QCAA', line: 'The results spreadsheet builds itself on publish, LUI numbers and all. Download and send.' },
+  {
+    name: 'Create',
+    icon: 'lifecycle-create',
+    visualLine: 'The assessment is born with its rubric',
+    line: 'One form against the pre-loaded syllabus and rubric, and the whole lifecycle is scheduled at birth. Minutes, and it exists.',
+    scene: 20,
+    pill: 'Publisher',
+    cap: 'One form, the lifecycle scheduled at birth.',
+    door: { label: 'Create it yourself', href: '/how-it-works#create' },
+  },
+  {
+    name: 'Mark',
+    icon: 'lifecycle-mark',
+    visualLine: 'The teacher’s judgement enters once',
+    line: 'The faculty marks on the ISMG matrix teachers know on paper, and a coordinator can mark anyone in the faculty, so cover and moderation need no workarounds.',
+    scene: 0,
+    pill: 'Studio',
+    cap: 'The ISMG, ticked descriptor by descriptor.',
+    door: { label: 'Mark the essay yourself', href: '/how-it-works#mark' },
+  },
+  {
+    name: 'Review',
+    icon: 'lifecycle-review',
+    visualLine: 'The class fills around that judgement',
+    line: 'The sheet fills itself as the marking lands, descriptor by descriptor, and problem records surface by name: no submission, no comment.',
+    scene: 21,
+    pill: 'Publisher',
+    cap: 'The sheet, filling as the marking lands.',
+    door: { label: 'Watch it fill', href: '/how-it-works#reporting' },
+  },
+  {
+    name: 'Comments',
+    icon: 'lifecycle-comments',
+    visualLine: 'Every student keeps their own words',
+    line: 'Every comment for the class on one screen before anything goes home. Click a cell, fix it in place.',
+    scene: 22,
+    pill: 'Publisher',
+    cap: 'Every comment for the class, one screen.',
+    door: { label: 'Write one yourself', href: '/how-it-works#mark' },
+  },
+  {
+    name: 'Publish',
+    icon: 'lifecycle-publish',
+    visualLine: 'The family view is verified, then locked',
+    line: 'Verify the class, preview exactly what the family will see, then the lock. After the lock there is one door back in, and it is named.',
+    scene: 23,
+    pill: 'Publisher',
+    cap: 'Verify, preview, then the lock.',
+    door: { label: 'Verify and publish yourself', href: '/how-it-works#reporting' },
+  },
+  {
+    name: 'QCAA',
+    icon: 'lifecycle-qcaa',
+    visualLine: 'The QCAA sheet builds from the same work',
+    line: 'The results spreadsheet builds itself on publish, LUI numbers and all. Download and send.',
+    scene: 24,
+    pill: 'Publisher',
+    cap: 'Built on publish, LUI numbers and all.',
+    door: { label: 'Build the sheet yourself', href: '/how-it-works#reporting' },
+  },
 ];
 
 // Ordered student-first: the story starts wherever the student is, then builds
@@ -74,7 +134,7 @@ const views = [
     who: 'Heads of Faculty and Coordinators',
     logo: '/brand/module-logos/trimmed/publisher.png',
     caption: 'The lifecycle, cohort analytics, publish',
-    body: 'Publisher is the coordinator\'s whole day in one place: an assessment\'s life runs from one Create form to the QCAA spreadsheet, step by step below. Cohort analytics show heat maps, band distributions and lost marks, and a single student traces back to the descriptor they need to work on. Drop a rubric in as a PDF and it arrives mapped, scanned in one pass.',
+    body: 'Publisher is the coordinator\'s whole day in one place: an assessment\'s life runs from one Create form to the QCAA spreadsheet, laid out step by step at the bottom of this page. Cohort analytics show heat maps, band distributions and lost marks, and a single student traces back to the descriptor they need to work on. Drop a rubric in as a PDF and it arrives mapped, scanned in one pass.',
     highlight: 'a single student traces back to the descriptor they need to work on',
     shotCaption: 'Cohort Assessment Review: the histogram, with Topic, Students and Classes pivots.',
   },
@@ -154,40 +214,99 @@ const marked = views.map((v) => {
               </div>
             )}
           </div>
-          <div class={i % 2 === 1 ? 'lg:order-1' : ''}>
-            {v.name === 'Studio' ? (
-              <div class="flex flex-col gap-5">
-                <SceneFrame label="Studio | by descriptor" scene={0} />
-                <SceneFrame label="Studio | by question" scene={13} />
-              </div>
-            ) : v.name === 'Journey' ? (
-              <JourneyDemo />
-            ) : realShot[v.name] ? (
-              <ScreenFrame view={v.name} who={v.who} caption={v.shotCaption || v.caption} src={realShot[v.name]} zoomable />
-            ) : (
-              <SceneFrame label={v.name} scene={sceneFor[v.name]} />
-            )}
-          </div>
-        </div>
-        {v.name === 'Publisher' && (
-          <div class="container-rb pb-16 md:pb-24">
-            <p class="eyebrow eyebrow--bright">One assessment, birth to QCAA</p>
-            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {publisherJourney.map((s, n) => (
-                <div class="card-rb">
-                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green-soft font-display text-[13px] font-bold text-green-deep" aria-hidden="true">
-                    {n + 1}
-                  </span>
-                  <h3 class="mt-4 h-card">{s.name}</h3>
-                  <p class="mt-2 body-card">{s.line}</p>
+          <div class:list={['flex flex-col gap-4', i % 2 === 1 && 'lg:order-1']}>
+            <ModuleSignature module={v.name} surface />
+            <div>
+              {v.name === 'Studio' ? (
+                <div class="flex flex-col gap-5">
+                  <SceneFrame label="Studio | by descriptor" scene={0} />
+                  <SceneFrame label="Studio | by question" scene={13} />
                 </div>
-              ))}
+              ) : v.name === 'Journey' ? (
+                <JourneyDemo />
+              ) : realShot[v.name] ? (
+                <ScreenFrame view={v.name} who={v.who} caption={v.shotCaption || v.caption} src={realShot[v.name]} zoomable />
+              ) : (
+                <SceneFrame label={v.name} scene={sceneFor[v.name]} />
+              )}
             </div>
           </div>
-        )}
+        </div>
       </section>
     ))
   }
+
+  <!-- The wrap-up: the six steps every view above was reading from -->
+  <section class="border-t border-rule">
+    <div class="container-rb py-16 md:py-24">
+      <div class="rb-reveal max-w-2xl">
+        <p class="eyebrow eyebrow--bright">One assessment, birth to QCAA</p>
+        <h2 class="mt-3 h-sub">Everything you just saw comes from one assessment</h2>
+        <p class="mt-5 body-std">
+          Created once, marked once, and every view above reads from the same work. Here is the whole run, step by
+          step. Turn a card over to see the screen where the step happens, then follow it through and do the job
+          yourself.
+        </p>
+      </div>
+      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {publisherJourney.map((s, n) => (
+          <div class="view-flip" data-view-flip>
+            <div class="view-flip__inner">
+              <div class="view-flip__face journey-card-front card-rb flex flex-col gap-4">
+                <LifecycleCardMark step={n + 1} name={s.name} icon={s.icon} line={s.visualLine} />
+                <div>
+                  <h3 class="h-card">{s.name}</h3>
+                  <p class="mt-2 body-card">{s.line}</p>
+                </div>
+                <button type="button" data-flip-hint aria-pressed="false" class="link-arrow mt-auto self-start">
+                  See the screen <span class="arr" aria-hidden="true">→</span>
+                </button>
+              </div>
+              <div class="view-flip__face view-flip__back flex flex-col overflow-hidden rounded-xl border border-rule bg-paper shadow-[var(--shadow-xs)]" inert>
+                <div class="flex items-center gap-2 border-b border-rule bg-paper-warm px-3 py-2">
+                  <span class="h-2 w-2 rounded-full bg-[#ec6a5e]/70" />
+                  <span class="h-2 w-2 rounded-full bg-[#f4bf4f]/70" />
+                  <span class="h-2 w-2 rounded-full bg-[#61c454]/70" />
+                  <span class="mx-auto inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-ink-mute">
+                    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" class="text-green-deep">
+                      <rect x="5" y="11" width="14" height="9" rx="2" />
+                      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                    rubric+ {s.pill}
+                  </span>
+                  <span class="w-[26px]" />
+                </div>
+                <span class="view-flip__shot" aria-hidden="true">
+                  <span class="view-flip__scenebox">
+                    <span class="scene-vtcanvas">
+                      <span class="vt-appbar" />
+                      <span class="vt-page">
+                        <span class="vt-card">
+                          <Scene index={s.scene} />
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+                <span class="flex flex-col gap-1 border-t border-rule px-4 py-3">
+                  <span class="flex items-baseline gap-2">
+                    <span class="whitespace-nowrap font-body text-[13px] font-bold text-ink">{n + 1} · {s.name}</span>
+                    <span class="text-[12.5px] leading-snug text-ink-soft">{s.cap}</span>
+                    <button type="button" data-flip-hint aria-pressed="true" class="link-arrow ml-auto shrink-0 self-center text-[12px]">
+                      Back <span class="arr" aria-hidden="true">→</span>
+                    </button>
+                  </span>
+                  <a href={s.door.href} class="link-arrow self-start text-[12.5px]">
+                    {s.door.label} <span class="arr" aria-hidden="true">→</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="border-t border-rule">
     <div class="container-rb py-16 md:py-24">
@@ -216,3 +335,112 @@ const marked = views.map((v) => {
 
   <CtaBand heading="One assessment reaching everyone who needs it" />
 </BaseLayout>
+
+<style>
+  /* The journey cards flip: the front is the step, the back is the screen
+     where it happens. Same pattern as the six views on the home page: both
+     faces share one grid cell, so the card stands at the taller face's
+     height and nothing reflows on flip. */
+  .view-flip {
+    perspective: 1100px;
+    cursor: pointer;
+  }
+  .view-flip__inner {
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .view-flip.is-flipped .view-flip__inner {
+    transform: rotateY(180deg);
+  }
+  .view-flip__face {
+    grid-area: 1 / 1;
+    transform: rotateY(0deg);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .view-flip__back {
+    transform: rotateY(180deg);
+  }
+  .view-flip__shot {
+    display: block;
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #ededed;
+    container-type: size;
+  }
+  /* The scenes render at a 640×360 design size, then scale to cover the
+     shot window: fill the larger dimension, crop the overflow, anchored
+     top-left. */
+  .view-flip__scenebox {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 640px;
+    height: 360px;
+    padding: 28px;
+    box-sizing: border-box;
+    transform-origin: top left;
+    transform: scale(max(calc(100cqw / 640px), calc(100cqh / 360px)));
+    pointer-events: none;
+  }
+  .view-flip__scenebox .scene-vtcanvas,
+  .view-flip__scenebox .vt-page,
+  .view-flip__scenebox .vt-card {
+    display: block;
+  }
+  .view-flip__scenebox .scene-vtcanvas {
+    display: flex;
+  }
+  .view-flip button[data-flip-hint]:focus-visible {
+    outline: 2px solid var(--color-green-deep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .view-flip__inner {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // The journey cards flip between the step and its screen. The whole card
+  // is clickable; the hint buttons carry keyboard focus and state, the
+  // hidden face goes inert so focus can never land inside it, and a link
+  // on the back navigates without flipping the card under the click.
+  function wireViewFlips() {
+    if (document.documentElement.dataset.viewFlipsWired) return;
+    document.documentElement.dataset.viewFlipsWired = '1';
+    const toggle = (card: HTMLElement, viaButton: boolean) => {
+      const on = card.classList.toggle('is-flipped');
+      card.querySelectorAll<HTMLElement>('.view-flip__face').forEach((face) => {
+        const isBack = face.classList.contains('view-flip__back');
+        if (isBack === on) face.removeAttribute('inert');
+        else face.setAttribute('inert', '');
+      });
+      card.querySelectorAll('button[data-flip-hint]').forEach((b) => {
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (viaButton) {
+        const next = card.querySelector<HTMLButtonElement>(
+          on ? '.view-flip__back button[data-flip-hint]' : '.view-flip__face:not(.view-flip__back) button[data-flip-hint]'
+        );
+        next?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) return;
+      const card = (e.target as HTMLElement).closest<HTMLElement>('[data-view-flip]');
+      if (card) toggle(card, !!(e.target as HTMLElement).closest('button[data-flip-hint]'));
+    });
+  }
+  wireViewFlips();
+  document.addEventListener('astro:after-swap', wireViewFlips);
+</script>

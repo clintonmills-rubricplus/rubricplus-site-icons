@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SchoolIcon from '../components/SchoolIcon.astro';
 import { SITE } from '../consts';
 ---
 
@@ -17,23 +18,26 @@ import { SITE } from '../consts';
       </p>
       <div class="mt-10 flex flex-col gap-4 border-t border-rule pt-8">
         <p class="eyebrow eyebrow--mute">What happens next</p>
-        <ul class="flex flex-col gap-3 body-card">
-          <li class="flex gap-3">
-            <span class="mt-[2px] font-display font-extrabold text-green">+</span> A walkthrough using your school's
-            subjects.
-          </li>
-          <li class="flex gap-3">
-            <span class="mt-[2px] font-display font-extrabold text-green">+</span> Forty minutes, and the pace stays yours.
-          </li>
+        <ul class="tick-list body-card">
+          <li>A walkthrough using your school's subjects and assessment types.</li>
+          <li>Forty minutes, and the pace stays yours.</li>
         </ul>
         <p class="mt-4 text-[14px] text-ink-soft">
           Prefer email? <a class="font-medium text-green-deep underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </p>
       </div>
+      <article class="contact-proof mt-10">
+        <SchoolIcon name="subject-english" size={54} label="English" />
+        <div class="min-w-0">
+          <p class="eyebrow">The walkthrough starts with something real</p>
+          <p class="mt-1 font-display text-[15px] font-bold">Your subject · your assessment · your descriptor</p>
+          <p class="mt-2 text-[13px] leading-relaxed text-ink-soft">Not a generic dashboard tour. We show how one teacher judgement stays useful all the way through your school.</p>
+        </div>
+      </article>
     </div>
 
     <div>
-      <form id="demo-form" class="card-rb flex flex-col gap-5" novalidate>
+      <form id="demo-form" class="contact-form card-rb flex flex-col gap-5" novalidate>
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <label class="form-field">
             <span>First name</span>
@@ -85,4 +89,19 @@ import { SITE } from '../consts';
       success?.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
   </script>
+
+  <style>
+    .contact-proof {
+      position: relative;
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      max-width: 520px;
+      border-top: 1px solid var(--color-rule);
+      border-bottom: 1px solid var(--color-rule);
+      padding-block: 22px;
+    }
+    .contact-form { border-top: 4px solid var(--color-green); }
+  </style>
 </BaseLayout>

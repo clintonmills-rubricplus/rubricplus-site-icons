@@ -94,6 +94,7 @@ const ISMG = [
       <span>No | Question</span>
       <span>Mark | Range</span>
     </div>
+    <p class="qd-arrivenote">All totals are full when you arrive, so you only assign the marks lost.</p>
     <div class="qd-rows">
       {
         QS.map((q, i) => (
@@ -302,6 +303,12 @@ const ISMG = [
     color: var(--color-ink-mute);
     padding: 12px 0 6px;
     border-bottom: 1px solid var(--color-rule);
+  }
+  .qd-arrivenote {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--color-ink-mute);
+    margin: 8px 0 2px;
   }
   .qd-row {
     display: grid;

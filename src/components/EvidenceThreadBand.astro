@@ -1,0 +1,251 @@
+---
+import MarkTick from './MarkTick.astro';
+import SchoolIcon from './SchoolIcon.astro';
+
+const readers = [
+  { who: 'Ava', role: 'student', outcome: 'knows the next focus' },
+  { who: 'Her teacher', role: 'classroom', outcome: 'sees the learning' },
+  { who: 'Head of English', role: 'faculty', outcome: 'sees the pattern' },
+  { who: "Ava's family", role: 'home', outcome: 'knows how to help' },
+  { who: 'School leader', role: 'school', outcome: 'can act with context' },
+];
+---
+
+<section class="evidence-thread" aria-labelledby="evidence-thread-title">
+  <div class="container-rb py-16 md:py-20">
+    <div class="evidence-thread__intro">
+      <div class="subject-marker" aria-label="Year 9 English, analytical essay">
+        <SchoolIcon name="subject-english" size={58} />
+        <div>
+          <p class="eyebrow">Year 9 English</p>
+          <p class="subject-marker__label">Analytical essay</p>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">One judgement, kept intact</p>
+        <h2 id="evidence-thread-title" class="mt-3 h-sub">The same evidence travels. Its meaning does not.</h2>
+        <p class="mt-4 max-w-2xl body-std">
+          A teacher marks one exact thing. rubric+ keeps the student, subject, descriptor and next focus together as
+          that judgement reaches the people who can act on it.
+        </p>
+      </div>
+    </div>
+
+    <div class="evidence-thread__story mt-10">
+      <article class="evidence-card" aria-label="Ava's English evidence">
+        <div class="evidence-card__mark">
+          <MarkTick size={28} stroke="var(--color-green-deep)" strokeWidth={18} label="Marked by the teacher" />
+        </div>
+        <p class="evidence-card__meta">Ava Chen · Year 9 English</p>
+        <p class="evidence-card__assessment">Analytical essay</p>
+        <p class="evidence-card__descriptor">Cultural assumptions</p>
+        <div class="evidence-card__result">
+          <span>Teacher judgement</span>
+          <strong>Discerning</strong>
+        </div>
+        <p class="evidence-card__next"><span>Next focus</span> Cohesion across the essay</p>
+      </article>
+
+      <ol class="evidence-readers" aria-label="Who reads the evidence">
+        {readers.map((reader, index) => (
+          <li class="evidence-reader">
+            <span class="evidence-reader__number" aria-hidden="true">{index + 1}</span>
+            <span class="evidence-reader__copy">
+              <strong>{reader.who}</strong>
+              <small>{reader.role} · {reader.outcome}</small>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .evidence-thread {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-green-soft) 48%, transparent), transparent 36%),
+      var(--color-paper-warm);
+  }
+  .evidence-thread::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--color-ink) 7%, transparent) 1px, transparent 1.3px);
+    background-size: 24px 24px;
+    opacity: 0.35;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 48%);
+    mask-image: linear-gradient(90deg, #000, transparent 48%);
+  }
+  .evidence-thread__intro,
+  .evidence-thread__story {
+    position: relative;
+    z-index: 1;
+  }
+  .evidence-thread__intro {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.7fr) minmax(0, 1.6fr);
+    gap: 48px;
+    align-items: end;
+  }
+  .subject-marker {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--color-ink);
+  }
+  .subject-marker__label {
+    margin-top: 3px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .evidence-thread__story {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.82fr) minmax(0, 1.7fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .evidence-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    border-left: 4px solid var(--color-green);
+    border-radius: 12px;
+    background: var(--color-paper);
+    padding: 24px 24px 22px;
+    box-shadow: var(--shadow-md);
+  }
+  .evidence-card__mark {
+    position: absolute;
+    right: 18px;
+    top: 17px;
+    color: var(--color-green-deep);
+  }
+  .evidence-card__meta {
+    padding-right: 58px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-ink-mute);
+  }
+  .evidence-card__assessment {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+  }
+  .evidence-card__descriptor {
+    margin-top: 4px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .evidence-card__result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+    border-top: 1px solid var(--color-rule-soft);
+    padding-top: 14px;
+    font-size: 11px;
+    color: var(--color-ink-mute);
+  }
+  .evidence-card__result strong {
+    border-radius: var(--radius-pill);
+    background: var(--color-green-soft);
+    padding: 4px 10px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    color: var(--color-green-deep);
+  }
+  .evidence-card__next {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--color-ink-soft);
+  }
+  .evidence-card__next span {
+    margin-right: 7px;
+    color: var(--color-ink-mute);
+  }
+  .evidence-readers {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .evidence-readers::before {
+    content: '';
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 16px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-green), var(--color-rule));
+  }
+  .evidence-reader {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .evidence-reader__number {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid var(--color-rule);
+    border-radius: 50%;
+    background: var(--color-paper);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-ink-soft);
+  }
+  .evidence-reader:first-child .evidence-reader__number {
+    border-color: var(--color-green);
+    background: var(--color-green);
+    color: var(--color-ink);
+  }
+  .evidence-reader__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .evidence-reader__copy strong {
+    font-family: var(--font-display);
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .evidence-reader__copy small {
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: var(--color-ink-mute);
+  }
+  @media (max-width: 860px) {
+    .evidence-thread__intro,
+    .evidence-thread__story { grid-template-columns: 1fr; gap: 28px; }
+    .subject-marker { align-items: flex-start; }
+    .evidence-card { max-width: 420px; }
+    .evidence-readers { grid-template-columns: 1fr; gap: 0; padding-left: 0; }
+    .evidence-readers::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; background: linear-gradient(var(--color-green), var(--color-rule)); }
+    .evidence-reader { min-height: 66px; flex-direction: row; align-items: flex-start; gap: 14px; }
+    .evidence-reader__copy { padding-top: 2px; }
+  }
+</style>

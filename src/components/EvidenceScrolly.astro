@@ -1,11 +1,54 @@
 ---
 import Scene from './Scene.astro';
+import MarkTick from './MarkTick.astro';
+import ModuleSignature from './ModuleSignature.astro';
+import EvidenceCarryLine from './EvidenceCarryLine.astro';
 
 // Act 2 of How it works: where the marked evidence travels. Marking itself is Act 1.
 // Each step carries a qualitative (Sarah, English) and, where the subject changes
 // what you see, a quantitative (Oliver, Methods) variant. The page-level mode
 // toggle swaps them; the leader step is shared because one student does not
 // move school-wide figures in either subject.
+//
+// The travelling artefact (ruled 19 Jul 2026): one named evidence card sits
+// pinned above the product scenes. The judgement itself never changes: the
+// student, the descriptor, the level and the tick are marked once. What
+// changes is the reader beneath it. Each module's hand-drawn signature ends
+// with that reader saying the same evidence in their own words: the student as
+// theirs, the teacher as marking, the faculty head as a pattern, the leader as
+// resourcing, the parents as what to do at home. At each reader transition the
+// result takes a brief 220ms hold, the moment two readers hold the same evidence.
+const evidence = {
+  qual: {
+    student: 'Sarah',
+    descriptor: 'Cultural assumptions',
+    level: 'Discerning',
+  },
+  quant: {
+    student: 'Oliver',
+    descriptor: 'Question 7: Anti-differentiation',
+    level: '3/5',
+  },
+};
+
+// One judgement, five voices: indexed by scrolly step.
+const voices = {
+  qual: [
+    'Cultural assumptions is my strong row. Grammar and structures is where my next marks are.',
+    'You handle cultural assumptions with real discernment. Logical progression of argument, sentence on sentence, is the next focus.',
+    'Cultural assumptions holds up across every Year 12 class. Grammar and structures is the faculty focus this term.',
+    'Evidence this specific, across every subject, is what the school plans and resources from.',
+    'Sarah reads with real discernment. To help at home, talk through how her argument builds from sentence to sentence.',
+  ],
+  quant: [
+    'Question 7 is anti-differentiation. It is named, so I can take it to my teacher, a tutor or my own revision.',
+    'The setup was right. The sign change on the second step is the piece to revise.',
+    'Question 7 dipped across every class. Anti-differentiation gets a pass before the exam block.',
+    'Evidence this specific, across every subject, is what the school plans and resources from.',
+    `Oliver's working is right up to the sign change in Question 7. Worth a look together before the exam.`,
+  ],
+};
+
 const steps = [
   {
     module: 'Discovery',
@@ -88,6 +131,38 @@ const steps = [
                 <p class="mt-4 max-w-md body-std">{s.quant.body}</p>
               </div>
             )}
+            <div class="mt-7 flex flex-col gap-3 lg:hidden">
+              <div class="ev-card" data-evidence-card data-mode-qual>
+                <p class="ev-label">Marked once, carried to every reader</p>
+                <p class="ev-row">
+                  <span class="ev-tickbox"><MarkTick size={9} stroke="#1f9a5a" strokeWidth={22} /></span>
+                  <strong>{evidence.qual.student}</strong>
+                  <span class="ev-desc">{evidence.qual.descriptor}</span>
+                  <span class="ev-lvl">{evidence.qual.level}</span>
+                </p>
+              </div>
+              <div class="ev-card" data-evidence-card data-mode-quant hidden>
+                <p class="ev-label">Marked once, carried to every reader</p>
+                <p class="ev-row">
+                  <span class="ev-tickbox"><MarkTick size={9} stroke="#1f9a5a" strokeWidth={22} /></span>
+                  <strong>{evidence.quant.student}</strong>
+                  <span class="ev-desc">{evidence.quant.descriptor}</span>
+                  <span class="ev-lvl">{evidence.quant.level}</span>
+                </p>
+              </div>
+              <div data-mode-qual>
+                <EvidenceCarryLine student="Sarah" step={i} compact />
+              </div>
+              <div data-mode-quant hidden>
+                <EvidenceCarryLine student="Oliver" step={i} compact />
+              </div>
+              <div data-mode-qual>
+                <ModuleSignature module={s.module} commentary={voices.qual[i]} surface compact />
+              </div>
+              <div data-mode-quant hidden>
+                <ModuleSignature module={s.module} commentary={voices.quant[i]} surface compact />
+              </div>
+            </div>
             <div class="mt-8 lg:hidden" data-mode-qual={s.quant ? '' : undefined}>
               <div class="scrolly-frame">
                 <div class="scrolly-chrome">
@@ -131,9 +206,47 @@ const steps = [
       }
     </div>
 
-    <!-- Pinned figure (desktop) -->
+    <!-- Pinned figure (desktop): result, reader signature, then product view. -->
     <div class="hidden lg:block">
-      <div class="sticky top-24 flex h-[82vh] items-center">
+      <div class="sticky top-24 flex h-[86vh] flex-col justify-center gap-3">
+        <div class="ev-card" data-evidence-card data-mode-qual>
+          <p class="ev-label">Marked once, carried to every reader</p>
+          <p class="ev-row">
+            <span class="ev-tickbox"><MarkTick size={9} stroke="#1f9a5a" strokeWidth={22} /></span>
+            <strong>{evidence.qual.student}</strong>
+            <span class="ev-desc">{evidence.qual.descriptor}</span>
+            <span class="ev-lvl">{evidence.qual.level}</span>
+          </p>
+        </div>
+        <div class="ev-card" data-evidence-card data-mode-quant hidden>
+          <p class="ev-label">Marked once, carried to every reader</p>
+          <p class="ev-row">
+            <span class="ev-tickbox"><MarkTick size={9} stroke="#1f9a5a" strokeWidth={22} /></span>
+            <strong>{evidence.quant.student}</strong>
+            <span class="ev-desc">{evidence.quant.descriptor}</span>
+            <span class="ev-lvl">{evidence.quant.level}</span>
+          </p>
+        </div>
+        <div data-mode-qual>
+          <EvidenceCarryLine student="Sarah" dynamic />
+        </div>
+        <div data-mode-quant hidden>
+          <EvidenceCarryLine student="Oliver" dynamic />
+        </div>
+        <div data-mode-qual>
+          {steps.map((s, i) => (
+            <div data-module-signature={s.module} hidden={i !== 0}>
+              <ModuleSignature module={s.module} commentary={voices.qual[i]} surface />
+            </div>
+          ))}
+        </div>
+        <div data-mode-quant hidden>
+          {steps.map((s, i) => (
+            <div data-module-signature={s.module} hidden={i !== 0}>
+              <ModuleSignature module={s.module} commentary={voices.quant[i]} surface />
+            </div>
+          ))}
+        </div>
         <div class="scrolly-frame w-full">
           <div class="scrolly-chrome">
             <span class="scrolly-dot" />
@@ -172,19 +285,133 @@ const steps = [
   </div>
 </div>
 
+<style>
+  /* The named result stays intact. The changing reader and their commentary
+     now belong to a separate module signature underneath it. */
+  .ev-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color var(--time-standard) var(--ease-out),
+      box-shadow var(--time-standard) var(--ease-out);
+  }
+  /* The shared hold: for 220ms at each reader transition, the card is held. */
+  .ev-card.is-held {
+    border-color: var(--color-green);
+    box-shadow: var(--shadow-green);
+  }
+  .ev-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--color-green-deep);
+  }
+  .ev-row {
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .ev-tickbox {
+    display: inline-flex;
+    height: 16px;
+    width: 16px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--color-green-soft);
+    flex: none;
+  }
+  .ev-desc { font-weight: 600; color: var(--color-ink-soft); }
+  .ev-lvl {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--color-green-soft);
+    color: var(--color-green-deep);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ev-card { transition: none; }
+  }
+</style>
+
 <script>
   const root = document.getElementById('scrolly');
   if (root) {
     const steps = Array.from(root.querySelectorAll('.scrolly-step'));
     const scenes = Array.from(root.querySelectorAll('[data-scene]'));
     const chrome = root.querySelector('[data-chrome]');
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-evidence-card]'));
+    const carries = Array.from(root.querySelectorAll<HTMLElement>('[data-evidence-carry]'));
+    const signatures = Array.from(root.querySelectorAll<HTMLElement>('[data-module-signature]'));
     const modules = steps.map((s) => (s as HTMLElement).dataset.module || '');
+    const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let active = -1;
+    let carryLandTimer = 0;
+    let carryReleaseTimer = 0;
+    // The judgement row never changes. For 220ms at each transition the
+    // result is held while the reader signature beneath it changes.
+    const carryEvidence = (i: number, isTransition: boolean) => {
+      cards.forEach((card) => {
+        if (isTransition && !calmMotion.matches && !card.hidden) {
+          card.classList.add('is-held');
+          window.setTimeout(() => {
+            card.classList.remove('is-held');
+          }, 220);
+        }
+      });
+      window.clearTimeout(carryLandTimer);
+      window.clearTimeout(carryReleaseTimer);
+      carries.forEach((carry) => {
+        carry.classList.remove('is-held');
+        carry.style.setProperty('--carry-position', `${i * 25}%`);
+        const labels = Array.from(carry.querySelectorAll<HTMLElement>('[data-carry-label]'));
+        const currentLabel = labels[i]?.textContent?.trim() || `Stop ${i + 1}`;
+        carry.setAttribute('aria-label', `${currentLabel}. The same marked result is at stop ${i + 1} of ${modules.length}`);
+        labels.forEach((label) => {
+          const labelIndex = Number(label.dataset.carryLabel);
+          label.classList.toggle('is-read', labelIndex < i);
+          label.classList.toggle('is-current', labelIndex === i);
+        });
+        carry.querySelectorAll<HTMLElement>('[data-carry-station]').forEach((station) => {
+          const stationIndex = Number(station.dataset.carryStation);
+          station.classList.toggle('is-read', stationIndex < i);
+          station.classList.toggle('is-current', stationIndex === i);
+        });
+        carry.querySelectorAll<HTMLElement>('[data-carry-segment]').forEach((segment) => {
+          segment.classList.toggle('is-read', Number(segment.dataset.carrySegment) < i);
+        });
+      });
+      if (isTransition && !calmMotion.matches) {
+        carryLandTimer = window.setTimeout(() => {
+          carries.forEach((carry) => carry.classList.add('is-held'));
+          carryReleaseTimer = window.setTimeout(() => {
+            carries.forEach((carry) => carry.classList.remove('is-held'));
+          }, 220);
+        }, 600);
+      }
+    };
     const setActive = (i: number) => {
       if (i === active || i < 0) return;
+      const isTransition = active >= 0;
       active = i;
       scenes.forEach((el) => el.classList.toggle('is-active', Number((el as HTMLElement).dataset.scene) === i));
       if (chrome) chrome.textContent = modules[i];
+      signatures.forEach((signature) => {
+        signature.hidden = signature.dataset.moduleSignature !== modules[i];
+      });
+      carryEvidence(i, isTransition);
     };
     const io = new IntersectionObserver(
       (entries) => {

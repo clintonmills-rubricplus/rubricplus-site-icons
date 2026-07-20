@@ -4,7 +4,7 @@ const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<header class="sticky top-0 z-50 border-b border-rule-soft bg-paper/90 backdrop-blur-md">
+<header class="site-header sticky top-0 z-50 border-b border-rule-soft bg-paper/90 backdrop-blur-md">
   <div class="container-rb flex items-center gap-6 py-4">
     <a href="/" class="flex items-center" aria-label="rubric+ home">
       <img src="/brand/rubric-plus-logo.png" alt="rubric+" class="block h-6 w-auto" width="120" height="26" />
@@ -15,7 +15,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         NAV.map((item) => (
           <a
             href={item.href}
-            class={`font-display text-[14px] font-medium transition-colors duration-200 hover:text-ink ${isActive(item.href) ? 'text-ink' : 'text-ink-soft'}`}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class={`site-nav-link font-display text-[14px] font-medium transition-colors duration-200 hover:text-ink ${isActive(item.href) ? 'is-active text-ink' : 'text-ink-soft'}`}
           >
             {item.label}
           </a>
@@ -40,11 +41,17 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </button>
   </div>
 
+  <div class="site-header__edge" aria-hidden="true"></div>
+
   <div id="mobile-menu" class="hidden border-t border-rule-soft bg-paper lg:hidden">
     <nav class="container-rb flex flex-col gap-1 py-4" aria-label="Mobile">
       {
         NAV.map((item) => (
-          <a href={item.href} class="font-display py-2 text-[15px] font-medium text-ink-soft hover:text-ink">
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class={`font-display py-2 text-[15px] font-medium ${isActive(item.href) ? 'text-green-deep' : 'text-ink-soft hover:text-ink'}`}
+          >
             {item.label}
           </a>
         ))

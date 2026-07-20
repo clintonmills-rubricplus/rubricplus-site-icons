@@ -311,6 +311,36 @@ const qFams = [
   { key: 'cf', label: 'Complex familiar', span: 'Questions 9–10', max: 12 },
   { key: 'cu', label: 'Complex unfamiliar', span: 'Questions 11–12', max: 12 },
 ];
+
+// Scenes 20–24 — the coordinator's day, birth to QCAA (the platform tile backs).
+// Same fictional class as ReportFlow: names, marks and LUIs invented, none real.
+const jnReview = [
+  { name: 'Chen, Sarah', me: true, st: 'Assessed', mk: '21', pc: '84%', ka: '8', od: '7', tf: '6' },
+  { name: 'Khan, Aisha', st: 'Assessed', mk: '22', pc: '88%', ka: '8', od: '7', tf: '7' },
+  { name: 'Donnelly, Mia', st: 'Assessed', mk: '20', pc: '80%', ka: '7', od: '7', tf: '6' },
+  { name: 'Sullivan, Jack', st: 'No comment', warn: true, mk: '18', pc: '72%', ka: '6', od: '6', tf: '6' },
+  { name: 'Nair, Priya', st: 'Assessed', mk: '25', pc: '100%', ka: '9', od: '8', tf: '8' },
+  { name: 'Harper, Ben', st: 'No submission', bad: true, mk: '—', pc: '—', ka: '—', od: '—', tf: '—' },
+];
+const jnComments = [
+  { name: 'Chen, Sarah', c: 'You handle cultural assumptions and values with real discernment. Argument structure is the next lift.' },
+  { name: 'Khan, Aisha', c: 'Controlled, sophisticated writing. Keep the aesthetic risk you took in the middle section.' },
+  { name: 'Sullivan, Jack', c: 'A clear arc and a strong opening. Complex sentence control is the next focus', edit: true },
+  { name: 'Harper, Ben', c: '', empty: true },
+];
+const jnDates = [
+  ['Open', '13/07/2026'],
+  ['Due', '14/08/2026'],
+  ['Marking due', '28/08/2026'],
+  ['Publish', '04/09/2026'],
+];
+const jnQcaa = [
+  { lui: '4810 0239 01', given: 'Sarah', family: 'Chen', ka: '8', od: '7', tf: '6', res: 'A', me: true },
+  { lui: '4810 0239 02', given: 'Aisha', family: 'Khan', ka: '8', od: '7', tf: '7', res: 'A' },
+  { lui: '4810 0239 03', given: 'Mia', family: 'Donnelly', ka: '7', od: '7', tf: '6', res: 'A' },
+  { lui: '4810 0239 04', given: 'Jack', family: 'Sullivan', ka: '6', od: '6', tf: '6', res: 'B' },
+  { lui: '4810 0239 05', given: 'Priya', family: 'Nair', ka: '9', od: '8', tf: '8', res: 'A' },
+];
 ---
 
 {
@@ -1147,6 +1177,198 @@ const qFams = [
   )
 }
 
+{
+  index === 20 && (
+    <div class="flex h-full flex-col text-ink">
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-body text-[12.5px] font-medium">Create Assessment</p>
+        <span class="vt-chip">Year 12</span>
+      </div>
+      <div class="mt-2 grid grid-cols-2 gap-2">
+        <div>
+          <p class="jn-label">Subject | syllabus</p>
+          <p class="jn-input">English (ENG) (2025)</p>
+        </div>
+        <div>
+          <p class="jn-label">Assessment task</p>
+          <p class="jn-input">IA2 | Imaginative written response</p>
+        </div>
+      </div>
+      <div class="mt-2 rounded-md border border-rule bg-paper-warm px-2.5 py-1.5">
+        <p class="font-body text-[7.5px] text-ink-mute">Rubric | pre-loaded from the QCAA syllabus</p>
+        <div class="mt-1 flex items-center justify-between gap-2 border-b border-rule-soft pb-1">
+          <span class="font-body text-[9.5px]">Knowledge application</span>
+          <span class="font-body text-[8.5px] text-ink-mute">9 marks</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-b border-rule-soft py-1">
+          <span class="font-body text-[9.5px]">Organisation and development</span>
+          <span class="font-body text-[8.5px] text-ink-mute">8 marks</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span class="font-body text-[9.5px]">Textual features</span>
+          <span class="font-body text-[8.5px] text-ink-mute">8 marks</span>
+        </div>
+      </div>
+      <div class="mt-2 grid grid-cols-4 gap-2">
+        {jnDates.map(([k, v]) => (
+          <div>
+            <p class="jn-label">{k}</p>
+            <p class="jn-input jn-input--mono">{v}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-auto flex items-center justify-between gap-2 pt-2">
+        <span class="rounded-md bg-green px-3.5 py-1.5 font-body text-[10px] font-semibold text-white shadow-sm">Save assessment</span>
+        <span class="font-body text-[9px] font-semibold text-green-deep">✓ 12 ENG IA2 2026 exists, the whole lifecycle scheduled</span>
+      </div>
+    </div>
+  )
+}
+
+{
+  index === 21 && (
+    <div class="flex h-full flex-col text-ink">
+      <div class="flex items-baseline justify-between gap-2">
+        <p class="font-body text-[12.5px] font-medium">Assessment Submissions</p>
+        <span class="font-body text-[8px] text-ink-mute">12 ENG IA2 2026 | English (ENG) (2025)</span>
+      </div>
+      <div class="jn-cols mt-2.5 border-b border-rule pb-1 font-body text-[7.5px] font-semibold text-ink-mute">
+        <span>Student</span>
+        <span>Status</span>
+        <span class="text-right">Marks (25)</span>
+        <span class="text-right">%</span>
+        <span class="text-right">KA (9)</span>
+        <span class="text-right">OD (8)</span>
+        <span class="text-right">TF (8)</span>
+      </div>
+      {jnReview.map((r) => (
+        <div class={`jn-cols border-b border-rule-soft py-[4px]${r.me ? ' jn-me' : ''}`}>
+          <span class="truncate font-body text-[9.5px]">{r.name}</span>
+          <span>
+            <span class={`jn-pill${r.bad ? ' jn-pill--bad' : r.warn ? ' jn-pill--warn' : ''}`}>{r.st}</span>
+          </span>
+          <span class="text-right font-body text-[9.5px]">{r.mk}</span>
+          <span class="text-right font-body text-[9.5px]">{r.pc}</span>
+          <span class="text-right font-body text-[9.5px]">{r.ka}</span>
+          <span class="text-right font-body text-[9.5px]">{r.od}</span>
+          <span class="text-right font-body text-[9.5px]">{r.tf}</span>
+        </div>
+      ))}
+      <p class="mt-auto pt-2 font-mono text-[8.5px] tracking-wider text-ink-mute">
+        Filling itself as the marking lands | problem records surface by name
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 22 && (
+    <div class="flex h-full flex-col text-ink">
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-body text-[12.5px] font-medium">Class Comments</p>
+        <span class="vt-chip">12 A English | 24 of 26 written</span>
+      </div>
+      <div class="mt-2 flex flex-col gap-1.5">
+        {jnComments.map((r) => (
+          <div class="flex items-start gap-2">
+            <span class="w-[82px] flex-none pt-1 font-body text-[9px] font-semibold">{r.name}</span>
+            <span class={`jn-cell${r.edit ? ' jn-cell--edit' : ''}${r.empty ? ' jn-cell--empty' : ''}`}>
+              {r.empty ? 'No comment yet' : r.c}
+              {r.edit && <span class="jn-caret" aria-hidden="true" />}
+            </span>
+          </div>
+        ))}
+      </div>
+      <p class="mt-auto pt-2 font-mono text-[8.5px] tracking-wider text-ink-mute">
+        Click a cell, fix it in place | nothing goes home yet
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 23 && (
+    <div class="flex h-full flex-col text-ink">
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-body text-[12.5px] font-medium">Assessment Life Cycle Centre</p>
+        <span class="vt-chip">9 classes | all verified</span>
+      </div>
+      <div class="mt-2.5 flex items-center gap-1.5 font-body text-[9px] text-ink-mute">
+        <span class="jn-step jn-step--done">Marked</span>
+        <span aria-hidden="true">→</span>
+        <span class="jn-step jn-step--on">Verified</span>
+        <span aria-hidden="true">→</span>
+        <span class="jn-step">Published</span>
+      </div>
+      <div class="mt-2.5 rounded-lg bg-paper p-2.5" style="box-shadow: 0 1px 4px rgba(0,0,0,0.1)">
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-body text-[9.5px] font-semibold">Preview | what the family will see</p>
+          <span class="pv-chip pv-chip--status">Sarah | IA2</span>
+        </div>
+        <div class="mt-1.5 flex flex-wrap gap-1">
+          <span class="pv-chip">Mark: 21 / 25</span>
+          <span class="pv-chip">Achieved: 84 %</span>
+          <span class="pv-chip">Grade: A</span>
+        </div>
+        <p class="mt-1.5 rounded-md border border-rule px-2.5 py-1.5 font-body text-[8.5px] leading-relaxed text-ink-soft">
+          “You handle cultural assumptions and values with real discernment…”
+        </p>
+      </div>
+      <div class="mt-2.5 flex items-center gap-2">
+        <span class="rounded-md border border-rule bg-paper-warm px-3 py-1.5 font-body text-[10px] font-semibold text-ink-mute">Verified ✓</span>
+        <span class="rounded-md bg-green px-3.5 py-1.5 font-body text-[10px] font-semibold text-white shadow-sm">Publish submissions</span>
+      </div>
+      <p class="mt-auto flex items-center gap-1.5 pt-2 font-mono text-[8.5px] tracking-wider text-ink-mute">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="2" />
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+        </svg>
+        After the lock, one door back in, and it is named
+      </p>
+    </div>
+  )
+}
+
+{
+  index === 24 && (
+    <div class="flex h-full flex-col text-ink">
+      <div class="flex items-center justify-between gap-2">
+        <p class="font-body text-[12.5px] font-medium">QCAA Assessment Submission</p>
+        <span class="inline-flex items-center gap-1 font-body text-[8.5px] font-semibold text-green-deep">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+          </svg>
+          Download
+        </span>
+      </div>
+      <p class="font-body text-[8px] text-ink-mute">Generated on publish | 12 ENG IA2 2026 | English (ENG) (2025)</p>
+      <div class="jn-qcols mt-2.5 border-b border-rule pb-1 font-body text-[7.5px] font-semibold text-ink-mute">
+        <span>LUI</span>
+        <span>Given names</span>
+        <span>Family name</span>
+        <span>Result item</span>
+        <span class="text-right">KA (9)</span>
+        <span class="text-right">OD (8)</span>
+        <span class="text-right">TF (8)</span>
+        <span class="text-right">Result</span>
+      </div>
+      {jnQcaa.map((q) => (
+        <div class={`jn-qcols border-b border-rule-soft py-[4.5px]${q.me ? ' jn-me' : ''}`}>
+          <span class="font-mono text-[8.5px] text-ink-soft">{q.lui}</span>
+          <span class="truncate font-body text-[9.5px]">{q.given}</span>
+          <span class="truncate font-body text-[9.5px]">{q.family}</span>
+          <span class="font-body text-[9.5px]">IA2</span>
+          <span class="text-right font-body text-[9.5px]">{q.ka}</span>
+          <span class="text-right font-body text-[9.5px]">{q.od}</span>
+          <span class="text-right font-body text-[9.5px]">{q.tf}</span>
+          <span class="text-right font-body text-[9.5px] font-semibold">{q.res}</span>
+        </div>
+      ))}
+      <p class="mt-auto pt-2 font-mono text-[8.5px] tracking-wider text-ink-mute">LUI numbers and all | download and send</p>
+    </div>
+  )
+}
+
 <style>
   .pv-chip {
     display: inline-flex;
@@ -1284,6 +1506,118 @@ const qFams = [
     font-family: var(--font-body);
     font-size: 7px;
     font-weight: 600;
+    color: #fff;
+  }
+
+  /* Scenes 20–24 — the coordinator's journey tiles */
+  .jn-label {
+    font-family: var(--font-body);
+    font-size: 7.5px;
+    color: var(--color-ink-mute);
+    margin-bottom: 2px;
+  }
+  .jn-input {
+    border: 1px solid #bdbdbd;
+    border-radius: 5px;
+    background: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 9.5px;
+    color: var(--color-ink);
+    padding: 4px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .jn-input--mono {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+  }
+  .jn-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) 86px repeat(5, minmax(0, 1fr));
+    align-items: center;
+    column-gap: 8px;
+  }
+  .jn-qcols {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1fr) 68px 44px 44px 44px 48px;
+    align-items: center;
+    column-gap: 8px;
+  }
+  .jn-me {
+    background: var(--color-green-soft);
+  }
+  .jn-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--color-green-soft);
+    color: var(--color-green-deep);
+    font-family: var(--font-body);
+    font-size: 7.5px;
+    font-weight: 600;
+    padding: 1.5px 8px;
+    white-space: nowrap;
+  }
+  .jn-pill--warn {
+    background: #f9ecd2;
+    color: #a97a1f;
+  }
+  .jn-pill--bad {
+    background: #fbe3e0;
+    color: #b3392c;
+  }
+  .jn-cell {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    border: 1px solid var(--color-rule);
+    border-radius: 6px;
+    background: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 8.5px;
+    line-height: 1.45;
+    color: var(--color-ink-soft);
+    padding: 4px 8px;
+  }
+  .jn-cell--edit {
+    border-color: var(--color-green);
+    box-shadow: 0 0 0 1px var(--color-green);
+  }
+  .jn-cell--empty {
+    background: #f9ecd2;
+    border-color: #ecd9ae;
+    color: #a97a1f;
+    font-weight: 600;
+  }
+  .jn-caret {
+    display: inline-block;
+    width: 1px;
+    height: 9px;
+    margin-left: 1px;
+    vertical-align: text-bottom;
+    background: var(--color-ink);
+  }
+  .jn-step {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink-mute);
+    font-family: var(--font-body);
+    font-size: 8.5px;
+    font-weight: 600;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+  .jn-step--done {
+    background: var(--color-paper-warm);
+    color: var(--color-ink-soft);
+  }
+  .jn-step--on {
+    background: var(--color-green);
+    border-color: var(--color-green);
     color: #fff;
   }
 </style>

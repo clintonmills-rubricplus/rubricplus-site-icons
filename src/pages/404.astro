@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SchoolIcon from '../components/SchoolIcon.astro';
 ---
 
 <BaseLayout title="Page not found" description="The address does not match any page on rubricplus.com. The home page and the interactive walkthrough are a click away.">
   <section class="relative overflow-hidden bg-paper-warm">
     <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
-    <div class="container-rb relative py-24 md:py-36">
+    <div class="container-rb relative grid gap-12 py-24 md:py-36 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] lg:items-center">
       <div class="rise-group max-w-2xl">
         <p data-rise class="eyebrow">404</p>
         <h1 data-rise="2" class="mt-5 h-hero h-hero--split">
@@ -19,6 +20,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <a href="/how-it-works" class="btn btn--ghost">Mark an essay yourself <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
+      <aside class="rb-reveal rounded-[12px] border border-rule border-t-[4px] border-t-green bg-paper p-8 shadow-md" aria-label="Descriptor not found">
+        <SchoolIcon name="evidence-descriptor" size={92} />
+        <p class="eyebrow mt-6">Descriptor not found</p>
+        <p class="mt-2 font-display text-[20px] font-extrabold leading-tight">The evidence is specific. The address needs to be too.</p>
+      </aside>
     </div>
   </section>
 </BaseLayout>

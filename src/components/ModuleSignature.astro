@@ -1,0 +1,179 @@
+---
+import SchoolIcon from './SchoolIcon.astro';
+
+interface Props {
+  module: string;
+  surface?: boolean;
+  compact?: boolean;
+  commentary?: string;
+}
+
+const { module, surface = false, compact = false, commentary } = Astro.props;
+
+const signatures: Record<string, {
+  role: string;
+  items: Array<{ icon: string; label: string }>;
+}> = {
+  Discovery: {
+    role: 'The student reads',
+    items: [
+      { icon: 'role-student', label: 'Student' },
+      { icon: 'evidence-descriptor', label: 'Descriptor' },
+      { icon: 'evidence-next-step', label: 'Next focus' },
+    ],
+  },
+  Journey: {
+    role: 'The senior student plans',
+    items: [
+      { icon: 'role-student', label: 'Student' },
+      { icon: 'evidence-assessment', label: 'Assessment' },
+      { icon: 'action-improve', label: 'Target' },
+    ],
+  },
+  Studio: {
+    role: 'The teacher judges',
+    items: [
+      { icon: 'role-teacher', label: 'Teacher' },
+      { icon: 'evidence-rubric', label: 'Rubric' },
+      { icon: 'action-capture', label: 'Mark' },
+    ],
+  },
+  Publisher: {
+    role: 'The faculty runs the work',
+    items: [
+      { icon: 'role-faculty', label: 'Faculty' },
+      { icon: 'evidence-assessment', label: 'Assessment' },
+      { icon: 'action-organise', label: 'Publish' },
+    ],
+  },
+  Intelligence: {
+    role: 'The leader decides',
+    items: [
+      { icon: 'role-leader', label: 'Leader' },
+      { icon: 'evidence-report', label: 'School view' },
+      { icon: 'action-act', label: 'Act' },
+    ],
+  },
+  Perspective: {
+    role: 'The family understands',
+    items: [
+      { icon: 'role-family', label: 'Family' },
+      { icon: 'evidence-feedback', label: 'Evidence' },
+      { icon: 'action-discuss', label: 'Discuss' },
+    ],
+  },
+};
+
+const signature = signatures[module] ?? signatures.Discovery;
+---
+
+<div
+  class:list={[
+    'module-signature',
+    surface && 'module-signature--surface',
+    compact && 'module-signature--compact',
+  ]}
+  aria-label={`${module}: ${signature.role}.${commentary ? ` ${commentary}` : ''}`}
+>
+  <div class="module-signature__heading">
+    <p class="module-signature__name">{module}</p>
+    <p class="module-signature__role">{signature.role}</p>
+  </div>
+  <div class="module-signature__sequence" aria-hidden="true">
+    {signature.items.map((item, index) => (
+      <Fragment>
+        <span class="module-signature__node">
+          <SchoolIcon name={item.icon} size={compact ? 38 : 46} />
+          <span>{item.label}</span>
+        </span>
+        {index < signature.items.length - 1 && <span class="module-signature__thread"></span>}
+      </Fragment>
+    ))}
+  </div>
+  {commentary && <p class="module-signature__commentary">“{commentary}”</p>}
+</div>
+
+<style>
+  .module-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    color: var(--color-ink);
+  }
+  .module-signature--surface {
+    border: 1px solid var(--color-rule);
+    border-left: 4px solid var(--color-green);
+    border-radius: 12px;
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-green-soft) 52%, transparent), transparent 52%),
+      var(--color-paper);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .module-signature__name {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-green-deep);
+  }
+  .module-signature__role {
+    margin-top: 3px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .module-signature__sequence {
+    display: grid;
+    grid-template-columns: minmax(60px, 1fr) minmax(24px, 0.45fr) minmax(60px, 1fr) minmax(24px, 0.45fr) minmax(60px, 1fr);
+    align-items: center;
+    width: min(100%, 430px);
+    align-self: center;
+  }
+  .module-signature__node {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: var(--font-display);
+    font-size: 8.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--color-ink-soft);
+  }
+  .module-signature__thread {
+    position: relative;
+    height: 1px;
+    margin-inline: 4px;
+    background: var(--color-rule);
+  }
+  .module-signature__thread::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -1px;
+    width: 5px;
+    height: 5px;
+    border-top: 1px solid var(--color-green-deep);
+    border-right: 1px solid var(--color-green-deep);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .module-signature__commentary {
+    border-top: 1px solid var(--color-rule-soft);
+    padding-top: 11px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+  .module-signature--compact {
+    gap: 13px;
+  }
+  @media (max-width: 640px) {
+    .module-signature { gap: 14px; }
+    .module-signature__sequence { max-width: 360px; }
+  }
+</style>

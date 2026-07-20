@@ -1,0 +1,130 @@
+---
+import SchoolIcon from './SchoolIcon.astro';
+
+interface Props {
+  step: number;
+  name: string;
+  icon: string;
+  line: string;
+}
+
+const { step, name, icon, line } = Astro.props;
+const carriesJudgement = step > 1;
+---
+
+<div class:list={['lifecycle-mark', carriesJudgement && 'lifecycle-mark--carries-judgement']}>
+  <div class="lifecycle-mark__copy">
+    <span class="lifecycle-mark__step" aria-hidden="true">{String(step).padStart(2, '0')}</span>
+    <p class="lifecycle-mark__line">{line}</p>
+  </div>
+  <div class="lifecycle-mark__drawing">
+    <SchoolIcon name={icon} size={104} label={`${name}: ${line}`} />
+  </div>
+</div>
+
+<style>
+  .lifecycle-mark {
+    position: relative;
+    display: grid;
+    min-height: 128px;
+    grid-template-columns: minmax(0, 1fr) 112px;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-green) 22%, var(--color-rule));
+    border-radius: 11px;
+    background: var(--color-paper-warm);
+  }
+  .lifecycle-mark::before {
+    position: absolute;
+    right: 83px;
+    bottom: 22px;
+    left: 18px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--color-rule);
+    content: '';
+    opacity: 0.42;
+    transform: rotate(-1.2deg);
+    transform-origin: left center;
+  }
+  .lifecycle-mark::after {
+    position: absolute;
+    right: 78px;
+    bottom: 17px;
+    width: 11px;
+    height: 11px;
+    border-top: 2px solid var(--color-rule);
+    border-right: 2px solid var(--color-rule);
+    content: '';
+    opacity: 0.58;
+    transform: rotate(45deg) skew(-5deg, -5deg);
+  }
+  .lifecycle-mark__copy {
+    position: relative;
+    z-index: 1;
+    align-self: stretch;
+    padding: 16px 4px 18px 17px;
+  }
+  .lifecycle-mark--carries-judgement {
+    background: var(--color-green-soft);
+  }
+  .lifecycle-mark--carries-judgement::before {
+    background: var(--color-green);
+  }
+  .lifecycle-mark--carries-judgement::after {
+    border-color: var(--color-green);
+  }
+  .lifecycle-mark__step {
+    display: inline-flex;
+    min-width: 31px;
+    height: 25px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid color-mix(in srgb, var(--color-green-deep) 22%, transparent);
+    border-radius: 999px;
+    background: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-green-deep);
+  }
+  .lifecycle-mark__line {
+    max-width: 168px;
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+  .lifecycle-mark__drawing {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 112px;
+    height: 100%;
+    place-items: center;
+    background: color-mix(in srgb, var(--color-paper) 58%, transparent);
+    transform: rotate(0.7deg);
+  }
+  .lifecycle-mark__drawing::before {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 0;
+    width: 1px;
+    background: color-mix(in srgb, var(--color-green-deep) 16%, transparent);
+    content: '';
+    transform: rotate(1.5deg);
+  }
+
+  @media (max-width: 380px) {
+    .lifecycle-mark {
+      grid-template-columns: minmax(0, 1fr) 98px;
+    }
+    .lifecycle-mark__drawing {
+      width: 98px;
+    }
+  }
+</style>

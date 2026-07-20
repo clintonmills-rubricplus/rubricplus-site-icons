@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SchoolIcon from './SchoolIcon.astro';
 
 interface Props {
   eyebrow: string;
@@ -15,12 +16,13 @@ const { eyebrow, title, intro, items = [], pageTitle, description } = Astro.prop
 <BaseLayout title={pageTitle ?? title} description={description ?? intro}>
   <section class="relative overflow-hidden bg-paper-warm">
     <div class="bg-dotgrid mask-fade pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-60"></div>
-    <div class="container-rb relative py-24 md:py-32">
-    <p class="eyebrow mb-4">{eyebrow}</p>
-    <h1 class="max-w-3xl h-hero h-hero--split">
-      {title}
-    </h1>
-    <p class="lede lede--split mt-6 max-w-2xl">{intro}</p>
+    <div class="container-rb relative grid gap-12 py-24 md:py-32 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:items-center">
+    <div>
+      <p class="eyebrow mb-4">{eyebrow}</p>
+      <h1 class="max-w-3xl h-hero h-hero--split">
+        {title}
+      </h1>
+      <p class="lede lede--split mt-6 max-w-2xl">{intro}</p>
 
     {
       items.length > 0 && (
@@ -29,7 +31,7 @@ const { eyebrow, title, intro, items = [], pageTitle, description } = Astro.prop
           <ul class="mt-5 flex flex-col gap-3">
             {items.map((it) => (
               <li class="flex gap-3 border-t border-rule pt-3 text-[15px] text-ink-soft">
-                <span class="mt-[2px] font-display font-extrabold text-green">+</span>
+                <span class="coming-list__stop mt-[7px]" aria-hidden="true"></span>
                 <span>{it}</span>
               </li>
             ))}
@@ -38,12 +40,38 @@ const { eyebrow, title, intro, items = [], pageTitle, description } = Astro.prop
       )
     }
 
-    <div class="mt-14 flex flex-wrap gap-3">
-      <a href="/contact" class="btn btn--primary">Book a demo</a>
-      <a href="/" class="btn btn--ghost">Back to home</a>
+      <div class="mt-14 flex flex-wrap gap-3">
+        <a href="/contact" class="btn btn--primary">Book a demo</a>
+        <a href="/" class="btn btn--ghost">Back to home</a>
+      </div>
+
+      <p class="caption mt-10">Mockup in progress | not live</p>
     </div>
 
-    <p class="caption mt-10">Mockup in progress | not live</p>
+    <aside class="coming-signal" aria-label={`${eyebrow} page in progress`}>
+      <SchoolIcon name="evidence-report" size={92} />
+      <p class="eyebrow mt-6">Evidence stays named</p>
+      <p class="mt-2 font-display text-[21px] font-extrabold leading-tight">Student · subject · judgement · next focus</p>
+      <p class="mt-4 body-card">The public notice will follow the same rule as the product: say what is held, why it is held and who can see it.</p>
+    </aside>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .coming-signal {
+    border: 1px solid var(--color-rule);
+    border-top: 4px solid var(--color-green);
+    border-radius: 12px;
+    background: var(--color-paper);
+    padding: 30px;
+    box-shadow: var(--shadow-md);
+  }
+  .coming-list__stop {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 2px;
+    background: var(--color-green);
+  }
+</style>

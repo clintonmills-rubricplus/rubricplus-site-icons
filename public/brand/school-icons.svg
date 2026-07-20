@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <style>
+    .school-line{fill:none;stroke:var(--rb-ink,#111111);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+    .evidence-line{fill:none;stroke:var(--rb-rule,#e6e6e6);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+    .judgement-line{fill:none;stroke:var(--rb-green,#3ccb86);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+    .judgement-fine{fill:none;stroke:var(--rb-green,#3ccb86);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+    .judgement-cell{fill:none;stroke:var(--rb-green,#3ccb86);stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .brand-line{fill:none;stroke:var(--rb-green,#3ccb86);stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .evidence-fill{fill:var(--rb-green-soft,#e8f9f0)}
+    .paper-fill{fill:var(--rb-paper,#ffffff)}
+    .ink-fill{fill:var(--rb-ink,#111111)}
+  </style>
+
+  <!-- Mark family -->
+  <symbol id="mark-tick" viewBox="0 0 64 64">
+    <path class="judgement-line" d="M7 34 C15 38 20 45 25 51 C35 35 45 22 58 14"/>
+  </symbol>
+  <symbol id="mark-cross" viewBox="0 0 64 64">
+    <path class="school-line" d="M13 15 C25 24 39 38 52 50 M52 16 C42 25 28 40 12 50"/>
+  </symbol>
+  <symbol id="mark-plus" viewBox="0 0 64 64">
+    <path class="school-line" d="M10 33 C23 31 39 34 54 32 M33 10 C32 22 34 39 32 54"/>
+  </symbol>
+  <symbol id="mark-minus" viewBox="0 0 64 64">
+    <path class="school-line" d="M10 33 C23 31 39 34 54 32"/>
+  </symbol>
+
+  <!-- Subjects -->
+  <symbol id="subject-mathematics" viewBox="0 0 64 64">
+    <path class="evidence-line" d="M10 49 C23 48 39 50 55 49 M15 9 C14 23 16 38 15 54"/>
+    <path class="school-line" d="M17 43 C23 39 25 28 31 27 C37 25 39 36 47 30 C51 27 53 21 55 15 M22 17 L29 10 L36 17 Z"/>
+    <path class="judgement-fine" d="M37 44 C43 46 49 45 55 42"/>
+  </symbol>
+  <symbol id="subject-english" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 15 C17 12 25 13 31 18 L31 51 C24 47 16 46 8 49 Z M56 15 C47 12 39 13 33 18 L33 51 C40 47 48 46 56 49 Z"/>
+    <path class="evidence-line" d="M13 23 C18 22 23 23 27 25 M13 30 C18 29 23 30 27 32 M37 24 C42 22 48 23 52 25 M37 31 C42 29 47 30 52 32"/>
+    <path class="judgement-fine" d="M12 40 C18 43 24 42 28 39"/>
+  </symbol>
+  <symbol id="subject-science" viewBox="0 0 64 64">
+    <path class="school-line" d="M25 9 C29 10 35 9 39 10 M28 10 L28 25 L15 48 C13 52 17 55 22 55 L44 55 C49 55 52 51 49 46 L36 25 L36 10"/>
+    <path class="evidence-line" d="M21 42 C28 39 38 46 45 41 M24 35 C29 34 36 36 41 34"/>
+    <circle class="school-line" cx="46" cy="18" r="3"/><circle class="school-line" cx="51" cy="11" r="1.5"/>
+    <path class="judgement-fine" d="M19 47 C27 44 37 50 47 45"/>
+  </symbol>
+  <symbol id="subject-geography" viewBox="0 0 64 64">
+    <path class="school-line" d="M7 40 C10 19 38 11 54 24 C65 33 53 50 34 53 C17 55 4 50 7 40 Z M15 39 C18 25 37 21 49 29 C56 35 48 44 35 46 C23 48 13 45 15 39 Z M24 38 C27 31 38 29 44 34 C48 38 42 41 35 42 C29 43 22 41 24 38 Z"/>
+    <path class="judgement-fine" d="M31 39 C37 36 43 33 50 27"/>
+  </symbol>
+  <symbol id="subject-history" viewBox="0 0 64 64">
+    <path class="school-line" d="M13 10 C23 9 34 11 43 10 L52 19 C50 31 52 43 50 54 C38 52 25 54 13 52 C15 39 12 23 13 10 Z M43 10 L43 20 L52 19"/>
+    <path class="evidence-line" d="M20 25 C27 23 35 25 43 24 M20 33 C28 31 38 33 45 31 M20 41 C27 40 34 41 41 40"/>
+    <path class="judgement-fine" d="M18 47 C27 49 38 48 47 45"/>
+  </symbol>
+  <symbol id="subject-music" viewBox="0 0 64 64">
+    <path class="evidence-line" d="M8 20 C22 19 41 21 56 20 M8 27 C23 26 42 28 56 27 M8 34 C24 33 41 35 56 34 M8 41 C23 40 42 42 56 41"/>
+    <path class="school-line" d="M22 15 C22 27 23 36 22 44 C20 51 10 50 11 45 C12 40 20 40 22 44 M43 10 C42 24 44 36 42 47 C39 54 30 52 31 47 C32 42 40 42 42 46 M22 16 C29 14 36 13 43 11"/>
+    <path class="judgement-fine" d="M11 55 C23 58 41 58 54 53"/>
+  </symbol>
+  <symbol id="subject-visual-arts" viewBox="0 0 64 64">
+    <path class="school-line" d="M32 8 C17 8 7 18 8 32 C9 47 24 56 38 54 C43 53 45 48 41 44 C38 41 39 36 44 35 C51 33 57 29 55 22 C52 12 43 8 32 8 Z"/>
+    <circle class="school-line" cx="21" cy="22" r="2.5"/><circle class="school-line" cx="31" cy="17" r="2.5"/><circle class="school-line" cx="40" cy="21" r="2.5"/>
+    <path class="judgement-fine" d="M18 39 C26 35 31 36 36 41"/>
+  </symbol>
+  <symbol id="subject-hpe" viewBox="0 0 64 64">
+    <ellipse class="school-line" cx="32" cy="32" rx="24" ry="15"/>
+    <path class="evidence-line" d="M8 32 C22 30 42 34 56 32 M32 17 C31 25 33 40 32 47"/>
+    <circle class="school-line" cx="21" cy="31" r="5"/>
+    <path class="judgement-fine" d="M34 43 C43 41 49 37 54 31"/>
+  </symbol>
+  <symbol id="subject-technologies" viewBox="0 0 64 64">
+    <path class="school-line" d="M12 12 C24 11 40 13 52 12 C51 23 53 37 51 45 C39 43 25 45 13 44 C14 34 11 22 12 12 Z M7 51 C22 50 43 52 57 50"/>
+    <path class="evidence-line" d="M20 21 H29 V28 H39 V35 H46"/>
+    <circle class="school-line" cx="20" cy="21" r="2"/><circle class="school-line" cx="46" cy="35" r="2"/>
+    <path class="judgement-fine" d="M21 37 C28 40 36 40 43 36"/>
+  </symbol>
+  <symbol id="subject-languages" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 12 C19 9 35 11 44 12 C46 19 45 28 44 34 C34 34 23 36 17 34 L10 42 L12 33 C8 27 8 19 8 12 Z M30 29 C39 28 49 29 56 31 C57 38 56 44 53 48 L54 55 L47 49 C40 50 34 49 29 47"/>
+    <path class="evidence-line" d="M16 20 C22 19 29 21 36 19 M35 37 C40 36 46 38 51 36"/>
+    <path class="judgement-fine" d="M16 27 C22 29 28 28 35 25"/>
+  </symbol>
+
+  <!-- School places -->
+  <symbol id="place-classroom" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 10 C22 9 43 11 56 10 C55 20 57 31 55 40 C43 39 22 41 9 39 C10 29 8 20 8 10 Z M17 50 H29 M35 50 H47 M18 50 L16 56 M28 50 L30 56 M36 50 L34 56 M46 50 L48 56"/>
+    <path class="evidence-line" d="M15 18 C25 17 36 19 48 18 M15 25 C22 24 29 25 36 24"/>
+    <path class="judgement-fine" d="M39 30 C42 32 44 35 46 37 C49 31 52 27 55 24"/>
+  </symbol>
+  <symbol id="place-library" viewBox="0 0 64 64">
+    <path class="school-line" d="M9 11 C10 22 8 39 10 52 M55 11 C54 25 56 39 54 53 M9 28 C22 27 42 29 55 28 M9 52 C22 51 43 53 55 52 M15 15 C19 14 22 16 26 15 L26 25 C22 24 19 26 15 25 Z M30 14 C35 13 39 15 44 14 L44 25 C39 24 35 26 30 25 Z M15 33 C20 31 25 34 30 32 L30 48 C25 47 20 49 15 48 Z M35 33 C41 32 47 34 50 33 L50 48 C46 47 41 49 35 48 Z"/>
+    <path class="judgement-fine" d="M34 45 C39 47 44 46 49 43"/>
+  </symbol>
+  <symbol id="place-laboratory" viewBox="0 0 64 64">
+    <path class="school-line" d="M7 43 C21 42 42 44 57 43 M13 43 L13 55 M51 43 L51 55 M24 10 C29 11 35 9 40 10 M27 10 V24 L18 39 M37 10 V24 L46 39"/>
+    <path class="evidence-line" d="M22 34 C29 32 36 37 42 33"/>
+    <circle class="school-line" cx="48" cy="20" r="3"/>
+    <path class="judgement-fine" d="M23 37 C29 34 36 39 43 35"/>
+  </symbol>
+  <symbol id="place-staffroom" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 46 C22 45 41 47 56 46 M12 12 C24 11 38 13 49 12 L47 37 C36 36 23 38 13 36 Z M49 18 C58 17 59 31 48 31 M19 20 C24 19 29 21 34 20 M18 27 C25 26 34 28 40 27"/>
+    <path class="judgement-fine" d="M17 35 C25 37 36 36 44 33"/>
+  </symbol>
+  <symbol id="place-office" viewBox="0 0 64 64">
+    <path class="school-line" d="M12 8 C23 7 39 9 50 8 C49 20 51 38 49 54 C38 53 24 55 13 53 C14 39 11 23 12 8 Z M24 54 L24 18 C31 17 39 19 44 18 L44 54"/>
+    <circle class="school-line" cx="39" cy="35" r="1.5"/>
+    <path class="evidence-line" d="M16 14 C24 13 33 15 40 14"/>
+    <path class="judgement-fine" d="M28 29 C31 32 33 35 35 38 C38 32 41 28 44 25"/>
+  </symbol>
+  <symbol id="place-hall" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 9 C21 8 43 10 56 9 M11 10 C15 20 15 40 11 54 M53 10 C49 22 49 40 53 54 M12 46 C25 45 40 47 52 46 M20 46 V37 C27 36 37 38 44 37 V46"/>
+    <path class="evidence-line" d="M16 12 C21 23 21 35 16 43 M48 12 C43 24 43 35 48 43"/>
+    <path class="judgement-fine" d="M24 33 C30 29 35 29 41 33"/>
+  </symbol>
+  <symbol id="place-oval" viewBox="0 0 64 64">
+    <ellipse class="school-line" cx="32" cy="31" rx="26" ry="18"/>
+    <ellipse class="evidence-line" cx="32" cy="31" rx="20" ry="12"/>
+    <path class="school-line" d="M32 13 C31 22 33 40 32 49 M6 31 C18 30 46 32 58 31"/>
+    <path class="judgement-fine" d="M10 39 C17 47 29 50 39 47"/>
+  </symbol>
+  <symbol id="place-home" viewBox="0 0 64 64">
+    <path class="school-line" d="M7 30 C16 22 25 15 33 8 C41 16 49 23 57 30 M13 26 C14 37 12 46 14 55 C24 54 41 56 51 54 C50 43 52 35 51 25 M27 55 V38 C31 37 36 39 39 38 V55"/>
+    <path class="evidence-line" d="M19 31 C22 30 26 32 29 31 M43 31 C46 30 49 31 51 30"/>
+    <path class="judgement-fine" d="M17 47 C21 49 25 48 29 45"/>
+  </symbol>
+
+  <!-- Named readers. These are role drawings, not generic avatars: each
+       person is shown with the school evidence or action that identifies the
+       reading context. -->
+  <symbol id="role-student" viewBox="0 0 64 64">
+    <circle class="school-line" cx="31" cy="15" r="7"/>
+    <path class="school-line" d="M18 43 C19 31 24 25 31 25 C39 25 44 31 45 43 M9 44 C16 41 24 42 31 47 C38 42 47 41 55 44 L54 56 C46 53 38 54 31 59 C24 54 17 53 10 56 Z"/>
+    <path class="evidence-line" d="M31 47 V58 M16 48 C21 47 25 49 28 51 M36 51 C41 48 46 48 51 49"/>
+    <path class="judgement-fine" d="M39 35 C44 37 49 36 53 32"/>
+  </symbol>
+  <symbol id="role-teacher" viewBox="0 0 64 64">
+    <circle class="school-line" cx="20" cy="16" r="7"/>
+    <path class="school-line" d="M9 52 C10 36 13 27 20 27 C27 27 30 34 31 43 M31 31 C38 27 44 23 51 18 M45 10 C49 9 54 11 56 10 L56 36 C49 35 41 37 35 35"/>
+    <path class="evidence-line" d="M41 17 C45 16 49 18 53 16 M40 24 C44 23 49 25 53 23"/>
+    <path class="judgement-fine" d="M44 29 C47 31 49 34 51 36 C54 31 56 28 58 26"/>
+  </symbol>
+  <symbol id="role-faculty" viewBox="0 0 64 64">
+    <circle class="school-line" cx="18" cy="16" r="6"/>
+    <circle class="school-line" cx="38" cy="14" r="6"/>
+    <path class="school-line" d="M8 43 C9 30 13 25 18 25 C23 25 27 30 28 39 M29 38 C30 27 34 23 39 23 C45 23 49 29 50 40 M17 46 C27 44 41 46 53 44 L52 57 C41 55 28 57 18 55 Z"/>
+    <path class="evidence-line" d="M25 49 C31 48 39 50 46 48 M25 53 C31 52 38 54 44 52"/>
+    <path class="judgement-fine" d="M43 39 C47 41 51 40 55 36"/>
+  </symbol>
+  <symbol id="role-leader" viewBox="0 0 64 64">
+    <circle class="school-line" cx="19" cy="15" r="6"/>
+    <path class="school-line" d="M9 49 C10 32 14 25 20 25 C27 25 31 33 31 47 M35 12 C42 11 51 13 56 12 C55 24 57 40 55 52 C49 51 41 53 35 51 Z M40 42 V34 M46 42 V27 M52 42 V20"/>
+    <path class="evidence-line" d="M39 17 C44 16 50 18 53 17 M39 46 C44 45 49 47 53 46"/>
+    <path class="judgement-fine" d="M39 42 C44 37 48 36 52 29"/>
+  </symbol>
+  <symbol id="role-family" viewBox="0 0 64 64">
+    <circle class="school-line" cx="18" cy="17" r="6"/>
+    <circle class="school-line" cx="39" cy="15" r="7"/>
+    <path class="school-line" d="M7 48 C8 34 12 27 18 27 C24 27 28 34 28 45 M28 44 C29 30 33 25 39 25 C47 25 52 34 52 49 M13 51 C25 49 41 52 54 50"/>
+    <path class="evidence-line" d="M17 39 C23 37 31 39 36 38 C37 43 36 47 34 50 C28 49 22 51 18 49 Z"/>
+    <path class="judgement-fine" d="M21 45 C25 47 30 46 34 43"/>
+  </symbol>
+
+  <!-- Evidence objects -->
+  <symbol id="evidence-assessment" viewBox="0 0 64 64">
+    <path class="school-line" d="M14 7 C25 8 39 6 50 8 C49 21 51 39 49 56 C38 54 25 56 14 54 C16 41 13 22 14 7 Z"/>
+    <path class="evidence-line" d="M21 17 C28 15 39 17 44 16 M21 26 C28 24 39 26 45 25 M21 35 C29 33 38 36 45 34 M21 44 C28 42 36 44 42 43"/>
+    <path class="judgement-fine" d="M36 45 C39 47 41 50 43 52 C47 46 50 42 53 39"/>
+  </symbol>
+  <symbol id="evidence-rubric" viewBox="0 0 64 64">
+    <path class="school-line" d="M7 11 C20 10 43 12 57 11 C56 23 58 42 56 53 C42 52 20 54 8 52 C9 38 7 24 7 11 Z M7 24 C22 23 43 25 57 24 M7 38 C21 37 43 39 57 38 M25 11 C24 23 26 40 25 53 M42 11 C41 23 43 41 42 53"/>
+    <path class="judgement-fine" d="M44 44 C47 46 49 49 51 51 C54 46 56 43 58 41"/>
+  </symbol>
+  <symbol id="evidence-descriptor" viewBox="0 0 64 64">
+    <path class="school-line" d="M7 17 C21 15 43 18 57 16 C56 25 58 38 56 47 C43 46 20 48 8 46 C9 36 7 27 7 17 Z"/>
+    <path class="evidence-line" d="M14 25 C23 23 36 26 47 24 M14 33 C22 31 33 34 41 32 M14 40 C20 39 26 40 31 39"/>
+    <path class="judgement-fine" d="M38 40 C43 43 49 42 54 38"/>
+  </symbol>
+  <symbol id="evidence-feedback" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 10 C21 8 44 11 56 9 C55 22 57 38 55 48 C42 47 26 49 18 47 L9 56 L12 46 C8 34 9 21 8 10 Z"/>
+    <path class="evidence-line" d="M16 20 C26 18 38 21 48 19 M16 28 C23 26 33 29 41 27 M16 36 C25 34 38 37 47 35"/>
+    <path class="judgement-fine" d="M28 42 C35 44 43 43 49 39"/>
+  </symbol>
+  <symbol id="evidence-report" viewBox="0 0 64 64">
+    <path class="school-line" d="M12 8 C23 7 41 9 52 8 C51 23 53 40 51 55 C39 54 24 56 13 54 C14 39 11 22 12 8 Z M20 44 V34 M30 44 V27 M40 44 V20"/>
+    <path class="evidence-line" d="M18 14 C26 13 38 15 45 14 M18 48 C26 47 38 49 45 48"/>
+    <path class="judgement-fine" d="M20 44 C27 39 33 39 40 31"/>
+  </symbol>
+  <symbol id="evidence-moderation" viewBox="0 0 64 64">
+    <path class="school-line" d="M7 13 C17 12 29 14 38 13 C37 24 39 38 37 49 C27 48 16 50 8 48 C9 37 7 24 7 13 Z M27 9 C37 8 49 10 57 9 C56 21 58 36 56 47 C51 46 44 47 39 47"/>
+    <path class="evidence-line" d="M14 22 C20 20 27 23 32 21 M14 30 C21 28 28 31 33 29 M34 18 C40 16 48 19 52 17 M34 26 C41 24 48 27 52 25"/>
+    <path class="judgement-fine" d="M24 42 C31 45 38 44 44 39"/>
+  </symbol>
+  <symbol id="evidence-conversation" viewBox="0 0 64 64">
+    <path class="school-line" d="M7 12 C17 10 31 13 39 11 C41 19 40 28 38 34 C30 34 20 36 15 33 L8 41 L10 32 C7 26 8 19 7 12 Z M29 31 C38 29 50 32 57 30 C58 38 57 45 54 49 L55 56 L48 50 C40 51 34 50 29 47"/>
+    <path class="evidence-line" d="M14 20 C20 18 27 21 33 19 M35 39 C40 37 48 40 53 38"/>
+    <path class="judgement-fine" d="M14 27 C20 29 27 28 33 25"/>
+  </symbol>
+  <symbol id="evidence-next-step" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 50 C16 43 20 36 28 33 C36 30 39 21 48 14 M39 13 C43 14 48 14 53 12 C51 18 51 23 50 27"/>
+    <path class="evidence-line" d="M8 55 C22 54 41 56 56 55"/>
+    <path class="judgement-fine" d="M28 33 C34 31 39 26 43 21"/>
+  </symbol>
+
+  <!-- Actions -->
+  <symbol id="action-capture" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 22 V10 H20 M44 10 H56 V22 M56 42 V54 H44 M20 54 H8 V42 M19 18 C27 17 39 19 46 18 C45 27 47 39 45 46 C37 45 27 47 19 45 C20 36 18 26 19 18 Z"/>
+    <path class="judgement-fine" d="M28 33 C31 35 33 38 35 40 C39 34 42 30 45 27"/>
+  </symbol>
+  <symbol id="action-organise" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 14 C20 13 43 15 56 14 M8 27 C22 25 43 28 56 26 M8 40 C22 38 43 41 56 39 M8 53 C21 51 43 54 56 52"/>
+    <path class="evidence-line" d="M16 10 V18 M27 23 V31 M39 36 V44"/>
+    <path class="judgement-fine" d="M44 48 C47 50 49 53 51 55 C54 50 56 47 58 45"/>
+  </symbol>
+  <symbol id="action-share" viewBox="0 0 64 64">
+    <circle class="school-line" cx="12" cy="32" r="6"/><circle class="school-line" cx="50" cy="14" r="6"/><circle class="school-line" cx="51" cy="50" r="6"/>
+    <path class="school-line" d="M18 29 C27 25 36 20 44 16 M18 35 C28 39 37 44 45 48"/>
+    <path class="judgement-fine" d="M27 30 C34 27 39 23 45 19"/>
+  </symbol>
+  <symbol id="action-discuss" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 11 C20 9 37 12 47 10 C49 20 48 31 46 38 C35 37 23 40 16 37 L9 47 L11 36 C8 28 9 18 8 11 Z M31 35 C39 34 50 36 56 35 C57 42 56 48 53 52 L54 57 L48 53 C41 54 35 52 31 50"/>
+    <path class="judgement-fine" d="M17 27 C24 30 34 29 41 25"/>
+  </symbol>
+  <symbol id="action-act" viewBox="0 0 64 64">
+    <circle class="school-line" cx="31" cy="32" r="21"/>
+    <path class="school-line" d="M9 51 C20 41 31 31 49 17 M41 15 C46 16 51 15 56 13 C54 19 54 24 53 29"/>
+    <path class="judgement-fine" d="M27 34 C33 31 39 26 44 22"/>
+  </symbol>
+  <symbol id="action-improve" viewBox="0 0 64 64">
+    <path class="school-line" d="M8 52 H20 V42 H32 V31 H44 V20 H56 M45 19 C49 19 53 17 57 15 C56 20 56 24 56 28"/>
+    <path class="evidence-line" d="M8 56 C22 55 43 57 57 56"/>
+    <path class="judgement-fine" d="M31 31 C36 29 40 24 44 20"/>
+  </symbol>
+
+  <!-- Assessment lifecycle. These six marks belong together: one hand follows
+       one assessment from its first form to the finished QCAA sheet. -->
+  <symbol id="lifecycle-create" viewBox="0 0 64 64">
+    <path class="evidence-line" d="M9 7 C20 6 37 9 47 7 C49 19 47 36 48 50 C37 49 21 52 10 50 C11 36 8 20 9 7 Z"/>
+    <path class="school-line" d="M15 12 C26 10 43 13 54 11 C56 23 54 41 55 54 C43 53 27 56 16 54 C17 40 14 24 15 12 Z"/>
+    <path class="evidence-line" d="M22 20 C29 18 39 21 47 19 M22 27 C28 25 36 28 42 26 M22 34 H47 M22 42 H47 M34 34 C33 40 35 47 34 53"/>
+    <circle class="school-line" cx="23" cy="48" r="1.6"/><circle class="school-line" cx="27.5" cy="48" r="1.6"/><circle class="school-line" cx="31.8" cy="48" r="1.6"/>
+    <path class="brand-line" d="M10 63 C52 60 106 66 164 61 M91 9 C88 40 93 78 87 112" transform="translate(39 36) scale(0.1)"/>
+  </symbol>
+  <symbol id="lifecycle-mark" viewBox="0 0 64 64">
+    <path class="school-line" d="M6 10 C19 8 43 11 57 9 C59 22 57 42 58 55 C44 54 20 57 7 55 C8 42 5 24 6 10 Z M6 24 C20 22 43 25 58 23 M6 39 C20 37 43 40 58 38 M23 10 C22 24 24 42 23 56 M41 10 C40 23 42 42 41 56"/>
+    <path class="evidence-line" d="M11 17 C14 16 18 17 20 16 M28 17 C31 16 36 18 39 16 M46 17 C49 16 53 17 55 16 M11 31 C14 30 18 31 20 30 M46 46 C49 45 53 47 55 45"/>
+    <path class="judgement-cell" d="M0 62 C21 72 35 90 49 107 C79 63 113 29 173 0" transform="translate(24 27) scale(0.09)"/>
+  </symbol>
+  <symbol id="lifecycle-review" viewBox="0 0 64 64">
+    <path class="school-line" d="M6 9 C18 7 40 10 52 8 C54 21 52 39 53 53 C41 52 19 55 7 53 C8 40 5 22 6 9 Z M6 20 C18 18 41 21 53 19 M6 31 C18 29 41 32 53 30 M6 42 C18 40 41 43 53 41 M20 9 C19 22 21 40 20 54"/>
+    <path class="evidence-line" d="M10 15 C13 14 16 15 18 14 M25 15 C31 13 39 16 46 14 M10 26 C13 25 16 26 18 25 M25 26 C32 24 41 27 48 25 M10 37 C13 36 16 37 18 36 M25 37 C31 35 38 38 44 36 M10 48 C13 47 16 48 18 47 M25 48 C31 46 39 49 45 47"/>
+    <path class="judgement-cell" d="M0 62 C21 72 35 90 49 107 C79 63 113 29 173 0" transform="translate(7 31.5) scale(0.062)"/>
+    <circle class="school-line" cx="48" cy="37" r="9"/>
+    <path class="school-line" d="M54 44 C57 47 59 50 61 53"/>
+  </symbol>
+  <symbol id="lifecycle-comments" viewBox="0 0 64 64">
+    <path class="school-line" d="M6 9 C16 7 32 10 42 8 C44 21 42 39 43 52 C33 51 17 54 7 52 C8 39 5 22 6 9 Z M6 21 C16 19 32 22 43 20 M6 34 C16 32 32 35 43 33 M19 9 C18 22 20 39 19 53"/>
+    <path class="evidence-line" d="M10 15 C13 14 16 15 17 14 M24 15 C29 13 35 16 39 14 M10 28 C13 27 16 28 17 27 M24 28 C29 26 35 29 39 27 M10 41 C13 40 16 41 17 40 M24 41 C29 39 35 42 39 40"/>
+    <path class="judgement-cell" d="M0 62 C21 72 35 90 49 107 C79 63 113 29 173 0" transform="translate(7 22.5) scale(0.062)"/>
+    <path class="school-line" d="M31 25 C39 23 52 26 58 24 C59 33 58 42 55 47 L56 55 L49 49 C42 50 36 49 31 47 Z"/>
+    <path class="evidence-line" d="M37 33 C42 31 49 34 53 32 M37 40 C41 38 47 41 51 39"/>
+  </symbol>
+  <symbol id="lifecycle-publish" viewBox="0 0 64 64">
+    <path class="school-line" d="M7 8 C18 6 38 9 49 7 C51 20 49 39 50 53 C39 52 19 55 8 53 C9 40 6 21 7 8 Z"/>
+    <path class="evidence-line" d="M13 17 C21 15 33 18 42 16 M13 24 C19 22 28 25 35 23"/>
+    <path class="school-line" d="M14 31 C19 27 27 27 33 31 C28 36 20 36 14 31 Z"/>
+    <circle class="school-line" cx="23.5" cy="31" r="2.2"/>
+    <path class="school-line" d="M13 40 C23 38 36 41 45 39 C46 44 45 49 45 52 C36 51 23 53 14 51 Z"/>
+    <path class="judgement-cell" d="M0 62 C21 72 35 90 49 107 C79 63 113 29 173 0" transform="translate(29 40) scale(0.073)"/>
+    <path class="school-line" d="M42 40 V35 C42 30 45 27 50 27 C55 27 58 31 58 36 V40 M40 40 C45 39 56 41 60 40 L59 56 C54 55 44 57 41 55 Z"/>
+  </symbol>
+  <symbol id="lifecycle-qcaa" viewBox="0 0 64 64">
+    <path class="school-line" d="M5 22 C11 20 21 23 27 21 C28 29 27 39 27 45 C21 44 11 46 6 45 C7 38 4 29 5 22 Z"/>
+    <path class="evidence-line" d="M5 33 C11 32 21 34 27 32 M16 21 C15 29 17 38 16 45"/>
+    <path class="judgement-cell" d="M0 62 C21 72 35 90 49 107 C79 63 113 29 173 0" transform="translate(7 24) scale(0.095)"/>
+    <path class="school-line" d="M29 33 C32 32 34 32 37 32 M33 28 C35 30 37 32 39 34 M33 37 C35 35 37 33 39 31"/>
+    <path class="school-line" d="M36 12 C43 10 54 13 60 11 C61 22 60 39 60 51 C53 50 43 52 37 51 C38 39 35 23 36 12 Z M36 23 C43 21 54 24 60 22 M36 35 C43 33 54 36 60 34 M36 44 C43 42 54 45 60 43 M45 12 C44 23 46 40 45 51 M53 12 C52 23 54 40 53 51"/>
+    <path class="evidence-line" d="M39 18 C40 17 42 18 43 17 M48 18 C49 17 51 18 52 17 M56 18 C57 17 58 18 59 17 M39 29 C40 28 42 29 43 28 M48 29 C49 28 51 29 52 28 M56 29 C57 28 58 29 59 28 M39 40 C40 39 42 40 43 39 M48 40 C49 39 51 40 52 39"/>
+  </symbol>
+</svg>
